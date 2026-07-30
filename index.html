@@ -30,29 +30,89 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        :root {
+            --bg: #0a0b10;
+            --text: #e0e0e0;
+            --text-secondary: rgba(255,255,255,0.6);
+            --text-muted: rgba(255,255,255,0.4);
+            --glass-bg: rgba(10,11,16,0.65);
+            --glass-card-bg: rgba(10,11,16,0.6);
+            --border: rgba(255,255,255,0.07);
+            --border-light: rgba(255,255,255,0.08);
+            --section-line: rgba(255,255,255,0.1);
+            --nav-scroll: rgba(10,11,16,0.9);
+            --scrollbar-track: #0a0b10;
+            --badge-bg: rgba(0,240,255,0.1);
+            --btn-secondary-bg: rgba(255,255,255,0.05);
+            --btn-secondary-border: rgba(255,255,255,0.1);
+            --btn-secondary-text: rgba(255,255,255,0.7);
+            --btn-secondary-hover-text: #fff;
+            --btn-secondary-hover-border: rgba(255,255,255,0.3);
+            --card-title: #fff;
+            --card-desc: rgba(255,255,255,0.6);
+            --skill-title: #fff;
+            --footer-text: rgba(255,255,255,0.3);
+            --footer-border: rgba(255,255,255,0.05);
+            --hero-sub: rgba(255,255,255,0.3);
+            --about-text: rgba(255,255,255,0.8);
+            --contact-label: rgba(255,255,255,0.6);
+            --toggle-bg: rgba(255,255,255,0.1);
+            --toggle-hover: rgba(255,255,255,0.2);
+        }
+        [data-theme="light"] {
+            --bg: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: rgba(0,0,0,0.55);
+            --text-muted: rgba(0,0,0,0.35);
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-card-bg: rgba(255,255,255,0.75);
+            --border: rgba(0,0,0,0.08);
+            --border-light: rgba(0,0,0,0.06);
+            --section-line: rgba(0,0,0,0.08);
+            --nav-scroll: rgba(255,255,255,0.92);
+            --scrollbar-track: #e8e8ec;
+            --badge-bg: rgba(0,150,255,0.08);
+            --btn-secondary-bg: rgba(0,0,0,0.04);
+            --btn-secondary-border: rgba(0,0,0,0.1);
+            --btn-secondary-text: rgba(0,0,0,0.6);
+            --btn-secondary-hover-text: #000;
+            --btn-secondary-hover-border: rgba(0,0,0,0.3);
+            --card-title: #1d1d1f;
+            --card-desc: rgba(0,0,0,0.55);
+            --skill-title: #1d1d1f;
+            --footer-text: rgba(0,0,0,0.3);
+            --footer-border: rgba(0,0,0,0.06);
+            --hero-sub: rgba(0,0,0,0.25);
+            --about-text: rgba(0,0,0,0.75);
+            --contact-label: rgba(0,0,0,0.5);
+            --toggle-bg: rgba(0,0,0,0.06);
+            --toggle-hover: rgba(0,0,0,0.12);
+        }
         body {
-            background-color: #0a0b10;
-            color: #e0e0e0;
+            background-color: var(--bg);
+            color: var(--text);
             font-family: 'Noto Sans TC', 'Inter', sans-serif;
             overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
         }
         ::selection { background: rgba(0, 240, 255, 0.3); color: #fff; }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0b10; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f0ff, #7000ff); border-radius: 4px; }
 
         .glass {
-            background: rgba(10, 11, 16, 0.65);
+            background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-light);
+            transition: background 0.3s, border-color 0.3s;
         }
         .glass-card {
-            background: rgba(10, 11, 16, 0.6);
+            background: var(--glass-card-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.3s, border-color 0.3s;
         }
         .glass-card:hover {
             border-color: rgba(0, 240, 255, 0.3);
@@ -99,22 +159,31 @@
                 linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
             background-size: 60px 60px;
+            opacity: 1;
+            transition: opacity 0.3s;
         }
+        [data-theme="light"] .grid-bg { opacity: 0.4; }
         .scanline {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 9998;
             background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+            opacity: 1;
+            transition: opacity 0.3s;
         }
+        [data-theme="light"] .scanline { opacity: 0; }
         .cursor-glow {
             position: fixed; width: 300px; height: 300px; border-radius: 50%;
             background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%);
             pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-            transition: left 0.15s ease, top 0.15s ease;
+            transition: left 0.15s ease, top 0.15s ease, opacity 0.3s;
         }
+        [data-theme="light"] .cursor-glow { opacity: 0; }
         .hero-glow {
             position: absolute; width: 600px; height: 600px; border-radius: 50%;
             filter: blur(150px); opacity: 0.15; pointer-events: none;
+            transition: opacity 0.3s;
         }
+        [data-theme="light"] .hero-glow { opacity: 0.06; }
 
         .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; color: #00f0ff; }
         @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
@@ -140,6 +209,20 @@
         .project-link-btn { transition: all 0.3s ease; }
         .project-link-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,240,255,0.3); }
 
+        .theme-toggle {
+            background: var(--toggle-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        .theme-toggle:hover {
+            background: var(--toggle-hover);
+            transform: scale(1.05);
+        }
+
         @media (max-width: 768px) {
             .hero-glow { width: 300px; height: 300px; }
             .cursor-glow { display: none; }
@@ -162,22 +245,30 @@
                         <span class="text-white/60 hidden sm:inline"> | PengJun</span>
                     </span>
                 </a>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="nav-link text-sm font-medium text-white/70 tracking-wide">關於我</a>
-                    <a href="#projects" class="nav-link text-sm font-medium text-white/70 tracking-wide">專案</a>
-                    <a href="#skills" class="nav-link text-sm font-medium text-white/70 tracking-wide">技能</a>
-                    <a href="#contact" class="nav-link text-sm font-medium text-white/70 tracking-wide">連結</a>
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#about" class="nav-link text-sm font-medium text-white/70 tracking-wide">關於我</a>
+                        <a href="#projects" class="nav-link text-sm font-medium text-white/70 tracking-wide">專案</a>
+                        <a href="#skills" class="nav-link text-sm font-medium text-white/70 tracking-wide">技能</a>
+                        <a href="#contact" class="nav-link text-sm font-medium text-white/70 tracking-wide">連結</a>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="切換主題">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <button class="md:hidden text-white/70 hover:text-neonblue transition-colors" id="menuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
                 </div>
-                <button class="md:hidden text-white/70 hover:text-neonblue transition-colors" id="menuToggle" aria-label="Toggle menu">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
             </div>
         </div>
         <div class="mobile-menu fixed top-0 right-0 h-full w-64 glass md:hidden z-50" id="mobileMenu">
             <div class="flex flex-col items-start p-8 space-y-6">
-                <button class="self-end text-white/70 hover:text-neonblue transition-colors" id="menuClose" aria-label="Close menu">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
+                <div class="flex items-center justify-between w-full">
+                    <span class="text-sm font-mono text-white/40">選單</span>
+                    <button class="text-white/70 hover:text-neonblue transition-colors" id="menuClose" aria-label="Close menu">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
                 <a href="#about" class="nav-link text-lg font-medium text-white/80 tracking-wide">關於我</a>
                 <a href="#projects" class="nav-link text-lg font-medium text-white/80 tracking-wide">專案</a>
                 <a href="#skills" class="nav-link text-lg font-medium text-white/80 tracking-wide">技能</a>
@@ -233,7 +324,7 @@
                         <span class="bg-gradient-to-r from-neonblue to-neonpurple bg-clip-text text-transparent">關於我</span>
                         <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ About Me</span>
                     </h2>
-                    <div class="h-[1px] flex-grow bg-white/10"></div>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
                 </div>
 
                 <div class="glass-card rounded-2xl p-8 sm:p-12">
@@ -244,7 +335,7 @@
                             </div>
                         </div>
                         <div class="text-center md:text-left">
-                            <p class="text-lg sm:text-xl leading-relaxed text-white/80 mb-6">
+                            <p class="text-lg sm:text-xl leading-relaxed mb-6" style="color: var(--about-text);">
                                 我是 <strong class="text-neonblue">陳芃均</strong>，熱衷於將程式邏輯與視覺美學結合的開發者。
                                 專注於 <strong class="text-neonpink">Web 前端開發</strong>、<strong class="text-neonpurple">Discord 自動化</strong> 以及 <strong class="text-neonblue">雲端部署整合</strong>。
                                 持續學習新技術，追求更好的程式碼與用戶體驗。
@@ -270,7 +361,7 @@
                         <span class="bg-gradient-to-r from-neonpink to-neonpurple bg-clip-text text-transparent">專案</span>
                         <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ Projects</span>
                     </h2>
-                    <div class="h-[1px] flex-grow bg-white/10"></div>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -279,11 +370,11 @@
                         <div class="h-2 bg-gradient-to-r from-neonblue to-neonpurple"></div>
                         <div class="p-6 sm:p-8">
                             <div class="flex items-start justify-between mb-4">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-neonblue transition-colors">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
                                     🚨 Taiwan EQ Live
                                 </h3>
                             </div>
-                            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
                                 台灣即時地震監測平台。高效串接即時數據 API，將地震關鍵資訊視覺化呈現。
                             </p>
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -294,7 +385,7 @@
                                 <a href="https://pengjun0429.github.io/taiwan-eq-live/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
                                     <i class="fas fa-external-link-alt"></i>瀏覽網站
                                 </a>
-                                <a href="https://github.com/pengjun0429/taiwan-eq-live" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-all">
+                                <a href="https://github.com/pengjun0429/taiwan-eq-live" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
                                     <i class="fab fa-github"></i>原始碼
                                 </a>
                             </div>
@@ -305,11 +396,11 @@
                         <div class="h-2 bg-gradient-to-r from-neonpink to-neonblue"></div>
                         <div class="p-6 sm:p-8">
                             <div class="flex items-start justify-between mb-4">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-neonpink transition-colors">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
                                     💬 Discord Embed Sender
                                 </h3>
                             </div>
-                            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
                                 玻璃擬態風格的 Discord 工具。透過 Webhook 即時預覽並發送精美 Embed 訊息。
                             </p>
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -320,7 +411,7 @@
                                 <a href="https://pengjun0429.github.io/discord-embed-sender/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
                                     <i class="fas fa-external-link-alt"></i>瀏覽工具
                                 </a>
-                                <a href="https://github.com/pengjun0429/discord-embed-sender" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-all">
+                                <a href="https://github.com/pengjun0429/discord-embed-sender" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
                                     <i class="fab fa-github"></i>原始碼
                                 </a>
                             </div>
@@ -331,11 +422,11 @@
                         <div class="h-2 bg-gradient-to-r from-neonblue to-neonpink"></div>
                         <div class="p-6 sm:p-8">
                             <div class="flex items-start justify-between mb-4">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-neonblue transition-colors">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
                                     🎮 快捷鍵特工
                                 </h3>
                             </div>
-                            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
                                 純鍵盤操作的賽博朋克網頁遊戲。支援全球排行榜，搭配 Cloudflare Workers + D1。
                             </p>
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -346,7 +437,7 @@
                                 <a href="https://pengjun0429.github.io/shortcut-agent/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
                                     <i class="fas fa-external-link-alt"></i>瀏覽網站
                                 </a>
-                                <a href="https://github.com/pengjun0429/shortcut-agent" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-all">
+                                <a href="https://github.com/pengjun0429/shortcut-agent" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
                                     <i class="fab fa-github"></i>原始碼
                                 </a>
                             </div>
@@ -357,11 +448,11 @@
                         <div class="h-2 bg-gradient-to-r from-neonpurple to-neonblue"></div>
                         <div class="p-6 sm:p-8">
                             <div class="flex items-start justify-between mb-4">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-neonpurple transition-colors">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
                                     🌐 資優民主國官方網站
                                 </h3>
                             </div>
-                            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
                                 由國中生創立的虛擬國家網站。包含首頁、大事紀、政府職位等完整架構。
                             </p>
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -372,7 +463,7 @@
                                 <a href="https://pengjun0429.github.io/country/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
                                     <i class="fas fa-external-link-alt"></i>瀏覽網站
                                 </a>
-                                <a href="https://github.com/pengjun0429/country" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-all">
+                                <a href="https://github.com/pengjun0429/country" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
                                     <i class="fab fa-github"></i>原始碼
                                 </a>
                             </div>
@@ -393,7 +484,7 @@
                         <span class="bg-gradient-to-r from-neonblue to-neonpink bg-clip-text text-transparent">技能</span>
                         <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ Skills</span>
                     </h2>
-                    <div class="h-[1px] flex-grow bg-white/10"></div>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -401,7 +492,7 @@
                         <div class="w-14 h-14 rounded-xl bg-neonblue/10 border border-neonblue/20 flex items-center justify-center mx-auto mb-5">
                             <i class="fas fa-code text-2xl text-neonblue"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-4">前端技術</h3>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">前端技術</h3>
                         <div class="flex flex-wrap justify-center gap-2">
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">HTML5</span>
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">CSS3</span>
@@ -414,7 +505,7 @@
                         <div class="w-14 h-14 rounded-xl bg-neonpurple/10 border border-neonpurple/20 flex items-center justify-center mx-auto mb-5">
                             <i class="fas fa-server text-2xl text-neonpurple"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-4">後端與自動化</h3>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">後端與自動化</h3>
                         <div class="flex flex-wrap justify-center gap-2">
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">Python</span>
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">Discord.py</span>
@@ -427,7 +518,7 @@
                         <div class="w-14 h-14 rounded-xl bg-neonpink/10 border border-neonpink/20 flex items-center justify-center mx-auto mb-5">
                             <i class="fas fa-cloud text-2xl text-neonpink"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-4">部署維運</h3>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">部署維運</h3>
                         <div class="flex flex-wrap justify-center gap-2">
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-pink">GitHub Pages</span>
                             <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-pink">Render</span>
@@ -448,7 +539,7 @@
                         <span class="bg-gradient-to-r from-neonpurple to-neonpink bg-clip-text text-transparent">連結</span>
                         <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ Connect</span>
                     </h2>
-                    <div class="h-[1px] flex-grow bg-white/10"></div>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -456,24 +547,24 @@
                         <div class="w-16 h-16 rounded-xl bg-neonblue/10 border border-neonblue/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
                             <i class="fab fa-github text-3xl text-neonblue"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">GitHub</h3>
-                        <p class="text-neonblue/60 text-sm font-mono">@pengjun0429</p>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">GitHub</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@pengjun0429</p>
                     </a>
 
                     <a href="https://www.instagram.com/cpg_0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 text-center group">
                         <div class="w-16 h-16 rounded-xl bg-neonpink/10 border border-neonpink/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
                             <i class="fab fa-instagram text-3xl text-neonpink"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Instagram</h3>
-                        <p class="text-neonpink/60 text-sm font-mono">@cpg_0429</p>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">Instagram</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@cpg_0429</p>
                     </a>
 
                     <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 text-center group">
                         <div class="w-16 h-16 rounded-xl bg-neonpurple/10 border border-neonpurple/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
                             <i class="fab fa-discord text-3xl text-neonpurple"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Discord</h3>
-                        <p class="text-neonpurple/60 text-sm font-mono">@pengjun_0429</p>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">Discord</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@pengjun_0429</p>
                     </a>
                 </div>
             </div>
@@ -481,7 +572,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="relative py-12 px-4 border-t border-white/5">
+    <footer class="relative py-12 px-4" style="border-top: 1px solid var(--footer-border);">
         <div class="max-w-5xl mx-auto">
             <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
                 <div class="flex flex-col items-center sm:items-start">
@@ -504,8 +595,8 @@
                 </div>
             </div>
 
-            <div class="mt-8 pt-6 border-t border-white/5 text-center">
-                <p class="text-white/30 text-xs font-mono">
+            <div class="mt-8 pt-6" style="border-top: 1px solid var(--footer-border); text-align: center;">
+                <p class="text-xs font-mono" style="color: var(--footer-text);">
                     &copy; 2026 <span class="text-neonblue/60">陳芃均</span> | PengJun. Crafted with <span class="text-neonpink">♥</span> and code.
                 </p>
             </div>
@@ -531,10 +622,10 @@
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(10, 11, 16, 0.9)';
-                navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+                navbar.style.background = 'var(--nav-scroll)';
+                navbar.style.borderBottom = '1px solid var(--border-light)';
             } else {
-                navbar.style.background = 'rgba(10, 11, 16, 0.65)';
+                navbar.style.background = 'var(--glass-bg)';
                 navbar.style.borderBottom = 'none';
             }
         });
@@ -576,6 +667,25 @@
                 const speed = 0.1 + index * 0.05;
                 glow.style.transform = `translateY(${scrolled * speed}px)`;
             });
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        const saved = localStorage.getItem('theme') || 'dark';
+        setTheme(saved);
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
         });
     </script>
 </body>
