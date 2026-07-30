@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chen, Peng-Jun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberbg: '#0a0b10',
+                        neonblue: '#00f0ff',
+                        neonpink: '#ff007f',
+                        neonpurple: '#7000ff',
+                    },
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        :root {
+            --bg: #0a0b10;
+            --text: #e0e0e0;
+            --text-secondary: rgba(255,255,255,0.6);
+            --text-muted: rgba(255,255,255,0.4);
+            --glass-bg: rgba(10,11,16,0.65);
+            --glass-card-bg: rgba(10,11,16,0.6);
+            --border: rgba(255,255,255,0.07);
+            --border-light: rgba(255,255,255,0.08);
+            --section-line: rgba(255,255,255,0.1);
+            --nav-scroll: rgba(10,11,16,0.9);
+            --scrollbar-track: #0a0b10;
+            --badge-bg: rgba(0,240,255,0.1);
+            --btn-secondary-bg: rgba(255,255,255,0.05);
+            --btn-secondary-border: rgba(255,255,255,0.1);
+            --btn-secondary-text: rgba(255,255,255,0.7);
+            --btn-secondary-hover-text: #fff;
+            --btn-secondary-hover-border: rgba(255,255,255,0.3);
+            --card-title: #fff;
+            --card-desc: rgba(255,255,255,0.6);
+            --skill-title: #fff;
+            --footer-text: rgba(255,255,255,0.3);
+            --footer-border: rgba(255,255,255,0.05);
+            --hero-sub: rgba(255,255,255,0.3);
+            --about-text: rgba(255,255,255,0.8);
+            --contact-label: rgba(255,255,255,0.6);
+            --toggle-bg: rgba(255,255,255,0.1);
+            --toggle-hover: rgba(255,255,255,0.2);
+        }
+        [data-theme="light"] {
+            --bg: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: rgba(0,0,0,0.55);
+            --text-muted: rgba(0,0,0,0.35);
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-card-bg: rgba(255,255,255,0.75);
+            --border: rgba(0,0,0,0.08);
+            --border-light: rgba(0,0,0,0.06);
+            --section-line: rgba(0,0,0,0.08);
+            --nav-scroll: rgba(255,255,255,0.92);
+            --scrollbar-track: #e8e8ec;
+            --badge-bg: rgba(0,150,255,0.08);
+            --btn-secondary-bg: rgba(0,0,0,0.04);
+            --btn-secondary-border: rgba(0,0,0,0.1);
+            --btn-secondary-text: rgba(0,0,0,0.6);
+            --btn-secondary-hover-text: #000;
+            --btn-secondary-hover-border: rgba(0,0,0,0.3);
+            --card-title: #1d1d1f;
+            --card-desc: rgba(0,0,0,0.55);
+            --skill-title: #1d1d1f;
+            --footer-text: rgba(0,0,0,0.3);
+            --footer-border: rgba(0,0,0,0.06);
+            --hero-sub: rgba(0,0,0,0.25);
+            --about-text: rgba(0,0,0,0.75);
+            --contact-label: rgba(0,0,0,0.5);
+            --toggle-bg: rgba(0,0,0,0.06);
+            --toggle-hover: rgba(0,0,0,0.12);
+        }
+        [data-theme="light"] .text-white { color: #1d1d1f; }
+        [data-theme="light"] .text-white\/60 { color: rgba(0,0,0,0.65); }
+        [data-theme="light"] .text-white\/70 { color: rgba(0,0,0,0.75); }
+        [data-theme="light"] .text-white\/80 { color: rgba(0,0,0,0.85); }
+        [data-theme="light"] .text-white\/40 { color: rgba(0,0,0,0.45); }
+        [data-theme="light"] .text-white\/30 { color: rgba(0,0,0,0.35); }
+        [data-theme="light"] .text-white\/50 { color: rgba(0,0,0,0.55); }
+        [data-theme="light"] .text-neonblue\/70 { color: #008a9e; }
+        [data-theme="light"] .text-neonblue\/60 { color: #009aad; }
+        [data-theme="light"] .text-neonpink\/60 { color: #b8005a; }
+        [data-theme="light"] .text-neonpurple\/60 { color: #5a00cc; }
+        [data-theme="light"] .text-neonblue { color: #009aad; }
+        [data-theme="light"] .text-neonpink { color: #b8005a; }
+        [data-theme="light"] .text-neonpurple { color: #5a00cc; }
+        [data-theme="light"] .hover\:text-neonblue:hover { color: #009aad; }
+        [data-theme="light"] .hover\:text-neonpink:hover { color: #b8005a; }
+        [data-theme="light"] .hover\:text-neonpurple:hover { color: #5a00cc; }
+        [data-theme="light"] .border-neonblue\/20 { border-color: rgba(0,154,173,0.25); }
+        [data-theme="light"] .border-neonblue\/30 { border-color: rgba(0,154,173,0.35); }
+        [data-theme="light"] .border-neonpink\/20 { border-color: rgba(184,0,90,0.25); }
+        [data-theme="light"] .border-neonpink\/30 { border-color: rgba(184,0,90,0.35); }
+        [data-theme="light"] .border-neonpurple\/20 { border-color: rgba(90,0,204,0.25); }
+        [data-theme="light"] .border-neonpurple\/30 { border-color: rgba(90,0,204,0.35); }
+        [data-theme="light"] .hover\:border-neonblue\/30:hover { border-color: rgba(0,154,173,0.35); }
+        [data-theme="light"] .hover\:border-neonpink\/30:hover { border-color: rgba(184,0,90,0.35); }
+        [data-theme="light"] .hover\:border-neonpurple\/30:hover { border-color: rgba(90,0,204,0.35); }
+        [data-theme="light"] .bg-neonblue\/5 { background: rgba(0,154,173,0.07); }
+        [data-theme="light"] .bg-neonblue\/10 { background: rgba(0,154,173,0.1); }
+        [data-theme="light"] .bg-neonpink\/10 { background: rgba(184,0,90,0.1); }
+        [data-theme="light"] .bg-neonpurple\/10 { background: rgba(90,0,204,0.1); }
+        [data-theme="light"] .tag-blue { background: rgba(0,154,173,0.12); border-color: rgba(0,154,173,0.35); color: #005f6b; }
+        [data-theme="light"] .tag-pink { background: rgba(184,0,90,0.12); border-color: rgba(184,0,90,0.35); color: #7a003d; }
+        [data-theme="light"] .tag-purple { background: rgba(90,0,204,0.12); border-color: rgba(90,0,204,0.35); color: #3d0080; }
+        [data-theme="light"] .btn-neon-blue { border-color: rgba(0,154,173,0.6); color: #005f6b; }
+        [data-theme="light"] .btn-neon-blue:hover { background: linear-gradient(135deg, rgba(0,154,173,0.25), rgba(0,154,173,0.1)); border-color: #005f6b; color: #003d45; text-shadow: none; }
+        [data-theme="light"] .btn-neon-pink { border-color: rgba(184,0,90,0.6); color: #7a003d; }
+        [data-theme="light"] .btn-neon-pink:hover { background: linear-gradient(135deg, rgba(184,0,90,0.25), rgba(184,0,90,0.1)); border-color: #7a003d; color: #4d0026; text-shadow: none; }
+        [data-theme="light"] .typing-cursor::after { color: #005f6b; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        ::selection { background: rgba(0, 240, 255, 0.3); color: #fff; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f0ff, #7000ff); border-radius: 4px; }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-light);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .glass-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.3s, border-color 0.3s;
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1), inset 0 0 30px rgba(0, 240, 255, 0.03);
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        @keyframes breathe { 0%,100% { box-shadow: 0 0 8px rgba(0,240,255,0.4), 0 0 20px rgba(0,240,255,0.15); } 50% { box-shadow: 0 0 16px rgba(0,240,255,0.7), 0 0 40px rgba(0,240,255,0.3); } }
+        @keyframes breathe-pink { 0%,100% { box-shadow: 0 0 8px rgba(255,0,127,0.4), 0 0 20px rgba(255,0,127,0.15); } 50% { box-shadow: 0 0 16px rgba(255,0,127,0.7), 0 0 40px rgba(255,0,127,0.3); } }
+        @keyframes breathe-purple { 0%,100% { box-shadow: 0 0 8px rgba(112,0,255,0.4), 0 0 20px rgba(112,0,255,0.15); } 50% { box-shadow: 0 0 16px rgba(112,0,255,0.7), 0 0 40px rgba(112,0,255,0.3); } }
+
+        .btn-neon-blue {
+            background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(0,240,255,0.05));
+            border: 1px solid rgba(0,240,255,0.5);
+            color: #00f0ff;
+            animation: breathe 3s ease-in-out infinite;
+        }
+        .btn-neon-blue:hover {
+            background: linear-gradient(135deg, rgba(0,240,255,0.3), rgba(0,240,255,0.1));
+            border-color: #00f0ff;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0,240,255,0.8);
+        }
+        .btn-neon-pink {
+            background: linear-gradient(135deg, rgba(255,0,127,0.15), rgba(255,0,127,0.05));
+            border: 1px solid rgba(255,0,127,0.5);
+            color: #ff007f;
+            animation: breathe-pink 3s ease-in-out infinite;
+        }
+        .btn-neon-pink:hover {
+            background: linear-gradient(135deg, rgba(255,0,127,0.3), rgba(255,0,127,0.1));
+            border-color: #ff007f;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,0,127,0.8);
+        }
+
+        .tag-blue { background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); color: #00f0ff; }
+        .tag-pink { background: rgba(255,0,127,0.1); border: 1px solid rgba(255,0,127,0.3); color: #ff007f; }
+        .tag-purple { background: rgba(112,0,255,0.1); border: 1px solid rgba(112,0,255,0.3); color: #7000ff; }
+
+        .grid-bg {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        [data-theme="light"] .grid-bg { opacity: 0.4; }
+        .scanline {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        [data-theme="light"] .scanline { opacity: 0; }
+        .cursor-glow {
+            position: fixed; width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%);
+            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            transition: left 0.15s ease, top 0.15s ease, opacity 0.3s;
+        }
+        [data-theme="light"] .cursor-glow { opacity: 0; }
+        .hero-glow {
+            position: absolute; width: 600px; height: 600px; border-radius: 50%;
+            filter: blur(150px); opacity: 0.15; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        [data-theme="light"] .hero-glow { opacity: 0.06; }
+
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; color: #00f0ff; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
+            background: #00f0ff; box-shadow: 0 0 8px #00f0ff;
+            transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: #00f0ff; text-shadow: 0 0 10px rgba(0,240,255,0.5); }
+
+        .section-fade { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .section-fade.visible { opacity: 1; transform: translateY(0); }
+
+        .skill-item { transition: all 0.3s ease; }
+        .skill-item:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,240,255,0.15); }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .project-link-btn { transition: all 0.3s ease; }
+        .project-link-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,240,255,0.3); }
+
+        .theme-toggle {
+            background: var(--toggle-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        .theme-toggle:hover {
+            background: var(--toggle-hover);
+            transform: scale(1.05);
+        }
+        .lang-switch {
+            background: var(--toggle-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+            padding: 0.4rem 0.75rem;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .lang-switch:hover {
+            background: var(--toggle-hover);
+            color: #00f0ff;
+        }
+
+        @media (max-width: 768px) {
+            .hero-glow { width: 300px; height: 300px; }
+            .cursor-glow { display: none; }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <div class="grid-bg"></div>
+    <div class="scanline"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#hero" class="flex flex-col">
+                    <span class="text-lg sm:text-xl font-bold font-mono tracking-wider">
+                        <span class="text-neonblue">PengJun</span>
+                        <span class="text-white/60 hidden sm:inline"> | Chen, Peng-Jun</span>
+                    </span>
+                </a>
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#about" class="nav-link text-sm font-medium text-white/70 tracking-wide">About</a>
+                        <a href="#contact" class="nav-link text-sm font-medium text-white/70 tracking-wide">Connect</a>
+                        <a href="#projects" class="nav-link text-sm font-medium text-white/70 tracking-wide">Projects</a>
+                        <a href="#skills" class="nav-link text-sm font-medium text-white/70 tracking-wide">Skills</a>
+                    </div>
+                    <a href="./" class="lang-switch">繁</a>
+                    <button class="theme-toggle" id="themeToggle" aria-label="切換主題">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <button class="md:hidden text-white/70 hover:text-neonblue transition-colors" id="menuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 glass md:hidden z-50" id="mobileMenu">
+            <div class="flex flex-col items-start p-8 space-y-6">
+                <div class="flex items-center justify-between w-full">
+                    <span class="text-sm font-mono text-white/40">Menu</span>
+                    <button class="text-white/70 hover:text-neonblue transition-colors" id="menuClose" aria-label="Close menu">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <a href="#about" class="nav-link text-lg font-medium text-white/80 tracking-wide">About</a>
+                <a href="#contact" class="nav-link text-lg font-medium text-white/80 tracking-wide">Connect</a>
+                <a href="#projects" class="nav-link text-lg font-medium text-white/80 tracking-wide">Projects</a>
+                <a href="#skills" class="nav-link text-lg font-medium text-white/80 tracking-wide">Skills</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="hero-glow bg-neonblue/30 top-1/4 left-1/4" style="position: absolute;"></div>
+        <div class="hero-glow bg-neonpurple/20 bottom-1/4 right-1/4" style="position: absolute;"></div>
+        <div class="hero-glow bg-neonpink/15 top-1/3 right-1/3" style="position: absolute;"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-mono tracking-widest uppercase mb-8 border border-neonblue/20 text-neonblue/60 bg-neonblue/5">
+                👋 Personal Introduction
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 leading-tight">
+                <span class="text-white">Hi, I'm</span>
+                <br>
+                <span class="bg-gradient-to-r from-neonblue via-neonpurple to-neonpink bg-clip-text text-transparent">PengJun</span>
+            </h1>
+            <div class="text-xs sm:text-sm font-mono font-bold text-neonblue/70 tracking-widest uppercase mb-6">
+                [ Chen, Peng-Jun ]
+            </div>
+            <div class="h-12 sm:h-14 flex items-center justify-center mb-10">
+                <p id="typewriter" class="text-base sm:text-lg md:text-xl text-white/60 font-mono tracking-wide"></p>
+                <span class="typing-cursor text-neonblue"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#projects" class="btn-neon-blue px-8 py-3 rounded-lg font-semibold text-sm sm:text-base tracking-wide transition-all duration-300">
+                    <i class="fas fa-rocket mr-2"></i>View Projects
+                </a>
+                <a href="#contact" class="btn-neon-pink px-8 py-3 rounded-lg font-semibold text-sm sm:text-base tracking-wide transition-all duration-300">
+                    <i class="fas fa-link mr-2"></i>Connect with Me
+                </a>
+            </div>
+            <div class="mt-16 animate-bounce">
+                <a href="#about" class="text-white/30 hover:text-neonblue transition-colors">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 sm:py-32 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-fade">
+                <div class="flex items-center space-x-4 mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <span class="bg-gradient-to-r from-neonblue to-neonpurple bg-clip-text text-transparent">About</span>
+                        <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ About Me</span>
+                    </h2>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 sm:p-12">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-shrink-0">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-neonblue/30 flex items-center justify-center bg-neonblue/5">
+                                <i class="fas fa-user-astronaut text-4xl sm:text-5xl text-neonblue/60"></i>
+                            </div>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <p class="text-lg sm:text-xl leading-relaxed mb-6" style="color: var(--about-text);">
+                                I'm <strong class="text-neonblue">Chen, Peng-Jun</strong>, a developer passionate about blending logic with visual aesthetics.
+                                I focus on <strong class="text-neonpink">Web Frontend</strong>, <strong class="text-neonpurple">Discord Automation</strong>, and <strong class="text-neonblue">Cloud Deployment</strong>.
+                                Always learning new technologies, striving for better code and user experience.
+                            </p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono tag-blue">Web Frontend</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono tag-pink">Automation</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono tag-purple">Cloud Deploy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 sm:py-32 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-fade">
+                <div class="flex items-center space-x-4 mb-16">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <span class="bg-gradient-to-r from-neonpurple to-neonpink bg-clip-text text-transparent">Connect</span>
+                        <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ Links</span>
+                    </h2>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 text-center group">
+                        <div class="w-16 h-16 rounded-xl bg-neonblue/10 border border-neonblue/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-github text-3xl text-neonblue"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">GitHub</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@pengjun0429</p>
+                    </a>
+
+                    <a href="https://www.instagram.com/cpg_0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 text-center group">
+                        <div class="w-16 h-16 rounded-xl bg-neonpink/10 border border-neonpink/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-instagram text-3xl text-neonpink"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">Instagram</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@cpg_0429</p>
+                    </a>
+
+                    <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 text-center group">
+                        <div class="w-16 h-16 rounded-xl bg-neonpurple/10 border border-neonpurple/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-discord text-3xl text-neonpurple"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2" style="color: var(--card-title);">Discord</h3>
+                        <p class="text-sm font-mono" style="color: var(--contact-label);">@pengjun_0429</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 sm:py-32 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-fade">
+                <div class="flex items-center space-x-4 mb-16">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <span class="bg-gradient-to-r from-neonpink to-neonpurple bg-clip-text text-transparent">Projects</span>
+                        <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ My Work</span>
+                    </h2>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <div class="glass-card rounded-2xl overflow-hidden group">
+                        <div class="h-2 bg-gradient-to-r from-neonblue to-neonpurple"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-start justify-between mb-4">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
+                                    🚨 Taiwan EQ Live
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
+                                Real-time earthquake monitoring platform for Taiwan. Integrates live data API to visualize critical earthquake information instantly.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-blue">Live Data</span>
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-blue">API Integration</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://pengjun0429.github.io/taiwan-eq-live/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
+                                    <i class="fas fa-external-link-alt"></i>Visit Site
+                                </a>
+                                <a href="https://github.com/pengjun0429/taiwan-eq-live" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
+                                    <i class="fab fa-github"></i>Source
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden group">
+                        <div class="h-2 bg-gradient-to-r from-neonpink to-neonblue"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-start justify-between mb-4">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
+                                    💬 Discord Embed Sender
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
+                                A glassmorphism-styled Discord tool. Preview and send beautiful Embed messages in real-time via Webhook.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-pink">JavaScript</span>
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-blue">Glassmorphism</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://pengjun0429.github.io/discord-embed-sender/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
+                                    <i class="fas fa-external-link-alt"></i>Try Tool
+                                </a>
+                                <a href="https://github.com/pengjun0429/discord-embed-sender" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
+                                    <i class="fab fa-github"></i>Source
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden group">
+                        <div class="h-2 bg-gradient-to-r from-neonblue to-neonpink"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-start justify-between mb-4">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
+                                    🎮 Shortcut Agent
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
+                                A cyberpunk keyboard-only web game. Features global leaderboard powered by Cloudflare Workers + D1.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-blue">JavaScript</span>
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-purple">Cloudflare Workers</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://pengjun0429.github.io/shortcut-agent/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
+                                    <i class="fas fa-external-link-alt"></i>Play Game
+                                </a>
+                                <a href="https://github.com/pengjun0429/shortcut-agent" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
+                                    <i class="fab fa-github"></i>Source
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden group">
+                        <div class="h-2 bg-gradient-to-r from-neonpurple to-neonblue"></div>
+                        <div class="p-6 sm:p-8">
+                            <div class="flex items-start justify-between mb-4">
+                                <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">
+                                    🌐 Gifted Democratic Nation
+                                </h3>
+                            </div>
+                            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--card-desc);">
+                                Official website of a virtual nation founded by middle school students. Includes homepage, history, and government structure.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-purple">Multi-page</span>
+                                <span class="px-2 py-1 rounded text-xs font-mono tag-pink">Responsive</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://pengjun0429.github.io/country/" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold btn-neon-blue">
+                                    <i class="fas fa-external-link-alt"></i>Visit Site
+                                </a>
+                                <a href="https://github.com/pengjun0429/country" target="_blank" rel="noopener noreferrer" class="project-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold" style="background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);color:var(--btn-secondary-text);" onmouseover="this.style.color='var(--btn-secondary-hover-text)';this.style.borderColor='var(--btn-secondary-hover-border)'" onmouseout="this.style.color='var(--btn-secondary-text)';this.style.borderColor='var(--btn-secondary-border)'">
+                                    <i class="fab fa-github"></i>Source
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 sm:py-32 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-fade">
+                <div class="flex items-center space-x-4 mb-16">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <span class="bg-gradient-to-r from-neonblue to-neonpink bg-clip-text text-transparent">Skills</span>
+                        <span class="text-sm font-normal text-white/40 block md:inline md:ml-2">/ Tech Stack</span>
+                    </h2>
+                    <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 skill-item text-center">
+                        <div class="w-14 h-14 rounded-xl bg-neonblue/10 border border-neonblue/20 flex items-center justify-center mx-auto mb-5">
+                            <i class="fas fa-code text-2xl text-neonblue"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">Frontend</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">HTML5</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">CSS3</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-blue">Tailwind</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 skill-item text-center">
+                        <div class="w-14 h-14 rounded-xl bg-neonpurple/10 border border-neonpurple/20 flex items-center justify-center mx-auto mb-5">
+                            <i class="fas fa-server text-2xl text-neonpurple"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">Backend & Automation</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">Discord.py</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">Workers</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-purple">D1</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 skill-item text-center">
+                        <div class="w-14 h-14 rounded-xl bg-neonpink/10 border border-neonpink/20 flex items-center justify-center mx-auto mb-5">
+                            <i class="fas fa-cloud text-2xl text-neonpink"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4" style="color: var(--skill-title);">Deployment</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-pink">GitHub Pages</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-pink">Render</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono tag-pink">Cloudflare</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12 px-4" style="border-top: 1px solid var(--footer-border);">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
+                <div class="flex flex-col items-center sm:items-start">
+                    <span class="text-lg font-bold font-mono">
+                        <span class="text-neonblue">PengJun</span>
+                        <span class="text-white/40"> | Chen, Peng-Jun</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/50 hover:text-neonblue hover:border-neonblue/30 transition-all duration-300" aria-label="GitHub">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/cpg_0429" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/50 hover:text-neonpink hover:border-neonpink/30 transition-all duration-300" aria-label="Instagram">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/50 hover:text-neonpurple hover:border-neonpurple/30 transition-all duration-300" aria-label="Discord">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6" style="border-top: 1px solid var(--footer-border); text-align: center;">
+                <p class="text-xs font-mono" style="color: var(--footer-text);">
+                    &copy; 2026 Chen, Peng-Jun. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => { mobileMenu.classList.add('open'); });
+        menuClose.addEventListener('click', () => { mobileMenu.classList.remove('open'); });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { mobileMenu.classList.remove('open'); });
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'var(--nav-scroll)';
+                navbar.style.borderBottom = '1px solid var(--border-light)';
+            } else {
+                navbar.style.background = 'var(--glass-bg)';
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+        const typewriterEl = document.getElementById('typewriter');
+        const phrases = ['Web Frontend Developer', 'Discord Automation', 'Cloud Deployer'];
+        let phraseIndex = 0, charIndex = 0, isDeleting = false, typeSpeed = 80;
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 40;
+            } else {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 80;
+            }
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typeSpeed = 2000; isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; typeSpeed = 500;
+            }
+            setTimeout(typeWriter, typeSpeed);
+        }
+        typeWriter();
+
+        const sectionFades = document.querySelectorAll('.section-fade');
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, observerOptions);
+        sectionFades.forEach(section => { observer.observe(section); });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.hero-glow').forEach((glow, index) => {
+                const speed = 0.1 + index * 0.05;
+                glow.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        const saved = localStorage.getItem('theme') || 'dark';
+        setTheme(saved);
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
