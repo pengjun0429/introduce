@@ -247,34 +247,69 @@
         .project-link-btn { transition: all 0.3s ease; }
         .project-link-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,240,255,0.3); }
 
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .nav-actions .divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-light);
+            margin: 0 0.35rem;
+        }
         .theme-toggle {
             background: var(--toggle-bg);
             border: 1px solid var(--border-light);
             color: var(--text);
-            width: 40px; height: 40px; border-radius: 10px;
+            width: 34px; height: 34px;
+            border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: all 0.3s;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
         }
         .theme-toggle:hover {
             background: var(--toggle-hover);
-            transform: scale(1.05);
+            color: #00f0ff;
         }
         .lang-switch {
             background: var(--toggle-bg);
             border: 1px solid var(--border-light);
             color: var(--text);
-            padding: 0.4rem 0.75rem;
-            border-radius: 10px;
+            padding: 0.3rem 0.65rem;
+            border-radius: 8px;
             font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
             text-decoration: none;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            height: 34px;
+            display: flex;
+            align-items: center;
         }
         .lang-switch:hover {
             background: var(--toggle-hover);
             color: #00f0ff;
+        }
+        .menu-btn {
+            background: var(--toggle-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            display: none; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .menu-btn:hover {
+            background: var(--toggle-hover);
+            color: #00f0ff;
+        }
+        @media (max-width: 768px) {
+            .menu-btn { display: flex; }
         }
 
         @media (max-width: 768px) {
@@ -300,19 +335,22 @@
                     </span>
                 </a>
                 <div class="flex items-center gap-3">
-                    <div class="hidden md:flex items-center space-x-8">
+                    <div class="hidden md:flex items-center space-x-6">
                         <a href="#about" class="nav-link text-sm font-medium text-white/70 tracking-wide">About</a>
                         <a href="#contact" class="nav-link text-sm font-medium text-white/70 tracking-wide">Connect</a>
                         <a href="#projects" class="nav-link text-sm font-medium text-white/70 tracking-wide">Projects</a>
                         <a href="#skills" class="nav-link text-sm font-medium text-white/70 tracking-wide">Skills</a>
                     </div>
-                    <a href="./" class="lang-switch">繁</a>
-                    <button class="theme-toggle" id="themeToggle" aria-label="切換主題">
-                        <i class="fas fa-moon" id="themeIcon"></i>
-                    </button>
-                    <button class="md:hidden text-white/70 hover:text-neonblue transition-colors" id="menuToggle" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
+                    <div class="nav-actions">
+                        <a href="./" class="lang-switch">繁</a>
+                        <div class="divider"></div>
+                        <button class="theme-toggle" id="themeToggle" aria-label="切換主題">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                        </button>
+                        <button class="menu-btn" id="menuToggle" aria-label="選單">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
