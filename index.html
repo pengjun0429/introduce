@@ -3,61 +3,435 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PengJun · 自我介紹</title>
-  <link rel="stylesheet" href="style.css">
+  <title>PengJun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --accent: #6c5ce7;
+      --accent2: #00cec9;
+      --gradient: linear-gradient(135deg, #6c5ce7, #00cec9);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    .cursor-follow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,92,231,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .hero-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 40px rgba(108,92,231,0.3);
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .hero-avatar:hover { transform: scale(1.05); }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero .subtitle span {
+      color: var(--accent2);
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-tags span {
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint .arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Sections */
+    section { padding: 5rem 1.5rem; }
+
+    .section-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    /* About */
+    #about .section-inner p {
+      color: #b0b0c0;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    #about .section-inner p:last-child { margin-bottom: 0; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,92,231,0.1);
+    }
+
+    .skill-card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .skill-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .skill-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Social */
+    #social .section-inner { text-align: center; }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,206,201,0.08);
+    }
+
+    .social-link .emoji { font-size: 1.4rem; }
+    .social-link .info { text-align: left; }
+    .social-link .label { font-size: 0.8rem; color: var(--muted); }
+    .social-link .value { font-size: 0.95rem; font-weight: 500; }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer .mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .hero { min-height: 90vh; padding: 1.5rem; }
+      section { padding: 3rem 1.25rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .social-links { grid-template-columns: 1fr; }
+    }
+
+    /* Fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body>
 
-<div id="app">
-  <header class="banner-wrap">
-    <div class="banner"></div>
-  </header>
+<div class="cursor-follow" id="cursorGlow"></div>
 
-  <main class="container">
-    <div class="avatar-wrap">
-      <img id="avatarImg" src="https://avatars.githubusercontent.com/u/180271104?v=4" alt="avatar">
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-avatar">
+    <img src="https://avatars.githubusercontent.com/u/180271104?v=4" alt="PengJun">
+  </div>
+  <h1>PengJun</h1>
+  <p class="subtitle">&gt; <span id="typing"></span><span class="cursor-blink">_</span></p>
+  <div class="hero-tags">
+    <span>學生</span>
+    <span>開發者</span>
+    <span>網頁設計</span>
+    <span>學習中</span>
+  </div>
+  <div class="scroll-hint">
+    <span>往下探索</span>
+    <div class="arrow"></div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner fade-in">
+    <p class="section-label">/ about</p>
+    <h2 class="section-title">關於我</h2>
+    <p>我是 <strong>PengJun</strong>，一位對程式開發充滿熱情的學生。</p>
+    <p>喜歡透過程式碼來解決問題，從網頁前端到後端，都有涉獵。對我來說，寫程式不只是技術，更是一種創造的過程。</p>
+    <p>目前正積極學習各種開發技能，期待能做出更多有趣的作品。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-inner fade-in">
+    <p class="section-label">/ skills</p>
+    <h2 class="section-title">技能</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon">🌐</div>
+        <h3>前端開發</h3>
+        <p>HTML / CSS / JavaScript</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⚙️</div>
+        <h3>後端開發</h3>
+        <p>Node.js / API 設計</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🎨</div>
+        <h3>UI 設計</h3>
+        <p>網頁設計 / 視覺編排</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📚</div>
+        <h3>持續學習</h3>
+        <p>新技術 / 框架研究</p>
+      </div>
     </div>
-    <div class="profile-header">
-      <h1>PengJun</h1>
-      <p class="handle">@pengjun_0429</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Social -->
+<section id="social">
+  <div class="section-inner fade-in">
+    <p class="section-label">/ connect</p>
+    <h2 class="section-title">與我聯繫</h2>
+    <p style="color: var(--muted); margin-bottom: 0.5rem;">歡迎追蹤或聯絡我</p>
+    <div class="social-links">
+      <a href="https://github.com/pengjun0429" target="_blank" class="social-link">
+        <span class="emoji">🐙</span>
+        <div class="info">
+          <div class="label">GitHub</div>
+          <div class="value">@pengjun0429</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cpg_0429" target="_blank" class="social-link">
+        <span class="emoji">📸</span>
+        <div class="info">
+          <div class="label">Instagram</div>
+          <div class="value">@cpg_0429</div>
+        </div>
+      </a>
+      <a href="https://discord.com/users/pengjun_0429" target="_blank" class="social-link">
+        <span class="emoji">💬</span>
+        <div class="info">
+          <div class="label">Discord</div>
+          <div class="value">@pengjun_0429</div>
+        </div>
+      </a>
     </div>
+  </div>
+</section>
 
-    <section class="bio">
-      <h2>自我介紹</h2>
-      <p>嗨！我是 <strong>PengJun</strong>，一個熱愛程式開發的學生。</p>
-      <p>喜歡研究網頁開發、設計、以及各種新技術。</p>
-      <p>目前正在學習更多前後端技術，持續精進自己！</p>
-    </section>
+<footer>
+  <p>© 2026 <span class="mono">PengJun</span></p>
+</footer>
 
-    <section class="info-grid">
-      <div class="card">
-        <h3>GitHub</h3>
-        <p><a href="https://github.com/pengjun0429" target="_blank">@pengjun0429</a></p>
-      </div>
-      <div class="card">
-        <h3>Instagram</h3>
-        <p><a href="https://www.instagram.com/cpg_0429" target="_blank">@cpg_0429</a></p>
-      </div>
-      <div class="card">
-        <h3>Discord</h3>
-        <p>@pengjun_0429</p>
-      </div>
-      <div class="card">
-        <h3>身分</h3>
-        <p>學生 · 開發者</p>
-      </div>
-    </section>
+<script>
+  // Typing effect
+  const phrases = ['console.log("Hello, World!")', 'npm run dev', 'git commit -m "update"', '你好，我是 PengJun'];
+  let pi = 0, ci = 0, isDel = false;
+  const el = document.getElementById('typing');
 
-    <section class="projects">
-      <h2>專案作品</h2>
-      <div class="project-card">
-        <h3>chaio-profile</h3>
-        <p>VTuber 個人介紹頁面 · 可編輯個人檔案</p>
-        <a href="https://chaio-profile.vercel.app" target="_blank">前往查看 →</a>
-      </div>
-    </section>
-  </main>
-</div>
+  function tick() {
+    const full = phrases[pi];
+    if (!isDel) {
+      el.textContent = full.slice(0, ci + 1);
+      ci++;
+      if (ci === full.length) { setTimeout(() => { isDel = true; tick(); }, 1500); return; }
+    } else {
+      el.textContent = full.slice(0, ci - 1);
+      ci--;
+      if (ci === 0) { isDel = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(tick, isDel ? 40 : 80);
+  }
+  tick();
 
+  // Cursor glow
+  document.addEventListener('mousemove', (e) => {
+    const g = document.getElementById('cursorGlow');
+    g.style.left = e.clientX + 'px';
+    g.style.top = e.clientY + 'px';
+  });
+
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
