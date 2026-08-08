@@ -324,7 +324,7 @@
             transition: width 0.1s linear;
         }
         .back-to-top {
-            position: fixed; bottom: 2rem; right: 2rem; z-index: 9997;
+            position: fixed; bottom: 2rem; left: 2rem; z-index: 9997;
             width: 46px; height: 46px; border-radius: 12px;
             background: var(--glass-card-bg); border: 1px solid var(--border-light);
             color: #00f0ff; display: flex; align-items: center; justify-content: center;
@@ -338,6 +338,26 @@
         #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
         .hero-name { background-size: 200% auto; animation: shimmer 8s linear infinite; }
+
+        .contact-fab {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 9997;
+            width: 60px; height: 60px; border-radius: 18px;
+            background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(112,0,255,0.2));
+            border: 1px solid rgba(0,240,255,0.4);
+            color: #00f0ff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: 1; visibility: visible;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 0 24px rgba(0,240,255,0.3), 0 0 40px rgba(112,0,255,0.15);
+            transition: all 0.3s ease;
+            animation: breathe 2.5s ease-in-out infinite;
+        }
+        .contact-fab:hover {
+            background: linear-gradient(135deg, rgba(0,240,255,0.35), rgba(112,0,255,0.3));
+            transform: scale(1.1) rotate(4deg);
+            box-shadow: 0 0 34px rgba(0,240,255,0.6), 0 0 60px rgba(112,0,255,0.35);
+            color: #fff;
+        }
+        .contact-fab i { font-size: 1.35rem; }
 
         .spotlight {
             position: relative; overflow: hidden;
@@ -781,6 +801,10 @@
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
         <i class="fas fa-arrow-up"></i>
     </button>
+
+    <a href="mailto:connect@damcurryrice.com" target="_blank" rel="noopener noreferrer" class="contact-fab" aria-label="Contact me">
+        <i class="fas fa-envelope"></i>
+    </a>
 
     <script>
         const cursorGlow = document.getElementById('cursorGlow');
