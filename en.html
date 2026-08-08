@@ -316,11 +316,63 @@
             .hero-glow { width: 300px; height: 300px; }
             .cursor-glow { display: none; }
         }
+
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0; height: 3px; z-index: 10000;
+            background: linear-gradient(90deg, #00f0ff, #7000ff, #ff007f);
+            box-shadow: 0 0 12px rgba(0,240,255,0.6);
+            transition: width 0.1s linear;
+        }
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 9997;
+            width: 46px; height: 46px; border-radius: 12px;
+            background: var(--glass-card-bg); border: 1px solid var(--border-light);
+            color: #00f0ff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(0,240,255,0.15);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: rgba(0,240,255,0.15); color: #fff; box-shadow: 0 0 30px rgba(0,240,255,0.4); }
+        #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .hero-name { background-size: 200% auto; animation: shimmer 8s linear infinite; }
+
+        .spotlight {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(112,0,255,0.12), rgba(255,0,127,0.08));
+            border: 1px solid rgba(0,240,255,0.15);
+        }
+        .spotlight::before {
+            content: ''; position: absolute; top: -60%; left: -20%; width: 140%; height: 220%;
+            background: conic-gradient(from 0deg, transparent 0%, rgba(0,240,255,0.12) 12%, transparent 25%, rgba(112,0,255,0.12) 40%, transparent 55%, rgba(255,0,127,0.12) 70%, transparent 85%);
+            animation: spotlight-rotate 12s linear infinite;
+        }
+        @keyframes spotlight-rotate { to { transform: rotate(360deg); } }
+        .spotlight > * { position: relative; z-index: 1; }
+        .spotlight:hover { border-color: rgba(0,240,255,0.4); }
+        .spotlight-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.35rem 0.9rem; border-radius: 9999px; font-family: 'Fira Code', monospace;
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+            background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); color: #00f0ff;
+        }
+        .spotlight-logo {
+            width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(112,0,255,0.15));
+            border: 1px solid rgba(0,240,255,0.25);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Fira Code', monospace; font-size: 1.6rem; font-weight: 700; color: #fff;
+            box-shadow: 0 0 30px rgba(0,240,255,0.2), inset 0 0 20px rgba(112,0,255,0.15);
+        }
     </style>
 </head>
 <body class="relative">
 
+    <div class="scroll-progress" id="scrollProgress"></div>
     <div class="grid-bg"></div>
+    <canvas id="particles"></canvas>
     <div class="scanline"></div>
     <div class="cursor-glow" id="cursorGlow"></div>
 
@@ -383,7 +435,7 @@
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 leading-tight">
                 <span class="text-white">Hi, I'm</span>
                 <br>
-                <span class="bg-gradient-to-r from-neonblue via-neonpurple to-neonpink bg-clip-text text-transparent">PengJun</span>
+                <span class="hero-name bg-gradient-to-r from-neonblue via-neonpurple to-neonpink bg-clip-text text-transparent">PengJun</span>
             </h1>
             <div class="text-xs sm:text-sm font-mono font-bold text-neonblue/70 tracking-widest uppercase mb-6">
                 [ Chen, Peng-Jun ]
@@ -456,6 +508,22 @@
                     </h2>
                     <div class="h-[1px] flex-grow bg-white/10" style="background: var(--section-line);"></div>
                 </div>
+
+                <a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer" class="spotlight glass-card rounded-2xl p-6 sm:p-10 mb-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left group">
+                    <div class="spotlight-logo">T</div>
+                    <div class="flex-1">
+                        <div class="flex flex-col sm:flex-row items-center gap-3 mb-3">
+                            <span class="spotlight-badge"><i class="fas fa-bolt"></i> Featured</span>
+                            <h3 class="text-xl sm:text-2xl font-bold" style="color: var(--card-title);">TaiWeb</h3>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--card-desc);">
+                            Taiwan local tech brand ecosystem. One account, one entrance — all your digital tools under one roof.
+                        </p>
+                    </div>
+                    <span class="project-link-btn inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold btn-neon-blue flex-shrink-0">
+                        <i class="fas fa-external-link-alt"></i>Visit TaiWeb
+                    </span>
+                </a>
 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                     <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 md:p-8 text-center group">
@@ -696,6 +764,9 @@
                     <a href="mailto:pengjun0429@gmail.com" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/50 hover:text-neonblue hover:border-neonblue/30 transition-all duration-300" aria-label="Email">
                         <i class="fas fa-envelope text-xl"></i>
                     </a>
+                    <a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-white/50 hover:text-neonblue hover:border-neonblue/30 transition-all duration-300" aria-label="TaiWeb">
+                        <i class="fas fa-globe text-xl"></i>
+                    </a>
                 </div>
             </div>
 
@@ -707,12 +778,70 @@
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <script>
         const cursorGlow = document.getElementById('cursorGlow');
         document.addEventListener('mousemove', (e) => {
             cursorGlow.style.left = e.clientX + 'px';
             cursorGlow.style.top = e.clientY + 'px';
         });
+
+        const scrollProgress = document.getElementById('scrollProgress');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            backToTop.classList.toggle('show', scrollTop > 600);
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const pCanvas = document.getElementById('particles');
+        const pCtx = pCanvas.getContext('2d');
+        const pColors = ['0,240,255', '112,0,255', '255,0,127'];
+        let particles = [];
+        function resizeParticles() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+        function initParticles() {
+            const count = Math.min(60, Math.floor(window.innerWidth / 24));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * pCanvas.width,
+                y: Math.random() * pCanvas.height,
+                r: Math.random() * 2 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                c: pColors[Math.floor(Math.random() * pColors.length)]
+            }));
+        }
+        function drawParticles() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > pCanvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > pCanvas.height) p.vy *= -1;
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                pCtx.fillStyle = `rgba(${p.c},0.35)`;
+                pCtx.fill();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const dx = p.x - q.x, dy = p.y - q.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 120) {
+                        pCtx.strokeStyle = `rgba(${p.c},${(1 - dist / 120) * 0.15})`;
+                        pCtx.lineWidth = 1;
+                        pCtx.beginPath();
+                        pCtx.moveTo(p.x, p.y); pCtx.lineTo(q.x, q.y);
+                        pCtx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        resizeParticles(); initParticles(); drawParticles();
+        window.addEventListener('resize', () => { resizeParticles(); initParticles(); });
 
         const menuToggle = document.getElementById('menuToggle');
         const menuClose = document.getElementById('menuClose');
