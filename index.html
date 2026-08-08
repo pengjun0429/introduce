@@ -341,7 +341,7 @@
         .hero-name { background-size: 200% auto; animation: shimmer 8s linear infinite; }
 
         .contact-fab {
-            position: fixed; bottom: 2rem; right: 2rem; z-index: 9997;
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 9997;
             width: 60px; height: 60px; border-radius: 18px;
             background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(112,0,255,0.2));
             border: 1px solid rgba(0,240,255,0.4);
@@ -354,7 +354,7 @@
         }
         .contact-fab:hover {
             background: linear-gradient(135deg, rgba(0,240,255,0.35), rgba(112,0,255,0.3));
-            transform: scale(1.1) rotate(4deg);
+            transform: translateX(-50%) scale(1.1) rotate(4deg);
             box-shadow: 0 0 34px rgba(0,240,255,0.6), 0 0 60px rgba(112,0,255,0.35);
             color: #fff;
         }
