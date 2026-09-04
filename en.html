@@ -53,6 +53,28 @@
                     return true;
                 }
             }, true);
+
+            // Automatically start at the very top upon entering/reloading
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            window.scrollTo(0, 0);
+
+            function ensureTop() {
+                if (!window.location.hash || window.location.hash === '#hero') {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', ensureTop);
+            window.addEventListener('load', function() {
+                ensureTop();
+                setTimeout(ensureTop, 20);
+                setTimeout(ensureTop, 100);
+            });
+            window.addEventListener('pageshow', ensureTop);
         })();
     </script>
 
