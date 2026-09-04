@@ -1,0 +1,5 @@
+# Cloudflare Pages & Workers Static Assets Redirects
+/en     /en.html   200
+/en/    /en.html   200
+/ja     /index.html 200
+/ja/    /index.html 200
