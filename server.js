@@ -18,7 +18,11 @@ app.get(['/en', '/en/'], (req, res) => {
 });
 
 app.get(['/ja', '/ja/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'ja.html'));
+});
+
+app.get(['/zh-cn', '/zh-cn/', '/zh', '/zh/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'zh-cn.html'));
 });
 
 app.get('/', (req, res) => {

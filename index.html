@@ -3,27 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陳芃均 · 蛋包咖哩飯 | Web 前端工程師</title>
-    <meta name="description" content="陳芃均（蛋包咖哩飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。">
+    <title>陳芃均 · 咖哩蛋包飯 | Web 前端工程師</title>
+    <meta name="description" content="陳芃均（咖哩蛋包飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#090d16">
     <meta name="author" content="陳芃均">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="蛋包咖哩飯">
+    <meta property="og:site_name" content="咖哩蛋包飯">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:url" content="https://damcurryrice.com/">
-    <meta property="og:title" content="陳芃均 · 蛋包咖哩飯 | Web 前端工程師">
-    <meta property="og:description" content="陳芃均（蛋包咖哩飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。">
-    <meta property="og:image" content="https://damcurryrice.com/og-image.svg">
+    <meta property="og:title" content="陳芃均 · 咖哩蛋包飯 | Web 前端工程師">
+    <meta property="og:description" content="陳芃均（咖哩蛋包飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。">
+    <meta property="og:image" content="https://damcurryrice.com/avatar.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="陳芃均 · 蛋包咖哩飯 | Web 前端工程師">
-    <meta name="twitter:description" content="陳芃均（蛋包咖哩飯）— Web 前端工程師，專注現代 Web 技術與實用專案。">
-    <meta name="twitter:image" content="https://damcurryrice.com/og-image.svg">
+    <meta name="twitter:title" content="陳芃均 · 咖哩蛋包飯 | Web 前端工程師">
+    <meta name="twitter:description" content="陳芃均（咖哩蛋包飯）— Web 前端工程師，專注現代 Web 技術與實用專案。">
+    <meta name="twitter:image" content="https://damcurryrice.com/avatar.jpg">
     <link rel="canonical" href="https://damcurryrice.com/">
     <link rel="alternate" hreflang="zh-Hant" href="https://damcurryrice.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://damcurryrice.com/zh-cn/">
     <link rel="alternate" hreflang="en" href="https://damcurryrice.com/en/">
+    <link rel="alternate" hreflang="ja" href="https://damcurryrice.com/ja/">
     <link rel="alternate" hreflang="x-default" href="https://damcurryrice.com/">
-    <link rel="icon" href="/favicon.svg">
+    <link rel="icon" type="image/jpeg" href="/avatar.jpg">
+    <link rel="apple-touch-icon" href="/avatar.jpg">
 
     <!-- Global fetch & environment compatibility polyfill -->
     <script>
@@ -260,10 +263,12 @@
             box-shadow: var(--card-shadow);
             display: inline-flex;
             justify-content: center;
-            max-width: 100%;
+            width: 100%;
+            max-width: 350px;
         }
 
         .discord-widget-wrapper iframe {
+            width: 100%;
             max-width: 100%;
             display: block;
         }
@@ -274,11 +279,11 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "陳芃均",
-      "alternateName": "蛋包咖哩飯",
+      "alternateName": "咖哩蛋包飯",
       "url": "https://damcurryrice.com/",
       "email": "connect@damcurryrice.com",
       "jobTitle": "Web 前端工程師",
-      "description": "陳芃均（蛋包咖哩飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。",
+      "description": "陳芃均（咖哩蛋包飯）— Web 前端工程師，專注現代 Web 技術、Discord 自動化與實用專案。",
       "sameAs": [
         "https://github.com/pengjun0429",
         "https://www.instagram.com/cpg_0429/",
@@ -287,8 +292,15 @@
       "knowsAbout": ["Web Frontend", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue", "Next.js", "Discord Automation", "Cloudflare"]
     }
     </script>
+    <script>
+        // Ensure the page automatically starts at the top on entry
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
 </head>
-<body class="relative antialiased selection:bg-indigo-500/20">
+<body class="relative antialiased selection:bg-indigo-500/20 overflow-x-hidden w-full">
 
     <div class="scroll-line" id="scrollProgress"></div>
     <div class="fixed inset-0 pointer-events-none bg-grid z-0 opacity-40"></div>
@@ -297,16 +309,14 @@
     <header class="fixed top-0 left-0 w-full z-50 glass-panel" id="navbar">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
-            <a href="#hero" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
-                <span class="w-7 h-7 rounded-lg bg-indigo-600/10 dark:bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">
-                    CPG
-                </span>
-                <span class="font-bold text-slate-900 dark:text-slate-100">陳芃均</span>
-                <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40">蛋包咖哩飯</span>
+            <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+                <img src="/avatar.jpg" alt="陳芃均" class="w-7 h-7 rounded-full object-cover border border-indigo-500/30 shrink-0 shadow-xs" referrerPolicy="no-referrer">
+                <span class="font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">陳芃均</span>
+                <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 hidden sm:inline-block whitespace-nowrap">咖哩蛋包飯</span>
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
                 <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">關於</a>
                 <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">專案</a>
                 <a href="#community" class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors font-semibold">
@@ -316,35 +326,50 @@
                 <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">連結</a>
             </nav>
 
-            <!-- Actions: Lang, Theme, Mobile Menu -->
-            <div class="flex items-center gap-2.5">
+            <!-- Actions: Lang, Theme, Mobile/Tablet Menu -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
                 <!-- Language Switcher -->
-                <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium" role="navigation" aria-label="切換語言">
-                    <a href="/" class="px-2 py-1 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs font-semibold">繁</a>
-                    <a href="/en/" class="px-2 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">EN</a>
+                <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium shrink-0" role="navigation" aria-label="切換語言">
+                    <a href="/" class="px-1.5 py-1 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs font-semibold" title="繁體中文">繁</a>
+                    <a href="/zh-cn/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="简体中文">简</a>
+                    <a href="/en/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="English">EN</a>
+                    <a href="/ja/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="日本語">日</a>
                 </div>
 
                 <!-- Dark / Light Theme Toggle Button -->
-                <button id="themeToggle" class="w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors" aria-label="切換深淺模式">
+                <button id="themeToggle" class="w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="切換深淺模式">
                     <i id="themeIcon" class="fas fa-moon text-sm"></i>
                 </button>
 
-                <!-- Mobile Hamburger Button -->
-                <button id="menuToggle" class="md:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200" aria-label="開啟選單">
+                <!-- Mobile & Tablet Hamburger Button -->
+                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="開啟選單">
                     <i class="fas fa-bars text-sm"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-4 space-y-3 text-sm font-medium">
-            <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">關於我</a>
-            <a href="#projects" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">作品專案</a>
-            <a href="#community" class="block py-1.5 text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-2">
-                <i class="fab fa-discord"></i>社群推薦 (Discord)
+        <!-- Mobile & Tablet Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium shadow-lg">
+            <a href="#about" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>關於我</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
             </a>
-            <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">專業技能</a>
-            <a href="#contact" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">聯繫管道</a>
+            <a href="#projects" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>作品專案</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+            <a href="#community" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 transition-colors">
+                <span class="flex items-center gap-2"><i class="fab fa-discord"></i>社群推薦 (Discord)</span>
+                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+            <a href="#skills" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>專業技能</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+            <a href="#contact" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>聯繫管道</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
         </div>
     </header>
 
@@ -360,7 +385,7 @@
 
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4 leading-tight">
                 哈囉，我是 <span class="text-indigo-600 dark:text-indigo-400">陳芃均</span>
-                <span class="block text-2xl sm:text-4xl text-slate-600 dark:text-slate-400 font-medium mt-1">（蛋包咖哩飯）</span>
+                <span class="block text-2xl sm:text-4xl text-slate-600 dark:text-slate-400 font-medium mt-1">（咖哩蛋包飯）</span>
             </h1>
 
             <div class="h-8 flex items-center text-base sm:text-lg font-mono text-slate-600 dark:text-slate-400 mb-6">
@@ -397,7 +422,7 @@
                         <div class="w-20 h-20 rounded-full bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mb-3">
                             <i class="fas fa-terminal"></i>
                         </div>
-                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">陳芃均 · 蛋包咖哩飯</h3>
+                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">陳芃均 · 咖哩蛋包飯</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Frontend & Discord Automation</p>
                         <div class="mt-4 flex flex-wrap justify-center gap-1.5">
                             <span class="text-[11px] font-mono px-2 py-0.5 rounded tag-pill">TypeScript</span>
@@ -558,10 +583,10 @@
                             <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">CSS Grid</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
-                            <a href="https://pengjun0429.github.io/country/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
+                            <a href="https://pengjun0429.github.io/ziyou-democracy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
                                 <i class="fas fa-external-link-alt"></i>前往瀏覽
                             </a>
-                            <a href="https://github.com/pengjun0429/country" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                            <a href="https://github.com/pengjun0429/ziyou-democracy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
                                 <i class="fab fa-github"></i>原始碼
                             </a>
                         </div>
@@ -792,7 +817,7 @@
     <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 px-4 sm:px-6 relative z-10 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © 2026 陳芃均（蛋包咖哩飯）. 保留所有權利。
+                © 2026 陳芃均（咖哩蛋包飯）. 保留所有權利。
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -803,8 +828,8 @@
         </div>
     </footer>
 
-    <!-- Back to top floating button -->
-    <button id="backToTop" class="btn-top hide fixed bottom-6 right-6 z-40 w-10 h-10 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-md text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center cursor-pointer" aria-label="返回頂部">
+    <!-- Back to top floating button (min 44px for touch targets) -->
+    <button id="backToTop" class="btn-top hide fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center cursor-pointer" aria-label="返回頂部">
         <i class="fas fa-chevron-up text-sm"></i>
     </button>
 
@@ -911,6 +936,13 @@
             setTimeout(typeLoop, speed);
         }
         typeLoop();
+
+        // Ensure scrolled to top on page load
+        window.addEventListener('load', () => {
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+            }
+        });
     </script>
 </body>
 </html>
