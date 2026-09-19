@@ -12,17 +12,17 @@ const HOST = '0.0.0.0';
 // Serve static assets from the root directory
 app.use(express.static(__dirname));
 
-// Route handlers for language paths
+// Route handlers for language paths (serves from subdirectories)
 app.get(['/en', '/en/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'en.html'));
+  res.sendFile(path.join(__dirname, 'en', 'index.html'));
 });
 
 app.get(['/ja', '/ja/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'ja.html'));
+  res.sendFile(path.join(__dirname, 'ja', 'index.html'));
 });
 
 app.get(['/zh-cn', '/zh-cn/', '/zh', '/zh/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'zh-cn.html'));
+  res.sendFile(path.join(__dirname, 'zh-cn', 'index.html'));
 });
 
 app.get('/', (req, res) => {

@@ -1,9 +1,10 @@
 # Cloudflare Pages & Workers Static Assets Redirects
-/en        /en.html      200
-/en/       /en.html      200
-/ja        /ja.html      200
-/ja/       /ja.html      200
-/zh-cn     /zh-cn.html   200
-/zh-cn/    /zh-cn.html   200
-/zh        /zh-cn.html   200
-/zh/       /zh-cn.html   200
+# Language aliases - point to subdirectory index.html
+/en        /en/index.html      200
+/en/       /en/index.html      200
+/ja        /ja/index.html      200
+/ja/       /ja/index.html      200
+/zh-cn     /zh-cn/index.html   200
+/zh-cn/    /zh-cn/index.html   200
+/zh        /zh-cn/index.html   200
+/zh/       /zh-cn/index.html   200
