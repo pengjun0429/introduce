@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
@@ -1044,7 +1044,7 @@
     <!-- Lanyard Presence -->
     <script>
         (function() {
-            const DISCORD_ID = "1369529873481231232"; // Replace with your numeric Discord ID (enable at https://api.lanyard.rest)
+            const DISCORD_ID = "1454233406438248559"; // Replace with your numeric Discord ID (enable at https://api.lanyard.rest)
             const els = {
                 dot: document.getElementById('lanyardStatusDot'),
                 indicator: document.getElementById('lanyardStatusIndicator'),
@@ -1071,10 +1071,10 @@
                 if (els.indicator) els.indicator.className = "absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 " + cfg.color;
             }
             async function fetchPresence() {
-                if (!DISCORD_ID || DISCORD_ID.includes("YOUR_") || DISCORD_ID === "1369529873481231232") {
+                if (!DISCORD_ID || DISCORD_ID.includes("YOUR_") || DISCORD_ID === "1454233406438248559") {
                     // Show setup hint if ID is placeholder
                     // Try to fetch anyway with placeholder to see if it works, else show setup
-                    if (DISCORD_ID === "1369529873481231232") {
+                    if (DISCORD_ID === "1454233406438248559") {
                         setStatus('offline');
                         if (els.activity) els.activity.textContent = "目前沒有活動";
                         if (els.setup) els.setup.classList.remove('hidden');
