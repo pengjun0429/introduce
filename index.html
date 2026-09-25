@@ -333,17 +333,24 @@
 
             <!-- Actions: Lang, Theme, Mobile/Tablet Menu -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Language Switcher -->
-                <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium shrink-0" role="navigation" aria-label="切換語言">
-                    <a href="/" class="px-1.5 py-1 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs font-semibold" title="繁體中文">繁</a>
-                    <a href="/zh-cn/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="简体中文">简</a>
-                    <a href="/en/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="English">EN</a>
-                    <a href="/ja/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="日本語">日</a>
-                    <a href="/ko/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="한국어">KO</a>
-                    <a href="/es/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Español">ES</a>
-                    <a href="/vi/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Tiếng Việt">VI</a>
-                    <a href="/fr/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Français">FR</a>
-                    <a href="/de/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Deutsch">DE</a>
+                <!-- Language Switcher Dropdown -->
+                <div class="relative" id="langSwitcher">
+                    <button id="langToggle" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-haspopup="true" aria-expanded="false" aria-label="切換語言">
+                        <i class="fas fa-globe text-[11px]"></i>
+                        <span>繁</span>
+                        <i id="langChevron" class="fas fa-chevron-down text-[10px] opacity-60 transition-transform"></i>
+                    </button>
+                    <div id="langMenu" class="hidden absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl overflow-hidden z-50 py-1">
+                        <a href="/" class="flex items-center justify-between px-3 py-2 text-xs font-medium bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300" title="繁體中文"><span>繁體中文</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">繁</span><i class="fas fa-check text-[10px]"></i></span></a>
+                        <a href="/zh-cn/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="简体中文"><span>简体中文</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">简</span></span></a>
+                        <a href="/en/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="English"><span>English</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">EN</span></span></a>
+                        <a href="/ja/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="日本語"><span>日本語</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">日</span></span></a>
+                        <a href="/ko/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="한국어"><span>한국어</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">KO</span></span></a>
+                        <a href="/es/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="Español"><span>Español</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">ES</span></span></a>
+                        <a href="/vi/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="Tiếng Việt"><span>Tiếng Việt</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">VI</span></span></a>
+                        <a href="/fr/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="Français"><span>Français</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">FR</span></span></a>
+                        <a href="/de/" class="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-colors" title="Deutsch"><span>Deutsch</span><span class="flex items-center gap-1.5"><span class="text-[11px] opacity-60">DE</span></span></a>
+                    </div>
                 </div>
 
                 <!-- Dark / Light Theme Toggle Button -->
@@ -877,6 +884,36 @@
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
+
+
+        // Language Dropdown
+        const langToggle = document.getElementById('langToggle');
+        const langMenu = document.getElementById('langMenu');
+        const langChevron = document.getElementById('langChevron');
+        const langSwitcher = document.getElementById('langSwitcher');
+        if (langToggle && langMenu && langSwitcher) {
+            langToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = langMenu.classList.contains('hidden');
+                langMenu.classList.toggle('hidden', !isHidden);
+                langToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                if (langChevron) langChevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+            });
+            document.addEventListener('click', (e) => {
+                if (!langMenu.classList.contains('hidden') && !langSwitcher.contains(e.target)) {
+                    langMenu.classList.add('hidden');
+                    langToggle.setAttribute('aria-expanded', 'false');
+                    if (langChevron) langChevron.style.transform = '';
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !langMenu.classList.contains('hidden')) {
+                    langMenu.classList.add('hidden');
+                    langToggle.setAttribute('aria-expanded', 'false');
+                    if (langChevron) langChevron.style.transform = '';
+                }
+            });
+        }
 
         // Scroll progress & back to top
         const scrollProgress = document.getElementById('scrollProgress');
