@@ -1044,7 +1044,7 @@
     <!-- Lanyard Presence -->
     <script>
         (function() {
-            const DISCORD_ID = "1454233406438248559"; // Replace with your numeric Discord ID (enable at https://api.lanyard.rest)
+            const DISCORD_ID = "1454233406438248559";
             const els = {
                 dot: document.getElementById('lanyardStatusDot'),
                 indicator: document.getElementById('lanyardStatusIndicator'),
@@ -1071,15 +1071,11 @@
                 if (els.indicator) els.indicator.className = "absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 " + cfg.color;
             }
             async function fetchPresence() {
-                if (!DISCORD_ID || DISCORD_ID.includes("YOUR_") || DISCORD_ID === "1454233406438248559") {
-                    // Show setup hint if ID is placeholder
-                    // Try to fetch anyway with placeholder to see if it works, else show setup
-                    if (DISCORD_ID === "1454233406438248559") {
-                        setStatus('offline');
-                        if (els.activity) els.activity.textContent = "Keine Aktivität";
-                        if (els.setup) els.setup.classList.remove('hidden');
-                        return;
-                    }
+                if (!DISCORD_ID || DISCORD_ID.includes("YOUR_")) {
+                    setStatus('offline');
+                    if (els.activity) els.activity.textContent = "Keine Aktivität";
+                    if (els.setup) els.setup.classList.remove('hidden');
+                    return;
                 }
                 try {
                     const res = await fetch("https://api.lanyard.rest/v1/users/" + DISCORD_ID);
@@ -1094,7 +1090,6 @@
                             if (els.avatar) els.avatar.src = "https://cdn.discordapp.com/avatars/" + data.discord_user.id + "/" + data.discord_user.avatar + "." + ext + "?size=128";
                         }
                     }
-                    // Activity
                     let actText = "Keine Aktivität";
                     if (data.activities && data.activities.length > 0) {
                         const act = data.activities.find(a => a.type === 0) || data.activities[0];
@@ -1105,7 +1100,6 @@
                         actText = "Offline";
                     }
                     if (els.activity) els.activity.textContent = actText;
-                    // Spotify
                     if (data.listening_to_spotify && data.spotify) {
                         if (els.spotify) els.spotify.classList.remove('hidden');
                         if (els.spotifyTrack) els.spotifyTrack.textContent = data.spotify.song;
