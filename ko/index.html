@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chen Peng-Jun · 카레 오므라이스 | 학생</title>
+    <meta name="description" content="Chen Peng-Jun (카레 오므라이스) — 프로그래밍과 마이크로네이션 연구를 좋아하는 학생.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="theme-color" content="#090d16">
+    <meta name="author" content="Chen Peng-Jun">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="카레 오므라이스">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:url" content="https://damcurryrice.com/ko/">
+    <meta property="og:title" content="Chen Peng-Jun · 카레 오므라이스 | 학생">
+    <meta property="og:description" content="Chen Peng-Jun (카레 오므라이스) — 프로그래밍과 마이크로네이션 연구를 좋아하는 학생.">
+    <meta property="og:image" content="https://damcurryrice.com/avatar.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chen Peng-Jun · 카레 오므라이스 | 학생">
+    <meta name="twitter:description" content="Chen Peng-Jun (카레 오므라이스) — 프로그래밍과 마이크로네이션 연구를 좋아하는 학생.">
+    <meta name="twitter:image" content="https://damcurryrice.com/avatar.jpg">
+    <link rel="canonical" href="https://damcurryrice.com/ko/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://damcurryrice.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://damcurryrice.com/zh-cn/">
+    <link rel="alternate" hreflang="en" href="https://damcurryrice.com/en/">
+    <link rel="alternate" hreflang="ja" href="https://damcurryrice.com/ja/">
+    <link rel="alternate" hreflang="ko" href="https://damcurryrice.com/ko/">
+    <link rel="alternate" hreflang="es" href="https://damcurryrice.com/es/">
+    <link rel="alternate" hreflang="vi" href="https://damcurryrice.com/vi/">
+    <link rel="alternate" hreflang="fr" href="https://damcurryrice.com/fr/">
+    <link rel="alternate" hreflang="de" href="https://damcurryrice.com/de/">
+    <link rel="alternate" hreflang="x-default" href="https://damcurryrice.com/">
+    <link rel="icon" type="image/jpeg" href="/avatar.jpg">
+    <link rel="apple-touch-icon" href="/avatar.jpg">
+
+    <!-- Global fetch & environment compatibility polyfill -->
+    <script>
+        (function() {
+            try {
+                var _fetch = window.fetch;
+                var defineFetch = function(target) {
+                    try {
+                        Object.defineProperty(target, 'fetch', {
+                            get: function() { return _fetch; },
+                            set: function(val) { _fetch = val; },
+                            configurable: true,
+                            enumerable: true
+                        });
+                    } catch (e) {}
+                };
+                defineFetch(window);
+                if (typeof Window !== 'undefined' && Window.prototype) {
+                    defineFetch(Window.prototype);
+                }
+            } catch (err) {}
+
+            window.addEventListener('error', function(e) {
+                if (e && e.message && typeof e.message === 'string' && e.message.indexOf('fetch') !== -1 && e.message.indexOf('only a getter') !== -1) {
+                    if (e.preventDefault) e.preventDefault();
+                    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+                    return true;
+                }
+            }, true);
+
+            // Automatically start at the very top upon entering/reloading
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            window.scrollTo(0, 0);
+
+            function ensureTop() {
+                if (!window.location.hash || window.location.hash === '#hero') {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', ensureTop);
+            window.addEventListener('load', function() {
+                ensureTop();
+                setTimeout(ensureTop, 20);
+                setTimeout(ensureTop, 100);
+            });
+            window.addEventListener('pageshow', ensureTop);
+        })();
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: {
+                            blue: '#38bdf8',
+                            emerald: '#10b981',
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg-page: #090d16;
+            --bg-surface: #0f172a;
+            --bg-surface-elevated: #151e33;
+            --bg-muted: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --nav-bg: rgba(9, 13, 22, 0.82);
+            --badge-bg: rgba(99, 102, 241, 0.12);
+            --badge-text: #a5b4fc;
+            --badge-border: rgba(99, 102, 241, 0.25);
+            --accent-primary: #6366f1;
+            --accent-hover: #818cf8;
+            --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+            --card-hover-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #f1f5f9;
+            --bg-muted: rgba(15, 23, 42, 0.03);
+            --border-subtle: rgba(15, 23, 42, 0.08);
+            --border-hover: rgba(79, 70, 229, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(255, 255, 255, 0.88);
+            --badge-bg: rgba(79, 70, 229, 0.08);
+            --badge-text: #4338ca;
+            --badge-border: rgba(79, 70, 229, 0.2);
+            --accent-primary: #4f46e5;
+            --accent-hover: #4338ca;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --card-hover-shadow: 0 10px 24px -2px rgba(79, 70, 229, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        ::selection {
+            background: rgba(99, 102, 241, 0.25);
+            color: #ffffff;
+        }
+
+        /* Subtle grid background */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+        }
+
+        /* Glass blur containers */
+        .glass-panel {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .studio-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .studio-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-2px);
+        }
+
+        /* Badge Pill */
+        .tag-pill {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--badge-border);
+        }
+
+        /* Smooth typing caret */
+        .typewriter-cursor::after {
+            content: '|';
+            color: var(--accent-primary);
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll progress */
+        .scroll-line {
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #38bdf8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* Back to top button */
+        .btn-top {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .btn-top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .btn-top.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+
+        /* Discord iframe container styling */
+        .discord-widget-wrapper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .discord-widget-wrapper iframe {
+            width: 100%;
+            max-width: 100%;
+            display: block;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Chen Peng-Jun",
+      "alternateName": "카레 오므라이스",
+      "url": "https://damcurryrice.com/ko/",
+      "email": "connect@damcurryrice.com",
+      "jobTitle": "학생",
+      "description": "Chen Peng-Jun (카레 오므라이스) — 프로그래밍과 마이크로네이션 연구를 좋아하는 학생.",
+      "sameAs": [
+        "https://github.com/pengjun0429",
+        "https://www.instagram.com/cpg_0429/",
+        "https://discord.com/users/pengjun_0429"
+      ],
+      "knowsAbout": ["Web Frontend", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue", "Next.js", "Discord Automation", "Cloudflare"]
+    }
+    </script>
+    <script>
+        // Ensure the page automatically starts at the top on entry
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
+</head>
+<body class="relative antialiased selection:bg-indigo-500/20 overflow-x-hidden w-full">
+
+    <div class="scroll-line" id="scrollProgress"></div>
+    <div class="fixed inset-0 pointer-events-none bg-grid z-0 opacity-40"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-panel" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+                <img src="/avatar.jpg" alt="Chen Peng-Jun" class="w-7 h-7 rounded-full object-cover border border-indigo-500/30 shrink-0 shadow-xs" referrerPolicy="no-referrer">
+                <span class="font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">Chen Peng-Jun</span>
+                <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 hidden sm:inline-block whitespace-nowrap">카레 오므라이스</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">소개</a>
+                <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">프로젝트</a>
+                <a href="#community" class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors font-semibold">
+                    <i class="fab fa-discord text-base"></i>커뮤니티
+                </a>
+                <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">기술</a>
+                <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">연락처</a>
+            </nav>
+
+            <!-- Actions: Lang, Theme, Mobile/Tablet Menu -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Language Switcher -->
+                <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium shrink-0" role="navigation" aria-label="언어 전환">
+                    <a href="/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="繁體中文">繁</a>
+                    <a href="/zh-cn/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="简体中文">简</a>
+                    <a href="/en/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="English">EN</a>
+                    <a href="/ja/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="日本語">日</a>
+                    <a href="/ko/" class="px-1.5 py-1 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs font-semibold" title="한국어">KO</a>
+                    <a href="/es/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Español">ES</a>
+                    <a href="/vi/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Tiếng Việt">VI</a>
+                    <a href="/fr/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Français">FR</a>
+                    <a href="/de/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="Deutsch">DE</a>
+                </div>
+
+                <!-- Dark / Light Theme Toggle Button -->
+                <button id="themeToggle" class="w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="테마 전환">
+                    <i id="themeIcon" class="fas fa-moon text-sm"></i>
+                </button>
+
+                <!-- Mobile & Tablet Hamburger Button -->
+                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="메뉴 열기">
+                    <i class="fas fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile & Tablet Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium shadow-lg">
+            <a href="#about" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>자기소개</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+            <a href="#projects" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>프로젝트</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+            <a href="#community" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 transition-colors">
+                <span class="flex items-center gap-2"><i class="fab fa-discord"></i>커뮤니티 (Discord)</span>
+                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+            <a href="#skills" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>기술</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+            <a href="#contact" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span>연락처</span>
+                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 space-y-24 sm:space-y-32">
+
+        <!-- Hero Section -->
+        <section id="hero" class="pt-6 sm:pt-12 flex flex-col items-start max-w-3xl">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tag-pill mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Web Frontend & Automation Developer</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4 leading-tight">
+                안녕하세요, <span class="text-indigo-600 dark:text-indigo-400">Chen Peng-Jun</span>입니다
+                <span class="block text-2xl sm:text-4xl text-slate-600 dark:text-slate-400 font-medium mt-1">(카레 오므라이스)</span>
+            </h1>
+
+            <div class="h-8 flex items-center text-base sm:text-lg font-mono text-slate-600 dark:text-slate-400 mb-6">
+                <span id="typewriter"></span><span class="typewriter-cursor"></span>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                프로그래밍과 마이크로네이션 연구를 좋아하는 학생입니다.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm hover:shadow transition-all">
+                    <i class="fas fa-layer-group text-xs"></i>프로젝트 보기
+                </a>
+                <a href="#community" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100/60 dark:hover:bg-indigo-900/40 text-sm font-semibold transition-all">
+                    <i class="fab fa-discord"></i>추천 커뮤니티
+                </a>
+                <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300/60 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 text-sm font-medium transition-colors">
+                    <i class="fas fa-paper-plane text-xs"></i>문의하기
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+                <div class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">About</div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">자기소개</h2>
+            </div>
+
+            <div class="studio-card rounded-2xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-4 flex flex-col items-center text-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200/60 dark:border-slate-700/50">
+                        <div class="w-20 h-20 rounded-full bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mb-3 relative">
+                            <img src="/avatar.jpg" alt="avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500/30">
+                            <i class="fas fa-terminal text-sm absolute bottom-0 right-0 bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Chen Peng-Jun · 카레 오므라이스</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Frontend & Discord Automation</p>
+                        <div class="mt-4 flex flex-wrap justify-center gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded tag-pill">TypeScript</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded tag-pill">Tailwind</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded tag-pill">Cloudflare</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-8 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            프로그래밍과 마이크로네이션 연구를 좋아하는 학생입니다.
+                        </p>
+                        <p>
+                            비스토글러 사회주의 공화국 총서기, 허경 민주 공화국 외교관(마이크로네이션).
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+                            <div><i class="fas fa-map-marker-alt text-indigo-500 mr-1.5"></i>Taiwan</div>
+                            <div><a href="mailto:connect@damcurryrice.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-envelope text-indigo-500 mr-1.5"></i>connect@damcurryrice.com</a></div>
+                            <div><i class="fab fa-github text-indigo-500 mr-1.5"></i>github.com/pengjun0429</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Spotlight (TaiWeb) -->
+        <section class="scroll-mt-24">
+            <div class="studio-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-indigo-600 dark:border-l-indigo-500">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
+                            <i class="fas fa-star text-xs"></i> 주목 에코시스템
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">TaiWeb · 대만 로컬 테크 에코시스템</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                            지역에 뿌리를 둔 통합 디지털 플랫폼. 단일 포털과 서비스 아키텍처로 다양한 디지털 도구가 효율적으로 협업합니다.
+                        </p>
+                    </div>
+                    <a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
+                        <span>TaiWeb 방문</span>
+                        <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+                <div class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Showcase</div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">주요 프로젝트</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1: Taiwan EQ Live -->
+                <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">실시간 데이터</span>
+                            <i class="fas fa-chart-line text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🚨 Taiwan EQ Live 대만 지진 실시간 모니터링</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            대만의 지진을 실시간으로 관측하는 시스템. 오픈 데이터 API와 연동하여 진도·진앙·파형 경보를 직관적인 대시보드에서 시각화합니다.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-xs font-mono">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">API Integration</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Live Data</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Responsive</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <a href="https://pengjun0429.github.io/taiwan-eq-live/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
+                                <i class="fas fa-external-link-alt"></i>사이트 보기
+                            </a>
+                            <a href="https://github.com/pengjun0429/taiwan-eq-live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                                <i class="fab fa-github"></i>소스 코드
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Discord Embed Sender -->
+                <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">웹 도구</span>
+                            <i class="fab fa-discord text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">💬 Discord Embed Sender</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            모던한 Discord 보조 도구. Webhook으로 실시간 미리보기와 레이아웃 커스텀을 지원하며 세련된 Embed 카드를 원클릭으로 게시합니다.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-xs font-mono">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Discord API</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">JavaScript</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Webhook</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <a href="https://pengjun0429.github.io/discord-embed-sender/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
+                                <i class="fas fa-external-link-alt"></i>사이트 보기
+                            </a>
+                            <a href="https://github.com/pengjun0429/discord-embed-sender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                                <i class="fab fa-github"></i>소스 코드
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Shortcut Agent -->
+                <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">웹 게임 & Workers</span>
+                            <i class="fas fa-keyboard text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🎮 Shortcut Agent</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            키보드만으로 즐기는 반사 신경 챌린지. Cloudflare Workers와 D1 Serverless SQL로 실시간 글로벌 리더보드를 제공합니다.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-xs font-mono">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Cloudflare Workers</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">D1 Database</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Interactive Game</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <a href="https://pengjun0429.github.io/shortcut-agent/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
+                                <i class="fas fa-external-link-alt"></i>플레이하기
+                            </a>
+                            <a href="https://github.com/pengjun0429/shortcut-agent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                                <i class="fab fa-github"></i>소스 코드
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Country Website -->
+                <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">멀티 페이지</span>
+                            <i class="fas fa-globe text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🌐 자요우 민주국 공식 웹사이트</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            학생 그룹이 기획한 가상 마이크로네이션 공식 사이트. 국회 구성, 역사 연표, 내각 소개를 모두 담았습니다.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5 text-xs font-mono">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Multi-page</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Semantic HTML</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">CSS Grid</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <a href="https://pengjun0429.github.io/ziyou-democracy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
+                                <i class="fas fa-external-link-alt"></i>사이트 보기
+                            </a>
+                            <a href="https://github.com/pengjun0429/ziyou-democracy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                                <i class="fab fa-github"></i>소스 코드
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discord Community Recommendation Section (NEW REQUEST) -->
+        <section id="community" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Community Spotlight</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">우정 추천</span>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1">Discord 커뮤니티 · 혈색의 황혼 • 종말의 끝</h2>
+            </div>
+
+            <!-- Disclaimer Notice Box -->
+            <div class="mb-8 rounded-xl p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40 text-amber-800 dark:text-amber-300 text-sm flex items-start gap-3">
+                <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mt-0.5 text-base shrink-0"></i>
+                <div class="space-y-1">
+                    <p class="font-semibold">안내:</p>
+                    <p class="text-xs sm:text-sm text-amber-700 dark:text-amber-400 leading-relaxed">
+                        Discord 서버 "<strong>혈색의 황혼 • 종말의 끝</strong>"(공식 사이트: <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://dc.qwp.tw/</a> | 초대 링크: <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://discord.com/bloodnight</a>)<strong>는 제가 소유·운영하는 서버가 아닙니다</strong>. 분위기가 따뜻하고 활발한 멋진 커뮤니티라 응원의 마음으로 소개합니다. 즐겁고 다양한 주제로 교류하고 싶다면 공식 사이트나 초대 링크로 참여해 주세요!
+                    </p>
+                </div>
+            </div>
+
+            <div class="studio-card rounded-2xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Community Intro & Links -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tag-pill mb-3">
+                                <i class="fab fa-discord"></i> Discord Community Hangout
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+                                血色之暮 • 末日終焉
+                            </h3>
+                            <p class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold mt-1 flex flex-wrap items-center gap-2">
+                                <span>공식 사이트: <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">dc.qwp.tw</a></span>
+                                <span>•</span>
+                                <span>초대 링크: <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">discord.com/bloodnight</a></span>
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mt-3">
+                                활기차고 자유롭게 대화할 수 있는 종합 Discord 공간입니다. 게임 팀원을 찾거나 프로그래밍 정보를 교환하거나, 한가할 때 수다를 떨고 싶다면 “혈색의 황혼 • 종말의 끝”에 친절한 멤버들이 항상 온라인에 있습니다!
+                            </p>
+                        </div>
+
+                        <!-- Feature highlights -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
+                                <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-gamepad"></i></span>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">게임 & 파티</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs">인기 게임 동료가 상주</div>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
+                                <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-comments"></i></span>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">자유로운 대화</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs">다양한 채널에서 언제나 활발한 교류</div>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
+                                <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-globe"></i></span>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">공식 사이트</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs font-mono">https://dc.qwp.tw/</div>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
+                                <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fab fa-discord"></i></span>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">Discord 초대 링크</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs font-mono">discord.com/bloodnight</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white text-sm font-semibold shadow-sm hover:shadow transition-colors">
+                                <i class="fab fa-discord text-base"></i>
+                                <span>서버 참여 (bloodnight)</span>
+                                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 text-sm font-medium transition-colors">
+                                <i class="fas fa-globe text-xs text-indigo-600 dark:text-indigo-400"></i>
+                                <span>공식 사이트 방문 (dc.qwp.tw)</span>
+                                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <button id="copyInviteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-sm font-medium transition-colors" title="초대 링크 복사">
+                                <i class="fas fa-copy text-xs"></i>
+                                <span id="copyInviteText">초대 링크 복사</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Embedded Discord Widget iframe -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>실시간 위젯 · 혈색의 황혼 • 종말의 끝</span>
+                        </div>
+                        <div class="discord-widget-wrapper">
+                            <iframe src="https://ptb.discord.com/widget?id=1483092462565199944&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Discord Community Widget - 혈색의 황혼 • 종말의 끝" loading="lazy"></iframe>
+                        </div>
+                        <div class="mt-3 flex items-center justify-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                            <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
+                                <i class="fas fa-globe text-[11px]"></i> dc.qwp.tw Website
+                            </a>
+                            <span>•</span>
+                            <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
+                                <i class="fab fa-discord text-[11px]"></i> 서버 참여
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+                <div class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Capabilities</div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">기술 스택</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="studio-card rounded-xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">프론트엔드</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        모던 시맨틱 마크업, 반응형 아키텍처와 프론트엔드 로직에 능숙.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">HTML5 / CSS3</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">JavaScript ES6+</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">TypeScript</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="studio-card rounded-xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">자동화 & 백엔드</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Discord 봇 구축, 이벤트 처리 및 경량 서비스 개발.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Python</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Discord.py</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Node.js</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">RESTful API</span>
+                    </div>
+                </div>
+
+                <div class="studio-card rounded-xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">클라우드 & 운영</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        애자일한 엣지 클라우드 배포, 정적 호스팅 및 서버리스 통합.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Cloudflare Pages</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Workers & D1</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">GitHub Pages</span>
+                        <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Render</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect / Contact Section -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
+                <div class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Contact</div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">연락처 & 링크</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="studio-card rounded-xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-slate-100">GitHub</div>
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">@pengjun0429</div>
+                </a>
+
+                <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="studio-card rounded-xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <i class="fab fa-discord text-xl"></i>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-slate-100">Discord</div>
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">@pengjun_0429</div>
+                </a>
+
+                <a href="https://www.instagram.com/cpg_0429" target="_blank" rel="noopener noreferrer" class="studio-card rounded-xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-slate-100">Instagram</div>
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">@cpg_0429</div>
+                </a>
+
+                <a href="mailto:connect@damcurryrice.com" class="studio-card rounded-xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-slate-100">이메일</div>
+                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1 truncate">connect@damcurryrice.com</div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 px-4 sm:px-6 relative z-10 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 Chen Peng-Jun (Dam Curry Rice). All rights reserved.
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" title="카레 오므라이스 Website (dc.qwp.tw)"><i class="fas fa-users"></i></a>
+                <a href="mailto:connect@damcurryrice.com" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Email" title="Email: connect@damcurryrice.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button (min 44px for touch targets) -->
+    <button id="backToTop" class="btn-top hide fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center cursor-pointer" aria-label="맨 위로">
+        <i class="fas fa-chevron-up text-sm"></i>
+    </button>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun text-sm';
+            } else {
+                themeIcon.className = 'fas fa-moon text-sm';
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll progress & back to top
+        const scrollProgress = document.getElementById('scrollProgress');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 0) {
+                scrollProgress.style.width = ((scrollTop / docHeight) * 100) + '%';
+            }
+            if (scrollTop > 400) {
+                backToTop.classList.remove('hide');
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+                backToTop.classList.add('hide');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Copy invite link for https://discord.com/bloodnight
+        const copyInviteBtn = document.getElementById('copyInviteBtn');
+        const copyInviteText = document.getElementById('copyInviteText');
+        if (copyInviteBtn) {
+            copyInviteBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText('https://discord.com/bloodnight');
+                    copyInviteText.textContent = '복사됨!';
+                    setTimeout(() => {
+                        copyInviteText.textContent = '초대 링크 복사';
+                    }, 2500);
+                } catch (e) {
+                    copyInviteText.textContent = 'discord.com/bloodnight';
+                }
+            });
+        }
+
+        // Clean Typewriter Effect
+        const phrases = ['모던 웹 프론트엔드 개발', 'Discord 봇 자동화 & 도구', '경량 클라우드 구축'];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function typeLoop() {
+            const current = phrases[phraseIdx];
+            if (isDeleting) {
+                typewriterEl.textContent = current.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typewriterEl.textContent = current.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIdx === current.length) {
+                speed = 2200;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // Ensure scrolled to top on page load
+        window.addEventListener('load', () => {
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+            }
+        });
+    </script>
+</body>
+</html>
