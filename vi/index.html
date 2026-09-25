@@ -464,6 +464,43 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Lanyard Discord Presence -->
+            <div id="lanyardCard" class="studio-card rounded-2xl p-6 mt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fab fa-discord text-indigo-500"></i>
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Trạng thái Discord trực tiếp</span>
+                        <span id="lanyardStatusDot" class="w-2 h-2 rounded-full bg-gray-400 animate-pulse"></span>
+                    </div>
+                    <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
+                        <span>Hồ sơ</span>
+                        <i class="fas fa-external-link-alt text-[10px]"></i>
+                    </a>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="relative shrink-0">
+                        <img id="lanyardAvatar" src="/avatar.jpg" alt="Discord avatar" class="w-16 h-16 rounded-full object-cover border-2 border-slate-200 dark:border-slate-700">
+                        <span id="lanyardStatusIndicator" class="absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 bg-gray-400"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lanyardUsername" class="font-bold text-slate-900 dark:text-slate-100 truncate">pengjun_0429</span>
+                            <span id="lanyardStatusText" class="text-xs px-2 py-0.5 rounded-full tag-pill">Đang tải...</span>
+                        </div>
+                        <div id="lanyardActivity" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 truncate">Đang tải...</div>
+                        <div id="lanyardSpotify" class="hidden mt-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50 flex items-center gap-2">
+                            <i class="fab fa-spotify text-green-500 text-base"></i>
+                            <div class="flex-1 min-w-0">
+                                <div id="spotifyTrack" class="text-xs font-medium text-slate-900 dark:text-slate-100 truncate"></div>
+                                <div id="spotifyArtist" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></div>
+                            </div>
+                            <i class="fas fa-music text-xs text-slate-400"></i>
+                        </div>
+                        <div id="lanyardSetup" class="hidden mt-2 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 rounded-lg p-2">Chưa bật Lanyard — mời bot tại <a href="https://github.com/Phineas/lanyard" target="_blank" class="underline text-indigo-500">lanyard</a> và thay DISCORD_ID bằng ID số của bạn.</div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Featured Spotlight (TaiWeb) -->
@@ -1002,6 +1039,92 @@
                 window.scrollTo(0, 0);
             }
         });
+    </script>
+
+    <!-- Lanyard Presence -->
+    <script>
+        (function() {
+            const DISCORD_ID = "1369529873481231232"; // Replace with your numeric Discord ID (enable at https://api.lanyard.rest)
+            const els = {
+                dot: document.getElementById('lanyardStatusDot'),
+                indicator: document.getElementById('lanyardStatusIndicator'),
+                avatar: document.getElementById('lanyardAvatar'),
+                username: document.getElementById('lanyardUsername'),
+                statusText: document.getElementById('lanyardStatusText'),
+                activity: document.getElementById('lanyardActivity'),
+                spotify: document.getElementById('lanyardSpotify'),
+                spotifyTrack: document.getElementById('spotifyTrack'),
+                spotifyArtist: document.getElementById('spotifyArtist'),
+                setup: document.getElementById('lanyardSetup')
+            };
+            if (!els.dot) return;
+            const statusMap = {
+                online: { label: "Trực tuyến", color: "bg-emerald-500", dot: "bg-emerald-500" },
+                idle: { label: "Rảnh", color: "bg-amber-500", dot: "bg-amber-500" },
+                dnd: { label: "Không làm phiền", color: "bg-red-500", dot: "bg-red-500" },
+                offline: { label: "Ngoại tuyến", color: "bg-gray-400", dot: "bg-gray-400" }
+            };
+            function setStatus(status) {
+                const cfg = statusMap[status] || statusMap.offline;
+                if (els.statusText) els.statusText.textContent = cfg.label;
+                if (els.dot) els.dot.className = "w-2 h-2 rounded-full " + cfg.dot + (status !== 'offline' ? ' animate-pulse' : '');
+                if (els.indicator) els.indicator.className = "absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 " + cfg.color;
+            }
+            async function fetchPresence() {
+                if (!DISCORD_ID || DISCORD_ID.includes("YOUR_") || DISCORD_ID === "1369529873481231232") {
+                    // Show setup hint if ID is placeholder
+                    // Try to fetch anyway with placeholder to see if it works, else show setup
+                    if (DISCORD_ID === "1369529873481231232") {
+                        setStatus('offline');
+                        if (els.activity) els.activity.textContent = "Không có hoạt động";
+                        if (els.setup) els.setup.classList.remove('hidden');
+                        return;
+                    }
+                }
+                try {
+                    const res = await fetch("https://api.lanyard.rest/v1/users/" + DISCORD_ID);
+                    const json = await res.json();
+                    if (!json.success || !json.data) throw new Error("not success");
+                    const data = json.data;
+                    setStatus(data.discord_status);
+                    if (data.discord_user) {
+                        if (els.username) els.username.textContent = data.discord_user.username + (data.discord_user.discriminator !== "0" ? "#" + data.discord_user.discriminator : "");
+                        if (data.discord_user.avatar) {
+                            const ext = data.discord_user.avatar.startsWith("a_") ? "gif" : "png";
+                            if (els.avatar) els.avatar.src = "https://cdn.discordapp.com/avatars/" + data.discord_user.id + "/" + data.discord_user.avatar + "." + ext + "?size=128";
+                        }
+                    }
+                    // Activity
+                    let actText = "Không có hoạt động";
+                    if (data.activities && data.activities.length > 0) {
+                        const act = data.activities.find(a => a.type === 0) || data.activities[0];
+                        if (act && act.name) {
+                            actText = act.name + (act.details ? " — " + act.details : "") + (act.state ? " (" + act.state + ")" : "");
+                        }
+                    } else if (data.discord_status === 'offline') {
+                        actText = "Ngoại tuyến";
+                    }
+                    if (els.activity) els.activity.textContent = actText;
+                    // Spotify
+                    if (data.listening_to_spotify && data.spotify) {
+                        if (els.spotify) els.spotify.classList.remove('hidden');
+                        if (els.spotifyTrack) els.spotifyTrack.textContent = data.spotify.song;
+                        if (els.spotifyArtist) els.spotifyArtist.textContent = data.spotify.artist;
+                        if (els.activity) els.activity.textContent = "Đang nghe Spotify";
+                    } else {
+                        if (els.spotify) els.spotify.classList.add('hidden');
+                    }
+                    if (els.setup) els.setup.classList.add('hidden');
+                } catch (e) {
+                    setStatus('offline');
+                    if (els.activity) els.activity.textContent = "Không có hoạt động";
+                    if (els.setup) els.setup.classList.remove('hidden');
+                    console.warn("Lanyard fetch failed", e);
+                }
+            }
+            fetchPresence();
+            setInterval(fetchPresence, 15000);
+        })();
     </script>
 </body>
 </html>
