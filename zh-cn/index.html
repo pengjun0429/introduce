@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hans" class="scroll-smooth">
+<html lang="zh-Hans" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陈芃均 · 咖哩蛋包饭 | Web 前端工程师</title>
-    <meta name="description" content="陈芃均（咖哩蛋包饭）— Web 前端工程师，专注现代 Web 技术、Discord 自动化与实用项目。">
+    <title>陈芃均 · 咖哩蛋包饭 | 学生</title>
+    <meta name="description" content="陈芃均（咖哩蛋包饭）— 喜欢编程的学生。">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#090d16">
     <meta name="author" content="陈芃均">
@@ -12,12 +12,12 @@
     <meta property="og:site_name" content="咖哩蛋包饭">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:url" content="https://damcurryrice.com/zh-cn/">
-    <meta property="og:title" content="陈芃均 · 咖哩蛋包饭 | Web 前端工程师">
-    <meta property="og:description" content="陈芃均（咖哩蛋包饭）— Web 前端工程师，专注现代 Web 技术、Discord 自动化与实用项目。">
+    <meta property="og:title" content="陈芃均 · 咖哩蛋包饭 | 学生">
+    <meta property="og:description" content="陈芃均（咖哩蛋包饭）— 喜欢编程的学生。">
     <meta property="og:image" content="https://damcurryrice.com/avatar.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="陈芃均 · 咖哩蛋包饭 | Web 前端工程师">
-    <meta name="twitter:description" content="陈芃均（咖哩蛋包饭）— Web 前端工程师，专注现代 Web 技术、Discord 自动化与实用项目。">
+    <meta name="twitter:title" content="陈芃均 · 咖哩蛋包饭 | 学生">
+    <meta name="twitter:description" content="陈芃均（咖哩蛋包饭）— 喜欢编程的学生。">
     <meta name="twitter:image" content="https://damcurryrice.com/avatar.jpg">
     <link rel="canonical" href="https://damcurryrice.com/zh-cn/">
     <link rel="alternate" hreflang="zh-Hant" href="https://damcurryrice.com/">
@@ -84,30 +84,34 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
-            darkMode: ['class', '[data-theme="dark"]'],
+            darkMode: ['selector', '[data-theme="dark"]'],
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans SC"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
                     colors: {
                         brand: {
                             50: '#eef2ff',
                             100: '#e0e7ff',
+                            400: '#818cf8',
                             500: '#6366f1',
                             600: '#4f46e5',
                             700: '#4338ca',
-                            900: '#312e81',
+                        },
+                        accent: {
+                            blue: '#38bdf8',
+                            emerald: '#10b981',
                         }
+                    },
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
                     }
                 }
             }
@@ -115,100 +119,107 @@
     </script>
 
     <style>
-        :root {
-            --bg-base: #f8fafc;
-            --bg-surface: #ffffff;
-            --border-subtle: #e2e8f0;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-            --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-        }
-
-        [data-theme="dark"] {
-            --bg-base: #090d16;
-            --bg-surface: #101626;
-            --border-subtle: #1e293b;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-            --card-shadow-hover: 0 10px 20px -3px rgba(0, 0, 0, 0.6);
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
+        :root {
+            --bg-page: #090d16;
+            --bg-surface: #0f172a;
+            --bg-surface-elevated: #151e33;
+            --bg-muted: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --nav-bg: rgba(9, 13, 22, 0.82);
+            --badge-bg: rgba(99, 102, 241, 0.12);
+            --badge-text: #a5b4fc;
+            --badge-border: rgba(99, 102, 241, 0.25);
+            --accent-primary: #6366f1;
+            --accent-hover: #818cf8;
+            --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+            --card-hover-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #f1f5f9;
+            --bg-muted: rgba(15, 23, 42, 0.03);
+            --border-subtle: rgba(15, 23, 42, 0.08);
+            --border-hover: rgba(79, 70, 229, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(255, 255, 255, 0.88);
+            --badge-bg: rgba(79, 70, 229, 0.08);
+            --badge-text: #4338ca;
+            --badge-border: rgba(79, 70, 229, 0.2);
+            --accent-primary: #4f46e5;
+            --accent-hover: #4338ca;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --card-hover-shadow: 0 10px 24px -2px rgba(79, 70, 229, 0.1);
+        }
+
         body {
-            background-color: var(--bg-base);
-            color: #334155;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        [data-theme="dark"] body {
-            color: #cbd5e1;
+        ::selection {
+            background: rgba(99, 102, 241, 0.25);
+            color: #ffffff;
         }
 
+        /* Subtle grid background */
         .bg-grid {
             background-size: 32px 32px;
             background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+                linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
         }
 
-        [data-theme="dark"] .bg-grid {
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        }
-
+        /* Glass blur containers */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
+            background: var(--nav-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
         }
 
-        [data-theme="dark"] .glass-panel {
-            background: rgba(16, 22, 38, 0.85);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
         .studio-card {
-            background: var(--bg-surface);
+            background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             box-shadow: var(--card-shadow);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease;
         }
 
         .studio-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--card-hover-shadow);
             transform: translateY(-2px);
-            box-shadow: var(--card-shadow-hover);
-            border-color: #cbd5e1;
         }
 
-        [data-theme="dark"] .studio-card:hover {
-            border-color: #334155;
-        }
-
+        /* Badge Pill */
         .tag-pill {
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #e2e8f0;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--badge-border);
         }
 
-        [data-theme="dark"] .tag-pill {
-            background: #172033;
-            color: #94a3b8;
-            border: 1px solid #1e293b;
-        }
-
-        .typewriter-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.1em;
-            background-color: #4f46e5;
-            vertical-align: -0.15em;
-            margin-left: 2px;
+        /* Smooth typing caret */
+        .typewriter-cursor::after {
+            content: '|';
+            color: var(--accent-primary);
             animation: blink 0.9s infinite;
-        }
-
-        [data-theme="dark"] .typewriter-cursor {
-            background-color: #818cf8;
         }
 
         @keyframes blink {
@@ -216,16 +227,19 @@
             50% { opacity: 0; }
         }
 
+        /* Scroll progress */
         .scroll-line {
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #38bdf8);
             position: fixed;
             top: 0;
             left: 0;
-            height: 2px;
-            background: #4f46e5;
+            width: 0%;
             z-index: 9999;
             transition: width 0.1s linear;
         }
 
+        /* Back to top button */
         .btn-top {
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
@@ -240,6 +254,7 @@
             transform: translateY(12px);
         }
 
+        /* Discord iframe container styling */
         .discord-widget-wrapper {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -267,8 +282,8 @@
       "alternateName": "咖哩蛋包饭",
       "url": "https://damcurryrice.com/zh-cn/",
       "email": "connect@damcurryrice.com",
-      "jobTitle": "Web 前端工程师",
-      "description": "陈芃均（咖哩蛋包饭）— Web 前端工程师，专注现代 Web 技术、Discord 自动化与实用项目。",
+      "jobTitle": "Web 前端工程師",
+      "description": "陈芃均（咖哩蛋包饭）— 喜欢编程的学生。",
       "sameAs": [
         "https://github.com/pengjun0429",
         "https://www.instagram.com/cpg_0429/",
@@ -297,7 +312,7 @@
             <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
                 <img src="/avatar.jpg" alt="陈芃均" class="w-7 h-7 rounded-full object-cover border border-indigo-500/30 shrink-0 shadow-xs" referrerPolicy="no-referrer">
                 <span class="font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">陈芃均</span>
-                <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 hidden sm:inline-block whitespace-nowrap">咖哩蛋包饭</span>
+                <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 hidden sm:inline-block whitespace-nowrap">咖哩蛋包飯</span>
             </a>
 
             <!-- Desktop Navigation -->
@@ -313,7 +328,7 @@
 
             <!-- Actions: Lang, Theme, Mobile/Tablet Menu -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Multi-Language Switcher -->
+                <!-- Language Switcher -->
                 <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium shrink-0" role="navigation" aria-label="切换语言">
                     <a href="/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="繁體中文">繁</a>
                     <a href="/zh-cn/" class="px-1.5 py-1 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs font-semibold" title="简体中文">简</a>
@@ -327,7 +342,7 @@
                 </button>
 
                 <!-- Mobile & Tablet Hamburger Button -->
-                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="开启菜单">
+                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="打开菜单">
                     <i class="fas fa-bars text-sm"></i>
                 </button>
             </div>
@@ -362,13 +377,14 @@
 
         <!-- Hero Section -->
         <section id="hero" class="pt-6 sm:pt-12 flex flex-col items-start max-w-3xl">
+            <!-- Status Badge -->
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tag-pill mb-6">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>Web Frontend & Automation Developer</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4 leading-tight">
-                你好，我是 <span class="text-indigo-600 dark:text-indigo-400">陈芃均</span>
+                哈囉，我是 <span class="text-indigo-600 dark:text-indigo-400">陈芃均</span>
                 <span class="block text-2xl sm:text-4xl text-slate-600 dark:text-slate-400 font-medium mt-1">（咖哩蛋包饭）</span>
             </h1>
 
@@ -377,7 +393,7 @@
             </div>
 
             <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-                热衷于将复杂的需求化繁为简，构建快速、直观且美观的现代 Web 应用与自动化工具。专注现代前端、Discord 生态与轻量云端部署。
+                喜欢编程的学生。
             </p>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -385,7 +401,7 @@
                     <i class="fas fa-layer-group text-xs"></i>浏览精选作品
                 </a>
                 <a href="#community" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100/60 dark:hover:bg-indigo-900/40 text-sm font-semibold transition-all">
-                    <i class="fab fa-discord"></i>社区推荐服务器
+                    <i class="fab fa-discord"></i>社区推荐伺服器
                 </a>
                 <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300/60 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 text-sm font-medium transition-colors">
                     <i class="fas fa-paper-plane text-xs"></i>与我联系
@@ -404,7 +420,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div class="md:col-span-4 flex flex-col items-center text-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200/60 dark:border-slate-700/50">
                         <div class="w-20 h-20 rounded-full bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mb-3 relative">
-                            <img src="/avatar.jpg" alt="avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500/30">
+                            <img src="avatar.jpg" alt="avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500/30">
                             <i class="fas fa-terminal text-sm absolute bottom-0 right-0 bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center"></i>
                         </div>
                         <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">陈芃均 · 咖哩蛋包饭</h3>
@@ -418,13 +434,13 @@
 
                     <div class="md:col-span-8 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
                         <p>
-                            我是一名 Web 前端工程师，对现代 Web 技术与自动化充满热情。习惯从用户体验与工程性能出发，善用组件化与现代前端工具链快速落地各类概念与项目。
+                            我是一名学生，喜欢编程及钻研微型国家。
                         </p>
                         <p>
-                            平时除了钻研前端交互与响应式布局，也热衷于 Discord Bot 机器人生态开发、实时数据接入（如地震实时仪表盘）、以及利用 Cloudflare Workers / Pages 实现低延迟云端部署。
+                            维斯托格勒社会主义共和国总书记，虚境民主共和国外交官（微国家）。
                         </p>
                         <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-                            <div><i class="fas fa-map-marker-alt text-indigo-500 mr-1.5"></i>台湾 (Taiwan)</div>
+                            <div><i class="fas fa-map-marker-alt text-indigo-500 mr-1.5"></i>Taiwan</div>
                             <div><a href="mailto:connect@damcurryrice.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-envelope text-indigo-500 mr-1.5"></i>connect@damcurryrice.com</a></div>
                             <div><i class="fab fa-github text-indigo-500 mr-1.5"></i>github.com/pengjun0429</div>
                         </div>
@@ -471,7 +487,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🚨 Taiwan EQ Live 台湾地震实时监测</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            台湾即时地震监测系统。接入开放数据 API，以直观仪表盘可视化呈现关键震级、震中与波形实时警报。
+                            台湾实时地震监测系统。接入开放数据 API，以直观仪表盘可视化呈现关键震度、震中与波形实时警报。
                         </p>
                     </div>
                     <div>
@@ -524,12 +540,12 @@
                 <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">网页游戏 & Workers</span>
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">網頁遊戲 & Workers</span>
                             <i class="fas fa-keyboard text-slate-400"></i>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🎮 快捷键特工 (Shortcut Agent)</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            纯键盘操作的反应速度挑战游戏。后端串联 Cloudflare Workers 与 D1 Serverless SQL 数据库，提供实时全球排行榜。
+                            纯键盘操作的反应速度挑战游戏。后端串接 Cloudflare Workers 与 D1 Serverless SQL 数据库，提供实时全球排行榜。
                         </p>
                     </div>
                     <div>
@@ -558,7 +574,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🌐 资优民主国官方网站</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            由学生群体自主规划的社区虚拟国家官方网站。包含完整国会架构、大事纪年表与政府内阁职位介绍。
+                            由学生群体自主规划的社群虚拟国家官方网站。包含完整国会架构、大事纪年表与政府内阁职位介绍。
                         </p>
                     </div>
                     <div>
@@ -580,7 +596,7 @@
             </div>
         </section>
 
-        <!-- Discord Community Recommendation Section -->
+        <!-- Discord Community Recommendation Section (NEW REQUEST) -->
         <section id="community" class="scroll-mt-24">
             <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
                 <div class="flex items-center gap-2">
@@ -596,7 +612,7 @@
                 <div class="space-y-1">
                     <p class="font-semibold">友情推广声明：</p>
                     <p class="text-xs sm:text-sm text-amber-700 dark:text-amber-400 leading-relaxed">
-                        本 Discord 服务器「<strong>血色之暮 • 末日终焉</strong>」（官方网站：<a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://dc.qwp.tw/</a> ｜ 加入链接：<a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://discord.com/bloodnight</a>）<strong>并非由本人创立或持有</strong>，纯粹是因为该服务器社区氛围友善、成员活跃热络，在此义务为好伙伴热情推广！大家若想寻找热闹有趣、各类话题皆能畅聊的交流社区，非常欢迎前往官网了解或点击加入一起同乐！
+                        本 Discord 伺服器「<strong>血色之暮 • 末日終焉</strong>」（官方网站：<a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://dc.qwp.tw/</a> ｜ 加入链接：<a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://discord.com/bloodnight</a>）<strong>并非由本人创立或持有</strong>，纯粹是因为该服务器社区氛围友善、成员活跃热络，在此义务为好伙伴热情推广！大家若想寻找热闹有趣、各类话题皆能畅聊的交流社区，非常欢迎前往官网了解或点击加入一起同乐！
                     </p>
                 </div>
             </div>
@@ -610,7 +626,7 @@
                                 <i class="fab fa-discord"></i> Discord Community Hangout
                             </div>
                             <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-                                血色之暮 • 末日终焉
+                                血色之暮 • 末日終焉
                             </h3>
                             <p class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold mt-1 flex flex-wrap items-center gap-2">
                                 <span>官网：<a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">dc.qwp.tw</a></span>
@@ -635,7 +651,7 @@
                                 <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-comments"></i></span>
                                 <div>
                                     <div class="font-semibold text-slate-900 dark:text-slate-100">自由轻松畅聊</div>
-                                    <div class="text-slate-500 dark:text-slate-400 text-xs">多样话题频道，随时随地热络交流</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs">多样话题频道，随时热络交流</div>
                                 </div>
                             </div>
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
@@ -666,7 +682,7 @@
                                 <span>浏览官网 (dc.qwp.tw)</span>
                                 <i class="fas fa-arrow-up-right-from-square text-xs"></i>
                             </a>
-                            <button id="copyInviteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-sm font-medium transition-colors" title="复制 Discord 加入链接">
+                            <button id="copyInviteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-sm font-medium transition-colors" title="複製 Discord 加入連結">
                                 <i class="fas fa-copy text-xs"></i>
                                 <span id="copyInviteText">复制加入链接</span>
                             </button>
@@ -677,18 +693,18 @@
                     <div class="lg:col-span-5 flex flex-col items-center justify-center">
                         <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>实时在线 · 血色之暮 • 末日终焉</span>
+                            <span>实时在线 Widget · 血色之暮 • 末日终焉</span>
                         </div>
                         <div class="discord-widget-wrapper">
-                            <iframe src="https://ptb.discord.com/widget?id=1483092462565199944&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Discord 社区服务器 Widget - 血色之暮 • 末日终焉" loading="lazy"></iframe>
+                            <iframe src="https://ptb.discord.com/widget?id=1483092462565199944&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Discord 社群伺服器 Widget - 血色之暮 • 末日終焉" loading="lazy"></iframe>
                         </div>
                         <div class="mt-3 flex items-center justify-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
                             <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
-                                <i class="fas fa-globe text-[11px]"></i> dc.qwp.tw 官网
+                                <i class="fas fa-globe text-[11px]"></i> dc.qwp.tw 官網
                             </a>
                             <span>•</span>
                             <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
-                                <i class="fab fa-discord text-[11px]"></i> 加入服务器
+                                <i class="fab fa-discord text-[11px]"></i> 加入伺服器
                             </a>
                         </div>
                     </div>
@@ -710,7 +726,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">前端工程</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        熟练现代语义化切图、响应式架构与前端交互逻辑控制。
+                        熟练现代语义化切版、响应式架构与前端逻辑控制。
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">HTML5 / CSS3</span>
@@ -726,7 +742,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">自动化与后端</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Discord Bot 机器人搭建、事件监听与轻量服务处理。
+                        Discord Bot 机器人架设、事件监听与轻量服务处理。
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Python</span>
@@ -742,7 +758,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">云端与运维</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        敏捷的现代边缘云部署、静态托管与无服务器架构整合。
+                        敏捷的现代边缘云端部署、静态托管与无服务器整合。
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Cloudflare Pages</span>
@@ -802,12 +818,12 @@
     <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 px-4 sm:px-6 relative z-10 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © 2026 陈芃均（咖哩蛋包饭）. 保留所有权利。
+                © 2026 陳芃均（咖哩蛋包饭）. 保留所有權利。
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" title="血色之暮 • 末日终焉 官网 (dc.qwp.tw)"><i class="fas fa-users"></i></a>
+                <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" title="血色之暮 • 末日終焉 官網 (dc.qwp.tw)"><i class="fas fa-users"></i></a>
                 <a href="mailto:connect@damcurryrice.com" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Email" title="Email: connect@damcurryrice.com"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
@@ -875,14 +891,14 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Copy invite link
+        // Copy invite link for https://discord.com/bloodnight
         const copyInviteBtn = document.getElementById('copyInviteBtn');
         const copyInviteText = document.getElementById('copyInviteText');
         if (copyInviteBtn) {
             copyInviteBtn.addEventListener('click', async () => {
                 try {
                     await navigator.clipboard.writeText('https://discord.com/bloodnight');
-                    copyInviteText.textContent = '已复制加入链接！';
+                    copyInviteText.textContent = '已复制链接！';
                     setTimeout(() => {
                         copyInviteText.textContent = '复制加入链接';
                     }, 2500);

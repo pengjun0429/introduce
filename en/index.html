@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chen Peng-Jun · Dam Curry Rice | Web Frontend Engineer</title>
-    <meta name="description" content="Chen Peng-Jun (Dam Curry Rice) — Web Frontend Engineer focusing on modern web technologies, Discord automation, and pragmatic projects.">
+    <title>Chen Peng-Jun · Dam Curry Rice | Student</title>
+    <meta name="description" content="Chen Peng-Jun (Dam Curry Rice) — A student who loves programming.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#090d16">
     <meta name="author" content="Chen Peng-Jun">
@@ -12,12 +12,12 @@
     <meta property="og:site_name" content="Dam Curry Rice">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://damcurryrice.com/en/">
-    <meta property="og:title" content="Chen Peng-Jun · Dam Curry Rice | Web Frontend Engineer">
-    <meta property="og:description" content="Chen Peng-Jun (Dam Curry Rice) — Web Frontend Engineer focusing on modern web technologies, Discord automation, and pragmatic projects.">
+    <meta property="og:title" content="Chen Peng-Jun · Dam Curry Rice | Student">
+    <meta property="og:description" content="Chen Peng-Jun (Dam Curry Rice) — A student who loves programming.">
     <meta property="og:image" content="https://damcurryrice.com/avatar.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Chen Peng-Jun · Dam Curry Rice | Web Frontend Engineer">
-    <meta name="twitter:description" content="Chen Peng-Jun (Dam Curry Rice) — Web Frontend Engineer focusing on modern web technologies, Discord automation, and pragmatic projects.">
+    <meta name="twitter:title" content="Chen Peng-Jun · Dam Curry Rice | Student">
+    <meta name="twitter:description" content="Chen Peng-Jun (Dam Curry Rice) — A student who loves programming.">
     <meta name="twitter:image" content="https://damcurryrice.com/avatar.jpg">
     <link rel="canonical" href="https://damcurryrice.com/en/">
     <link rel="alternate" hreflang="zh-Hant" href="https://damcurryrice.com/">
@@ -88,7 +88,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -111,7 +111,7 @@
                     },
                     fontFamily: {
                         mono: ['"Fira Code"', 'monospace'],
-                        sans: ['"Inter"', 'sans-serif'],
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
                     }
                 }
             }
@@ -165,7 +165,7 @@
         body {
             background-color: var(--bg-page);
             color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
             overflow-x: hidden;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
@@ -175,6 +175,7 @@
             color: #ffffff;
         }
 
+        /* Subtle grid background */
         .bg-grid {
             background-size: 32px 32px;
             background-image: 
@@ -184,6 +185,7 @@
             -webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
         }
 
+        /* Glass blur containers */
         .glass-panel {
             background: var(--nav-bg);
             backdrop-filter: blur(12px);
@@ -206,12 +208,14 @@
             transform: translateY(-2px);
         }
 
+        /* Badge Pill */
         .tag-pill {
             background-color: var(--badge-bg);
             color: var(--badge-text);
             border: 1px solid var(--badge-border);
         }
 
+        /* Smooth typing caret */
         .typewriter-cursor::after {
             content: '|';
             color: var(--accent-primary);
@@ -223,6 +227,7 @@
             50% { opacity: 0; }
         }
 
+        /* Scroll progress */
         .scroll-line {
             height: 2px;
             background: linear-gradient(90deg, #6366f1, #38bdf8);
@@ -234,6 +239,7 @@
             transition: width 0.1s linear;
         }
 
+        /* Back to top button */
         .btn-top {
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
@@ -248,6 +254,7 @@
             transform: translateY(12px);
         }
 
+        /* Discord iframe container styling */
         .discord-widget-wrapper {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -275,8 +282,8 @@
       "alternateName": "Dam Curry Rice",
       "url": "https://damcurryrice.com/en/",
       "email": "connect@damcurryrice.com",
-      "jobTitle": "Web Frontend Engineer",
-      "description": "Chen Peng-Jun (Dam Curry Rice) — Web Frontend Engineer focusing on modern web technologies, Discord automation, and pragmatic projects.",
+      "jobTitle": "Student",
+      "description": "Chen Peng-Jun (Dam Curry Rice) — A student who loves programming.",
       "sameAs": [
         "https://github.com/pengjun0429",
         "https://www.instagram.com/cpg_0429/",
@@ -308,6 +315,7 @@
                 <span class="text-xs px-2 py-0.5 rounded font-mono text-slate-500 dark:text-slate-400 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300/40 dark:border-slate-700/40 hidden sm:inline-block whitespace-nowrap">Dam Curry Rice</span>
             </a>
 
+            <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
                 <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
                 <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
@@ -318,8 +326,9 @@
                 <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Connect</a>
             </nav>
 
+            <!-- Actions: Lang, Theme, Mobile/Tablet Menu -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Multi-Language Switcher -->
+                <!-- Language Switcher -->
                 <div class="inline-flex items-center rounded-lg border border-slate-300/50 dark:border-slate-700/60 p-0.5 bg-slate-100/60 dark:bg-slate-800/60 text-xs font-medium shrink-0" role="navigation" aria-label="Language Switcher">
                     <a href="/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="繁體中文">繁</a>
                     <a href="/zh-cn/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="简体中文">简</a>
@@ -327,16 +336,19 @@
                     <a href="/ja/" class="px-1.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" title="日本語">日</a>
                 </div>
 
+                <!-- Dark / Light Theme Toggle Button -->
                 <button id="themeToggle" class="w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="Toggle Theme">
                     <i id="themeIcon" class="fas fa-moon text-sm"></i>
                 </button>
 
-                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="Open Navigation">
+                <!-- Mobile & Tablet Hamburger Button -->
+                <button id="menuToggle" class="lg:hidden w-8 h-8 rounded-lg border border-slate-300/50 dark:border-slate-700/60 bg-slate-100/60 dark:bg-slate-800/60 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-indigo-500/40 transition-colors shrink-0" aria-label="Open Menu">
                     <i class="fas fa-bars text-sm"></i>
                 </button>
             </div>
         </div>
 
+        <!-- Mobile & Tablet Dropdown Menu -->
         <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-3 space-y-1 text-sm font-medium shadow-lg">
             <a href="#about" class="flex items-center justify-between py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                 <span>About</span>
@@ -365,13 +377,14 @@
 
         <!-- Hero Section -->
         <section id="hero" class="pt-6 sm:pt-12 flex flex-col items-start max-w-3xl">
+            <!-- Status Badge -->
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tag-pill mb-6">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>Web Frontend & Automation Developer</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4 leading-tight">
-                Hello, I'm <span class="text-indigo-600 dark:text-indigo-400">Chen Peng-Jun</span>
+                哈囉，我是 <span class="text-indigo-600 dark:text-indigo-400">Chen Peng-Jun</span>
                 <span class="block text-2xl sm:text-4xl text-slate-600 dark:text-slate-400 font-medium mt-1">(Dam Curry Rice)</span>
             </h1>
 
@@ -380,7 +393,7 @@
             </div>
 
             <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-                Passionate about turning complex requirements into clean, fast, and user-friendly modern web applications and automation tools. Focused on modern frontend, Discord ecosystem, and lightweight cloud deployments.
+                A student who loves programming and exploring micronations.
             </p>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -388,7 +401,7 @@
                     <i class="fas fa-layer-group text-xs"></i>Explore Projects
                 </a>
                 <a href="#community" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-indigo-500/30 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100/60 dark:hover:bg-indigo-900/40 text-sm font-semibold transition-all">
-                    <i class="fab fa-discord"></i>Featured Community
+                    <i class="fab fa-discord"></i>Community伺服器
                 </a>
                 <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300/60 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 text-sm font-medium transition-colors">
                     <i class="fas fa-paper-plane text-xs"></i>Get in Touch
@@ -407,10 +420,10 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div class="md:col-span-4 flex flex-col items-center text-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200/60 dark:border-slate-700/50">
                         <div class="w-20 h-20 rounded-full bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mb-3 relative">
-                            <img src="/avatar.jpg" alt="avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500/30">
+                            <img src="avatar.jpg" alt="avatar" class="w-16 h-16 rounded-full object-cover border-2 border-indigo-500/30">
                             <i class="fas fa-terminal text-sm absolute bottom-0 right-0 bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center"></i>
                         </div>
-                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Chen Peng-Jun</h3>
+                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">Chen Peng-Jun · Dam Curry Rice</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Frontend & Discord Automation</p>
                         <div class="mt-4 flex flex-wrap justify-center gap-1.5">
                             <span class="text-[11px] font-mono px-2 py-0.5 rounded tag-pill">TypeScript</span>
@@ -421,10 +434,10 @@
 
                     <div class="md:col-span-8 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
                         <p>
-                            I'm a Web Frontend Engineer with a strong passion for modern web technologies and engineering automation. I prioritize developer experience, component modularity, and rapid prototyping.
+                            I am a student who enjoys programming and researching micronations.
                         </p>
                         <p>
-                            Beyond user interface design, I specialize in Discord bots and integrations, real-time data streaming architectures (such as earthquake telemetry dashboards), and edge serverless deployments on Cloudflare Workers and Pages.
+                            General Secretary of the Wistogler Socialist Republic and Diplomat of the Virtual Realm Democratic Republic (micronations).
                         </p>
                         <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
                             <div><i class="fas fa-map-marker-alt text-indigo-500 mr-1.5"></i>Taiwan</div>
@@ -442,11 +455,11 @@
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                     <div class="space-y-2">
                         <div class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
-                            <i class="fas fa-star text-xs"></i> Ecosystem Spotlight
+                            <i class="fas fa-star text-xs"></i> Featured Ecosystem
                         </div>
                         <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">TaiWeb · Taiwanese Local Tech Ecosystem</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                            An integrated platform built for local communities. One unified ecosystem to bring diverse digital tools together under one roof.
+                            An integrated digital platform designed for local communities. A unified portal and service architecture lets diverse tools work together efficiently.
                         </p>
                     </div>
                     <a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
@@ -469,12 +482,12 @@
                 <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Live Dashboard</span>
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Live Data Platform</span>
                             <i class="fas fa-chart-line text-slate-400"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🚨 Taiwan EQ Live</h3>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🚨 Taiwan EQ Live Real-time Earthquake Monitoring</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            Real-time earthquake monitoring platform for Taiwan. Ingests live public seismological APIs to visualize intensity, epicenter, and status alerts.
+                            Real-time earthquake monitoring system for Taiwan. Integrates open-data APIs and visualizes intensity, epicenter and waveform alerts on an intuitive dashboard.
                         </p>
                     </div>
                     <div>
@@ -485,7 +498,7 @@
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
                             <a href="https://pengjun0429.github.io/taiwan-eq-live/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
-                                <i class="fas fa-external-link-alt"></i>Live Demo
+                                <i class="fas fa-external-link-alt"></i>Visit Site
                             </a>
                             <a href="https://github.com/pengjun0429/taiwan-eq-live" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
                                 <i class="fab fa-github"></i>Source Code
@@ -498,12 +511,12 @@
                 <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Web Utility</span>
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Web Tool</span>
                             <i class="fab fa-discord text-slate-400"></i>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">💬 Discord Embed Sender</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            Interactive visual tool for crafting and sending rich Discord Embed messages in real-time using incoming Webhooks.
+                            A modern Discord utility. Preview and customize layouts in real time via Webhooks and publish polished Embed cards with one click.
                         </p>
                     </div>
                     <div>
@@ -514,7 +527,7 @@
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
                             <a href="https://pengjun0429.github.io/discord-embed-sender/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
-                                <i class="fas fa-external-link-alt"></i>Launch Tool
+                                <i class="fas fa-external-link-alt"></i>Visit Site
                             </a>
                             <a href="https://github.com/pengjun0429/discord-embed-sender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
                                 <i class="fab fa-github"></i>Source Code
@@ -532,18 +545,18 @@
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🎮 Shortcut Agent</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            Keyboard-only agility speed challenge game. Backed by Cloudflare Workers and D1 database for global leaderboards and score verification.
+                            A keyboard-only reflex challenge. Backed by Cloudflare Workers and D1 Serverless SQL for a real-time global leaderboard.
                         </p>
                     </div>
                     <div>
                         <div class="flex flex-wrap gap-1.5 mb-5 text-xs font-mono">
                             <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Cloudflare Workers</span>
                             <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">D1 Database</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Interactive</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Interactive Game</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
                             <a href="https://pengjun0429.github.io/shortcut-agent/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:underline">
-                                <i class="fas fa-external-link-alt"></i>Play Game
+                                <i class="fas fa-external-link-alt"></i>Play Now
                             </a>
                             <a href="https://github.com/pengjun0429/shortcut-agent" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
                                 <i class="fab fa-github"></i>Source Code
@@ -556,12 +569,12 @@
                 <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Multi-Page Site</span>
+                            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded tag-pill">Multi-page Showcase</span>
                             <i class="fas fa-globe text-slate-400"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🌐 Gifted Democracy Official Site</h3>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">🌐 Gifted Democracy Official Website</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            Virtual micronation community portal created by students, featuring organizational charters, historical chronicles, and institutional roles.
+                            A student-planned virtual micronation portal featuring the full parliamentary structure, historical chronicles and cabinet roles.
                         </p>
                     </div>
                     <div>
@@ -590,23 +603,23 @@
                     <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Community Spotlight</span>
                     <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Friendly Recommendation</span>
                 </div>
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1">Discord Community · 血色之暮 • 末日終焉</h2>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1">Discord Community · Twilight of Blood: End of Days</h2>
             </div>
 
             <!-- Disclaimer Notice Box -->
             <div class="mb-8 rounded-xl p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40 text-amber-800 dark:text-amber-300 text-sm flex items-start gap-3">
                 <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mt-0.5 text-base shrink-0"></i>
                 <div class="space-y-1">
-                    <p class="font-semibold">Community Shoutout & Disclaimer:</p>
+                    <p class="font-semibold">Friendly Promotion Disclaimer:</p>
                     <p class="text-xs sm:text-sm text-amber-700 dark:text-amber-400 leading-relaxed">
-                        Please note: The Discord server "<strong>血色之暮 • 末日終焉</strong>" (Official Website: <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://dc.qwp.tw/</a> | Join Link: <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://discord.com/bloodnight</a>) <strong>is not owned or operated by me</strong>. This is a personal, friendly recommendation for an active and welcoming community. Feel free to explore the website or hop right into the server!
+                        The Discord server "<strong>Twilight of Blood: End of Days</strong>" (Official site: <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://dc.qwp.tw/</a> | Invite: <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-amber-900 dark:hover:text-amber-200">https://discord.com/bloodnight</a>) <strong>is not owned or operated by me</strong>. I am recommending it simply because it is friendly, active and welcoming. If you are looking for a lively place to chat about anything, feel free to check the site or join!
                     </p>
                 </div>
             </div>
 
             <div class="studio-card rounded-2xl p-6 sm:p-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Community Info -->
+                    <!-- Left: Community Intro & Links -->
                     <div class="lg:col-span-7 space-y-6">
                         <div>
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tag-pill mb-3">
@@ -621,23 +634,24 @@
                                 <span>Invite: <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">discord.com/bloodnight</a></span>
                             </p>
                             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mt-3">
-                                Looking for teammates to play games with, chat about programming and tech tools, or just hang out during your free time? "血色之暮 • 末日終焉" has an active group of friendly members ready to chat!
+                                A vibrant, open Discord hangout where discussion is free and active. Whether you want teammates for gaming, to exchange programming tips, or just to chat in your free time, many friendly members are online in "Twilight of Blood: End of Days"!
                             </p>
                         </div>
 
+                        <!-- Feature highlights -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
                                 <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-gamepad"></i></span>
                                 <div>
                                     <div class="font-semibold text-slate-900 dark:text-slate-100">Gaming & Squads</div>
-                                    <div class="text-slate-500 dark:text-slate-400 text-xs">Regular party-ups for popular games</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs">Regular partners for popular games</div>
                                 </div>
                             </div>
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
                                 <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fas fa-comments"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-900 dark:text-slate-100">Casual & Tech Talks</div>
-                                    <div class="text-slate-500 dark:text-slate-400 text-xs">Vibrant discussions across channels</div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">Casual Chatting</div>
+                                    <div class="text-slate-500 dark:text-slate-400 text-xs">Diverse channels for lively conversation anytime</div>
                                 </div>
                             </div>
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
@@ -650,12 +664,13 @@
                             <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-2.5">
                                 <span class="text-indigo-600 dark:text-indigo-400 text-base"><i class="fab fa-discord"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-900 dark:text-slate-100">Direct Server Link</div>
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">Direct Discord Invite</div>
                                     <div class="text-slate-500 dark:text-slate-400 text-xs font-mono">discord.com/bloodnight</div>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Action buttons -->
                         <div class="flex flex-wrap items-center gap-3 pt-2">
                             <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white text-sm font-semibold shadow-sm hover:shadow transition-colors">
                                 <i class="fab fa-discord text-base"></i>
@@ -667,29 +682,29 @@
                                 <span>Visit Website (dc.qwp.tw)</span>
                                 <i class="fas fa-arrow-up-right-from-square text-xs"></i>
                             </a>
-                            <button id="copyInviteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-sm font-medium transition-colors" title="Copy Discord Join Link">
+                            <button id="copyInviteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-sm font-medium transition-colors" title="複製 Discord 加入連結">
                                 <i class="fas fa-copy text-xs"></i>
-                                <span id="copyInviteText">Copy Join Link</span>
+                                <span id="copyInviteText">Copy Invite Link</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Right: Embedded Discord Widget -->
+                    <!-- Right: Embedded Discord Widget iframe -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center">
                         <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>Live Widget · 血色之暮 • 末日終焉</span>
+                            <span>Live Widget · Twilight of Blood: End of Days</span>
                         </div>
                         <div class="discord-widget-wrapper">
-                            <iframe src="https://ptb.discord.com/widget?id=1483092462565199944&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Discord Community Server Widget - 血色之暮 • 末日終焉" loading="lazy"></iframe>
+                            <iframe src="https://ptb.discord.com/widget?id=1483092462565199944&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Discord 社群伺服器 Widget - 血色之暮 • 末日終焉" loading="lazy"></iframe>
                         </div>
                         <div class="mt-3 flex items-center justify-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
                             <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
-                                <i class="fas fa-globe text-[11px]"></i> dc.qwp.tw Website
+                                <i class="fas fa-globe text-[11px]"></i> dc.qwp.tw 官網
                             </a>
                             <span>•</span>
                             <a href="https://discord.com/bloodnight" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
-                                <i class="fab fa-discord text-[11px]"></i> Join Server
+                                <i class="fab fa-discord text-[11px]"></i> 加入伺服器
                             </a>
                         </div>
                     </div>
@@ -711,7 +726,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Frontend Engineering</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Semantic responsive markup, UI interactivity, and performance optimization.
+                        Proficient in modern semantic markup, responsive architecture and frontend logic.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">HTML5 / CSS3</span>
@@ -727,7 +742,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Automation & Backend</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Discord Bot development, webhook automation, and lightweight web services.
+                        Discord bot setup, event handling and lightweight service development.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Python</span>
@@ -743,7 +758,7 @@
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Cloud & Deployment</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Edge serverless architecture, static sites, and modern CD platforms.
+                        Agile modern edge deployment, static hosting and serverless integration.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-2">
                         <span class="px-2.5 py-1 rounded text-xs font-mono tag-pill">Cloudflare Pages</span>
@@ -759,7 +774,7 @@
         <section id="contact" class="scroll-mt-24">
             <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-8">
                 <div class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Contact</div>
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Connect & Social</h2>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Connect & Contact</h2>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -771,7 +786,7 @@
                     <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">@pengjun0429</div>
                 </a>
 
-                <a href="https://discord.com/users/pengjun0429" target="_blank" rel="noopener noreferrer" class="studio-card rounded-xl p-5 text-center group">
+                <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="studio-card rounded-xl p-5 text-center group">
                     <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                         <i class="fab fa-discord text-xl"></i>
                     </div>
@@ -803,12 +818,12 @@
     <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 px-4 sm:px-6 relative z-10 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © 2026 Chen Peng-Jun (Dam Curry Rice). All rights reserved.
+                © 2026 陳芃均(Dam Curry Rice). 保留所有權利。
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <a href="https://github.com/pengjun0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://discord.com/users/pengjun_0429" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" title="血色之暮 • 末日終焉 Website (dc.qwp.tw)"><i class="fas fa-users"></i></a>
+                <a href="https://dc.qwp.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400" title="血色之暮 • 末日終焉 官網 (dc.qwp.tw)"><i class="fas fa-users"></i></a>
                 <a href="mailto:connect@damcurryrice.com" class="hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Email" title="Email: connect@damcurryrice.com"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
@@ -883,9 +898,9 @@
             copyInviteBtn.addEventListener('click', async () => {
                 try {
                     await navigator.clipboard.writeText('https://discord.com/bloodnight');
-                    copyInviteText.textContent = 'Copied Join Link!';
+                    copyInviteText.textContent = 'Copied!';
                     setTimeout(() => {
-                        copyInviteText.textContent = 'Copy Join Link';
+                        copyInviteText.textContent = 'Copy Invite Link';
                     }, 2500);
                 } catch (e) {
                     copyInviteText.textContent = 'discord.com/bloodnight';
@@ -894,7 +909,7 @@
         }
 
         // Clean Typewriter Effect
-        const phrases = ['Modern Frontend Developer', 'Discord Bot & Automation Tools', 'Edge Cloud Architecture'];
+        const phrases = ['Modern Web Frontend Development', 'Discord Bot Automation & Tools', 'Lightweight Cloud Deployments'];
         let phraseIdx = 0;
         let charIdx = 0;
         let isDeleting = false;
@@ -922,6 +937,13 @@
             setTimeout(typeLoop, speed);
         }
         typeLoop();
+
+        // Ensure scrolled to top on page load
+        window.addEventListener('load', () => {
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+            }
+        });
     </script>
 </body>
 </html>
