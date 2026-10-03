@@ -489,16 +489,42 @@
                             <span id="lanyardStatusText" class="text-xs px-2 py-0.5 rounded-full tag-pill">読み込み中...</span>
                         </div>
                         <div id="lanyardActivity" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 truncate">読み込み中...</div>
-                        <div id="lanyardSpotify" class="hidden mt-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50 flex items-center gap-2">
-                            <i class="fab fa-spotify text-green-500 text-base"></i>
-                            <div class="flex-1 min-w-0">
-                                <div id="spotifyTrack" class="text-xs font-medium text-slate-900 dark:text-slate-100 truncate"></div>
-                                <div id="spotifyArtist" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></div>
-                            </div>
-                            <i class="fas fa-music text-xs text-slate-400"></i>
-                        </div>
                         <div id="lanyardSetup" class="hidden mt-2 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 rounded-lg p-2">Lanyard が未有効 — <a href="https://github.com/Phineas/lanyard" target="_blank" class="underline text-indigo-500">lanyard</a> で Bot を招待し、DISCORD_ID を数字 ID に置き換えてください。</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Spotify Now Playing (separate from Discord) -->
+            <div id="spotifyCard" class="studio-card rounded-2xl p-6 mt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fab fa-spotify text-green-500"></i>
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-green-600 dark:text-green-400">Spotify ナウプレイイング</span>
+                        <span id="spotifyLiveDot" class="hidden w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    </div>
+                    <a id="spotifyLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-500 hover:text-green-600 dark:hover:text-green-400 flex items-center gap-1">
+                        <span>Spotify を開く</span>
+                        <i class="fas fa-external-link-alt text-[10px]"></i>
+                    </a>
+                </div>
+                <div id="spotifyPlaying" class="hidden items-start gap-4">
+                    <img id="spotifyArt" alt="album art" class="w-16 h-16 rounded-lg object-cover border-2 border-green-200 dark:border-green-900/50 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div id="spotifySong" class="font-bold text-slate-900 dark:text-slate-100 truncate"></div>
+                        <div id="spotifyArtist" class="text-xs text-slate-500 dark:text-slate-400 truncate"></div>
+                        <div id="spotifyAlbum" class="text-[11px] text-slate-400 dark:text-slate-500 truncate"></div>
+                        <div class="mt-2 h-1 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                            <div id="spotifyProgress" class="h-full w-0 rounded-full bg-green-500 transition-all duration-500"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+                            <span id="spotifyElapsed">0:00</span>
+                            <span id="spotifyDuration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="spotifyIdle" class="flex items-center gap-3 text-slate-400 dark:text-slate-500">
+                    <i class="fas fa-music text-lg"></i>
+                    <span class="text-sm">再生していません</span>
                 </div>
             </div>
         </section>
@@ -1041,23 +1067,33 @@
         });
     </script>
 
-    <!-- Lanyard Presence -->
+    <!-- Lanyard Presence (Discord + Spotify split) -->
     <script>
         (function() {
             const DISCORD_ID = "1454233406438248559";
-            const els = {
+            const dc = {
                 dot: document.getElementById('lanyardStatusDot'),
                 indicator: document.getElementById('lanyardStatusIndicator'),
                 avatar: document.getElementById('lanyardAvatar'),
                 username: document.getElementById('lanyardUsername'),
                 statusText: document.getElementById('lanyardStatusText'),
                 activity: document.getElementById('lanyardActivity'),
-                spotify: document.getElementById('lanyardSpotify'),
-                spotifyTrack: document.getElementById('spotifyTrack'),
-                spotifyArtist: document.getElementById('spotifyArtist'),
                 setup: document.getElementById('lanyardSetup')
             };
-            if (!els.dot) return;
+            const sp = {
+                playing: document.getElementById('spotifyPlaying'),
+                idle: document.getElementById('spotifyIdle'),
+                liveDot: document.getElementById('spotifyLiveDot'),
+                art: document.getElementById('spotifyArt'),
+                song: document.getElementById('spotifySong'),
+                artist: document.getElementById('spotifyArtist'),
+                album: document.getElementById('spotifyAlbum'),
+                progress: document.getElementById('spotifyProgress'),
+                elapsed: document.getElementById('spotifyElapsed'),
+                duration: document.getElementById('spotifyDuration'),
+                link: document.getElementById('spotifyLink')
+            };
+            if (!dc.dot) return;
             const statusMap = {
                 online: { label: "オンライン", color: "bg-emerald-500", dot: "bg-emerald-500" },
                 idle: { label: "退席中", color: "bg-amber-500", dot: "bg-amber-500" },
@@ -1066,15 +1102,51 @@
             };
             function setStatus(status) {
                 const cfg = statusMap[status] || statusMap.offline;
-                if (els.statusText) els.statusText.textContent = cfg.label;
-                if (els.dot) els.dot.className = "w-2 h-2 rounded-full " + cfg.dot + (status !== 'offline' ? ' animate-pulse' : '');
-                if (els.indicator) els.indicator.className = "absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 " + cfg.color;
+                if (dc.statusText) dc.statusText.textContent = cfg.label;
+                if (dc.dot) dc.dot.className = "w-2 h-2 rounded-full " + cfg.dot + (status !== 'offline' ? ' animate-pulse' : '');
+                if (dc.indicator) dc.indicator.className = "absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 " + cfg.color;
+            }
+            let currentTs = null;
+            function fmt(ms) {
+                const s = Math.max(0, Math.floor(ms / 1000));
+                return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+            }
+            function tick() {
+                if (!currentTs || !sp.progress) return;
+                const now = Date.now();
+                const pct = Math.max(0, Math.min(1, (now - currentTs.start) / (currentTs.end - currentTs.start)));
+                sp.progress.style.width = (pct * 100).toFixed(1) + '%';
+                if (sp.elapsed) sp.elapsed.textContent = fmt(now - currentTs.start);
+                if (sp.duration) sp.duration.textContent = fmt(currentTs.end - currentTs.start);
+            }
+            function showSpotify(s) {
+                if (sp.playing) { sp.playing.classList.remove('hidden'); sp.playing.classList.add('flex'); }
+                if (sp.idle) { sp.idle.classList.add('hidden'); sp.idle.classList.remove('flex'); }
+                if (sp.liveDot) sp.liveDot.classList.remove('hidden');
+                if (sp.art) {
+                    if (s.album_art_url) { sp.art.src = s.album_art_url; sp.art.classList.remove('hidden'); }
+                    else sp.art.classList.add('hidden');
+                }
+                if (sp.song) sp.song.textContent = s.song || '';
+                if (sp.artist) sp.artist.textContent = s.artist || '';
+                if (sp.album) sp.album.textContent = s.album || '';
+                if (sp.link && s.song_url) sp.link.href = s.song_url;
+                currentTs = (s.timestamps && +s.timestamps.start && +s.timestamps.end)
+                    ? { start: +s.timestamps.start, end: +s.timestamps.end } : null;
+                tick();
+            }
+            function hideSpotify() {
+                if (sp.playing) { sp.playing.classList.add('hidden'); sp.playing.classList.remove('flex'); }
+                if (sp.idle) { sp.idle.classList.remove('hidden'); sp.idle.classList.add('flex'); }
+                if (sp.liveDot) sp.liveDot.classList.add('hidden');
+                currentTs = null;
             }
             async function fetchPresence() {
                 if (!DISCORD_ID || DISCORD_ID.includes("YOUR_")) {
                     setStatus('offline');
-                    if (els.activity) els.activity.textContent = "アクティビティなし";
-                    if (els.setup) els.setup.classList.remove('hidden');
+                    if (dc.activity) dc.activity.textContent = "アクティビティなし";
+                    if (dc.setup) dc.setup.classList.remove('hidden');
+                    hideSpotify();
                     return;
                 }
                 try {
@@ -1084,10 +1156,10 @@
                     const data = json.data;
                     setStatus(data.discord_status);
                     if (data.discord_user) {
-                        if (els.username) els.username.textContent = data.discord_user.username + (data.discord_user.discriminator !== "0" ? "#" + data.discord_user.discriminator : "");
+                        if (dc.username) dc.username.textContent = data.discord_user.username + (data.discord_user.discriminator !== "0" ? "#" + data.discord_user.discriminator : "");
                         if (data.discord_user.avatar) {
                             const ext = data.discord_user.avatar.startsWith("a_") ? "gif" : "png";
-                            if (els.avatar) els.avatar.src = "https://cdn.discordapp.com/avatars/" + data.discord_user.id + "/" + data.discord_user.avatar + "." + ext + "?size=128";
+                            if (dc.avatar) dc.avatar.src = "https://cdn.discordapp.com/avatars/" + data.discord_user.id + "/" + data.discord_user.avatar + "." + ext + "?size=128";
                         }
                     }
                     let actText = "アクティビティなし";
@@ -1099,25 +1171,21 @@
                     } else if (data.discord_status === 'offline') {
                         actText = "オフライン";
                     }
-                    if (els.activity) els.activity.textContent = actText;
-                    if (data.listening_to_spotify && data.spotify) {
-                        if (els.spotify) els.spotify.classList.remove('hidden');
-                        if (els.spotifyTrack) els.spotifyTrack.textContent = data.spotify.song;
-                        if (els.spotifyArtist) els.spotifyArtist.textContent = data.spotify.artist;
-                        if (els.activity) els.activity.textContent = "Spotify を聴講中";
-                    } else {
-                        if (els.spotify) els.spotify.classList.add('hidden');
-                    }
-                    if (els.setup) els.setup.classList.add('hidden');
+                    if (dc.activity) dc.activity.textContent = actText;
+                    if (data.listening_to_spotify && data.spotify) showSpotify(data.spotify);
+                    else hideSpotify();
+                    if (dc.setup) dc.setup.classList.add('hidden');
                 } catch (e) {
                     setStatus('offline');
-                    if (els.activity) els.activity.textContent = "アクティビティなし";
-                    if (els.setup) els.setup.classList.remove('hidden');
+                    if (dc.activity) dc.activity.textContent = "アクティビティなし";
+                    if (dc.setup) dc.setup.classList.remove('hidden');
+                    hideSpotify();
                     console.warn("Lanyard fetch failed", e);
                 }
             }
             fetchPresence();
             setInterval(fetchPresence, 15000);
+            setInterval(tick, 1000);
         })();
     </script>
 </body>
