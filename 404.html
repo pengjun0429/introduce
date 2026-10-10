@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="dark">
+<html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 - 找不到頁面 - 陳芃均 · 咖哩蛋包飯</title>
+<title id="metaTitle">404 - 找不到頁面 - 陳芃均 · 咖哩蛋包飯</title>
 
-  <!-- Google Fonts & Font Awesome (與主站完全相同) -->
+  <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -28,11 +28,7 @@
       --badge-border: rgba(99, 102, 241, 0.25);
     }
 
-  - {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  - { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-page);
@@ -45,7 +41,7 @@
       overflow-x: hidden;
     }
 
-    /* 背景微光與格線 (對齊主站風格) */
+    /* 背景點陣與環境光 */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -67,14 +63,14 @@
       z-index: 0;
     }
 
-    /* 頂部導覽列 (與主站一致) */
+    /* 頂部導覽列 */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 64px;
-      background: rgba(9, 13, 22, 0.82);
+      background: rgba(9, 13, 22, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -125,7 +121,77 @@
       border: 1px solid rgba(51, 65, 85, 0.6);
     }
 
-    /* 主要內容區塊 */
+    /* 多語言下拉選單 (對齊主站) */
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 180px;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      padding: 6px;
+      z-index: 100;
+    }
+
+    .lang-dropdown.show {
+      display: block;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .lang-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .lang-item.active {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    /* 404 內容容器 */
     main {
       flex: 1;
       display: flex;
@@ -155,7 +221,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 狀態膠囊 */
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -179,7 +244,6 @@
       box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
     }
 
-    /* 404 大字 */
     .code-text {
       font-size: 6rem;
       font-weight: 800;
@@ -205,7 +269,6 @@
       margin-bottom: 24px;
     }
 
-    /* 網址預覽標籤 */
     .url-box {
       display: inline-flex;
       align-items: center;
@@ -221,12 +284,8 @@
       margin-bottom: 28px;
     }
 
-    .url-box i {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
+    .url-box i { color: var(--text-muted); font-size: 0.8rem; }
 
-    /* 按鈕樣式 (對齊主站 primary / outline) */
     .actions {
       display: flex;
       flex-direction: column;
@@ -280,7 +339,6 @@
       transform: translateY(-2px);
     }
 
-    /* 倒數計時提示 */
     .countdown-note {
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -292,7 +350,6 @@
       font-family: 'Fira Code', monospace;
     }
 
-    /* 頁尾 */
     footer {
       text-align: center;
       padding: 24px;
@@ -305,11 +362,10 @@
 </head>
 <body>
 
-  <!-- 背景效果 -->
   <div class="bg-grid"></div>
   <div class="ambient-glow"></div>
 
-  <!-- 頂部導覽 (帶你的頭貼與品牌標籤) -->
+  <!-- Header 導覽列 -->
   <header>
     <div class="nav-container">
       <a href="https://damcurryrice.com" class="brand">
@@ -317,25 +373,40 @@
         <span class="brand-title">陳芃均</span>
         <span class="brand-tag">咖哩蛋包飯</span>
       </a>
-      <a href="https://damcurryrice.com/#projects" class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;">
-        <i class="fa-solid fa-code"></i> 瀏覽作品
-      </a>
+
+      <!-- 多語言選單切換器 -->
+      <div class="lang-switcher">
+        <button class="lang-btn" id="langToggle" aria-label="Language Selector">
+          <i class="fas fa-globe"></i>
+          <span id="currentLangLabel">Language</span>
+          <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.7;"></i>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-item" onclick="setLanguage('zh-Hant')"><span>繁體中文</span><span>繁</span></button>
+          <button class="lang-item" onclick="setLanguage('zh-Hans')"><span>简体中文</span><span>简</span></button>
+          <button class="lang-item" onclick="setLanguage('en')"><span>English</span><span>EN</span></button>
+          <button class="lang-item" onclick="setLanguage('ja')"><span>日本語</span><span>日</span></button>
+          <button class="lang-item" onclick="setLanguage('ko')"><span>한국어</span><span>KO</span></button>
+          <button class="lang-item" onclick="setLanguage('es')"><span>Español</span><span>ES</span></button>
+          <button class="lang-item" onclick="setLanguage('vi')"><span>Tiếng Việt</span><span>VI</span></button>
+          <button class="lang-item" onclick="setLanguage('fr')"><span>Français</span><span>FR</span></button>
+          <button class="lang-item" onclick="setLanguage('de')"><span>Deutsch</span><span>DE</span></button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- 核心 404 區塊 -->
+  <!-- 404 主體內容 -->
   <main>
     <div class="error-card">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>ERROR 404 // NOT_FOUND</span>
+        <span id="txtBadge">ERROR 404 // NOT_FOUND</span>
       </div>
 
       <div class="code-text">404</div>
-      <h1>頁面走失了</h1>
-      <p>
-        此路徑可能已被移動、刪除，或是網址打錯了：
-      </p>
+      <h1 id="txtTitle">頁面走失了</h1>
+      <p id="txtDesc">此路徑可能已被移動、刪除，或是網址打錯了：</p>
 
       <div class="url-box">
         <i class="fa-regular fa-compass"></i>
@@ -343,32 +414,198 @@
       </div>
 
       <div class="actions">
-        <a href="https://damcurryrice.com" class="btn btn-primary">
-          <i class="fa-solid fa-house"></i> 返回首頁
+        <a href="https://damcurryrice.com" class="btn btn-primary" id="btnHome">
+          <i class="fa-solid fa-house"></i> <span>返回首頁</span>
         </a>
-        <a href="https://damcurryrice.com/#contact" class="btn btn-secondary">
-          <i class="fa-regular fa-paper-plane"></i> 回報問題
+        <a href="https://damcurryrice.com/#contact" class="btn btn-secondary" id="btnContact">
+          <i class="fa-regular fa-paper-plane"></i> <span>回報問題</span>
         </a>
       </div>
 
-      <div class="countdown-note">
-        將於 <span id="seconds">8</span> 秒後自動返回主站
+      <div class="countdown-note" id="countdownWrapper">
+        <span id="txtCountdownPrefix">將於 </span><span id="seconds">8</span><span id="txtCountdownSuffix"> 秒後自動返回主站</span>
       </div>
     </div>
   </main>
 
-  <footer>
+  <footer id="footerText">
     © 2026 陳芃均 (咖哩蛋包飯) · All rights reserved.
   </footer>
 
   <script>
-    // 自動取得訪客目前輸入的路徑或完整網址
-    const pathElem = document.getElementById('targetPath');
-    if (pathElem) {
-      pathElem.textContent = window.location.pathname + window.location.search;
+    // 9 國語言辭典
+    const translations = {
+      'zh-Hant': {
+        label: '繁體中文',
+titleTag: '404 - 找不到頁面 - 陳芃均 · 咖哩蛋包飯',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '頁面走失了',
+        desc: '此路徑可能已被移動、刪除，或是網址打錯了：',
+        btnHome: '返回首頁',
+        btnContact: '回報問題',
+        prefix: '將於 ',
+        suffix: ' 秒後自動返回主站',
+        homeUrl: 'https://damcurryrice.com'
+      },
+      'zh-Hans': {
+        label: '简体中文',
+titleTag: '404 - 找不到页面 - 陈芃均 · 咖喱蛋包饭',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '页面走失了',
+        desc: '该路径可能已被移动、删除，或输入的网址有误：',
+        btnHome: '返回首页',
+        btnContact: '反馈问题',
+        prefix: '将于 ',
+        suffix: ' 秒后自动返回主站',
+        homeUrl: 'https://damcurryrice.com/zh-cn/'
+      },
+      'en': {
+        label: 'English',
+titleTag: '404 - Page Not Found - Pengjun Chen',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Lost in Cyberspace',
+        desc: 'The requested path might have been removed, renamed, or is temporarily unavailable:',
+        btnHome: 'Back to Home',
+        btnContact: 'Report Issue',
+        prefix: 'Redirecting to homepage in ',
+        suffix: ' seconds...',
+        homeUrl: 'https://damcurryrice.com/en/'
+      },
+      'ja': {
+        label: '日本語',
+titleTag: '404 - ページが見つかりません - 陳芃均',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'ページが見つかりません',
+        desc: '指定されたURLのページは削除されたか、アドレスが間違っている可能性があります：',
+        btnHome: 'トップページへ',
+        btnContact: '問題を報告',
+        prefix: '',
+        suffix: ' 秒後に自動的にトップページへ戻ります',
+        homeUrl: 'https://damcurryrice.com/ja/'
+      },
+      'ko': {
+        label: '한국어',
+titleTag: '404 - 페이지를 찾을 수 없습니다 - 천펑쥔',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '페이지를 찾을 수 없습니다',
+        desc: '요청하신 페이지가 삭제되었거나 주소가 잘못 입력되었을 수 있습니다:',
+        btnHome: '홈으로 이동',
+        btnContact: '문의하기',
+        prefix: '',
+        suffix: '초 후 자동으로 홈으로 이동합니다',
+        homeUrl: 'https://damcurryrice.com/ko/'
+      },
+      'es': {
+        label: 'Español',
+titleTag: '404 - Página no encontrada - Pengjun Chen',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Página no encontrada',
+        desc: 'La ruta solicitada puede haber sido eliminada, renombrada o no está disponible:',
+        btnHome: 'Volver al Inicio',
+        btnContact: 'Reportar Problema',
+        prefix: 'Redirigiendo al inicio en ',
+        suffix: ' segundos...',
+        homeUrl: 'https://damcurryrice.com/es/'
+      },
+      'vi': {
+        label: 'Tiếng Việt',
+titleTag: '404 - Không tìm thấy trang - Pengjun Chen',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Không tìm thấy trang',
+        desc: 'Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc đường dẫn không đúng:',
+        btnHome: 'Về trang chủ',
+        btnContact: 'Báo lỗi',
+        prefix: 'Tự động quay lại trang chủ sau ',
+        suffix: ' giây...',
+        homeUrl: 'https://damcurryrice.com/vi/'
+      },
+      'fr': {
+        label: 'Français',
+titleTag: '404 - Page non trouvée - Pengjun Chen',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Page introuvable',
+        desc: 'Le chemin demandé a peut-être été supprimé, renommé ou est introuvable :',
+        btnHome: "Retour à l'accueil",
+        btnContact: 'Signaler un problème',
+        prefix: "Redirection vers l'accueil dans ",
+        suffix: ' secondes...',
+        homeUrl: 'https://damcurryrice.com/fr/'
+      },
+      'de': {
+        label: 'Deutsch',
+titleTag: '404 - Seite nicht gefunden - Pengjun Chen',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Seite nicht gefunden',
+        desc: 'Der angeforderte Pfad wurde möglicherweise entfernt, umbenannt oder existiert nicht:',
+        btnHome: 'Zur Startseite',
+        btnContact: 'Problem melden',
+        prefix: 'Automatische Weiterleitung in ',
+        suffix: ' Sekunden...',
+        homeUrl: 'https://damcurryrice.com/de/'
+      }
+    };
+
+    let currentLang = 'zh-Hant';
+
+    function setLanguage(lang) {
+      if (!translations[lang]) lang = 'zh-Hant';
+      currentLang = lang;
+      localStorage.setItem('preferred-lang', lang);
+      document.documentElement.lang = lang;
+
+      const t = translations[lang];
+      document.getElementById('metaTitle').textContent = t.titleTag;
+      document.getElementById('currentLangLabel').textContent = t.label;
+      document.getElementById('txtBadge').textContent = t.badge;
+      document.getElementById('txtTitle').textContent = t.title;
+      document.getElementById('txtDesc').textContent = t.desc;
+      document.querySelector('#btnHome span').textContent = t.btnHome;
+      document.getElementById('btnHome').href = t.homeUrl;
+      document.querySelector('#btnContact span').textContent = t.btnContact;
+      document.getElementById('txtCountdownPrefix').textContent = t.prefix;
+      document.getElementById('txtCountdownSuffix').textContent = t.suffix;
+
+      // 更新下拉選單按鈕選中狀態
+      document.querySelectorAll('.lang-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('onclick').includes(lang));
+      });
+
+      // 關閉下拉選單
+      document.getElementById('langDropdown').classList.remove('show');
     }
 
-    // 8 秒自動導回首頁
+    // 初始化語言判定
+    function initLanguage() {
+      const saved = localStorage.getItem('preferred-lang');
+      if (saved && translations[saved]) {
+        return setLanguage(saved);
+      }
+const navLang = (navigator.language - navigator.userLanguage - '').toLowerCase();
+if (navLang.includes('zh-tw') - navLang.includes('zh-hk') - navLang.includes('zh-mo')) return setLanguage('zh-Hant');
+      if (navLang.includes('zh')) return setLanguage('zh-Hans');
+      if (navLang.includes('ja')) return setLanguage('ja');
+      if (navLang.includes('ko')) return setLanguage('ko');
+      if (navLang.includes('es')) return setLanguage('es');
+      if (navLang.includes('vi')) return setLanguage('vi');
+      if (navLang.includes('fr')) return setLanguage('fr');
+      if (navLang.includes('de')) return setLanguage('de');
+      if (navLang.includes('en')) return setLanguage('en');
+      setLanguage('zh-Hant');
+    }
+
+    // 下拉選單開關
+    const langToggle = document.getElementById('langToggle');
+    const langDropdown = document.getElementById('langDropdown');
+    langToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('show');
+    });
+    document.addEventListener('click', () => langDropdown.classList.remove('show'));
+
+    // 顯示目前打錯的 URL
+    document.getElementById('targetPath').textContent = window.location.pathname + window.location.search;
+
+    // 倒數自動跳轉
     let remaining = 8;
     const secElem = document.getElementById('seconds');
     const timer = setInterval(() => {
@@ -376,9 +613,11 @@
       if (secElem) secElem.textContent = remaining;
       if (remaining <= 0) {
         clearInterval(timer);
-        window.location.href = "https://damcurryrice.com";
+        window.location.href = translations[currentLang].homeUrl;
       }
     }, 1000);
+
+    initLanguage();
   </script>
 </body>
 </html>
