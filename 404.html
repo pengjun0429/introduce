@@ -453,8 +453,10 @@
       </div>
 
       <div class="countdown-note" id="countdownWrapper">
-        <span id="txtCountdownPrefix">將於 </span><span id="seconds">8</span><span id="txtCountdownSuffix"> 秒後自動返回主站</span>
-      </div>
+        <span id="txtCountdownPrefix">請使用上方按鈕返回首頁，或回報這個問題。</span>
+        <span id="seconds" hidden></span>
+        <span id="txtCountdownSuffix" hidden></span>
+      </div>
     </div>
   </main>
 
@@ -634,20 +636,8 @@ if (navLang.includes('zh-tw') || navLang.includes('zh-hk') || navLang.includes('
 
     // 顯示目前打錯的 URL
     document.getElementById('targetPath').textContent = window.location.pathname + window.location.search;
-
-    // 倒數自動跳轉
-    let remaining = 8;
-    const secElem = document.getElementById('seconds');
-    const timer = setInterval(() => {
-      remaining--;
-      if (secElem) secElem.textContent = remaining;
-      if (remaining <= 0) {
-        clearInterval(timer);
-        window.location.href = translations[currentLang].homeUrl;
-      }
-    }, 1000);
-
-    initLanguage();
+    // 404 頁面保持停留，讓使用者自行選擇下一步；不自動跳轉。
+    initLanguage();
   </script>
 </body>
 </html>
