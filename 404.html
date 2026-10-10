@@ -42,26 +42,7 @@
     }
 
     /* 背景點陣與環境光 */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-size: 32px 32px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      pointer-events: none;
-      z-index: 0;
-    }
 
-    .ambient-glow {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
 
     /* 頂部導覽列 */
     header {
@@ -242,9 +223,9 @@
       font-weight: 800;
       line-height: 1;
       letter-spacing: -3px;
-      background: linear-gradient(135deg, #f8fafc 30%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: none;
+      color: var(--text-primary);
+      -webkit-text-fill-color: currentColor;
       margin-bottom: 8px;
     }
 
@@ -308,14 +289,14 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+      background: var(--accent-primary);
       color: #ffffff;
       box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
       border: none;
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent-hover), #6366f1);
+      background: var(--accent-hover);
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
     }
@@ -366,18 +347,12 @@
       --badge-text: #4f46e5;
     }
     html[data-theme="light"] body { background-color: var(--bg-page); color: var(--text-primary); }
-    html[data-theme="light"] .bg-grid {
-      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-    }
-    html[data-theme="light"] .ambient-glow {
-      background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.10) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.07) 0%, transparent 50%);
-    }
     html[data-theme="light"] header { background: rgba(248, 250, 252, 0.86); }
     html[data-theme="light"] .brand-tag, html[data-theme="light"] .lang-btn { background: rgba(226, 232, 240, 0.75); color: var(--text-secondary); }
     html[data-theme="light"] .lang-dropdown { background: #ffffff; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); }
     html[data-theme="light"] .lang-item:hover { background: rgba(99, 102, 241, 0.08); color: #312e81; }
     html[data-theme="light"] .error-card { background: rgba(255, 255, 255, 0.78); box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.18); }
-    html[data-theme="light"] .code-text { background: linear-gradient(135deg, #0f172a 30%, #6366f1 100%); }
+    html[data-theme="light"] .code-text { background: none; color: #0f172a; }
     html[data-theme="light"] .url-box { background: rgba(226, 232, 240, 0.65); color: #334155; }
     html[data-theme="light"] .btn-secondary { background: rgba(255, 255, 255, 0.7); color: var(--text-primary); }
     html[data-theme="light"] .btn-secondary:hover { background: rgba(226, 232, 240, 0.8); }
@@ -385,8 +360,6 @@
 </head>
 <body>
 
-  <div class="bg-grid"></div>
-  <div class="ambient-glow"></div>
 
   <!-- Header 導覽列 -->
   <header>
