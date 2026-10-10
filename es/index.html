@@ -94,6 +94,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/animations.css">
 
     <script>
         tailwind.config = {
@@ -1029,109 +1030,9 @@
         })();
     </script>
 
-    <!-- Anime.js v4 animations (https://animejs.com) -->
-    <script src="../anime.min.js"></script>
-    <script>
-        (function () {
-            'use strict';
-            var docEl = document.documentElement;
-            var HIDDEN = ['#navbar', '#hero > *', 'section.scroll-mt-24 > div.border-b', '.studio-card', 'footer .max-w-6xl > *'];
-
-            function showAll() {
-                docEl.classList.remove('js-anim');
-                HIDDEN.forEach(function (sel) {
-                    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
-                        el.style.opacity = '';
-                        el.style.transform = '';
-                    });
-                });
-            }
-
-            if (!docEl.classList.contains('js-anim')) return;
-            if (typeof anime === 'undefined') { showAll(); return; }
-
-            try { init(anime); }
-            catch (err) { showAll(); if (window.console) console.warn('[anime]', err); }
-
-            function init(A) {
-                var utils = A.utils, stagger = A.stagger;
-                var pending = [];
-
-                function track(el, anim) { pending.push({ el: el, anim: anim }); }
-
-                function revealStuck() {
-                    for (var i = pending.length - 1; i >= 0; i--) {
-                        var p = pending[i];
-                        if (p.anim && p.anim.began) { pending.splice(i, 1); continue; }
-                        var r = p.el.getBoundingClientRect();
-                        if (r.top >= (window.innerHeight || 0) || r.bottom <= 0) continue;
-                        if (parseFloat(getComputedStyle(p.el).opacity) < 0.05 && p.anim) p.anim.play();
-                        pending.splice(i, 1);
-                    }
-                }
-
-                // 1) Entrance timeline: navbar + hero
-                var tl = A.createTimeline({ defaults: { ease: 'outExpo' } });
-                tl.add('#navbar', { opacity: [0, 1], y: [-64, 0], duration: 800 }, 0);
-                tl.add('#hero > *', { opacity: [0, 1], y: [40, 0], duration: 900, delay: stagger(90) }, 200);
-                utils.set('#hero a', { opacity: 0, y: 22, scale: 0.94 });
-                tl.add('#hero a', { opacity: 1, y: 0, scale: 1, duration: 650, delay: stagger(75), ease: 'outBack' }, 900);
-
-                // 2) Section headers slide in on scroll
-                utils.$('section.scroll-mt-24').forEach(function (sec) {
-                    var header = sec.querySelector(':scope > div.border-b');
-                    if (header) {
-                        track(header, A.animate(header, {
-                            opacity: [0, 1], x: [-28, 0], duration: 800, ease: 'outExpo',
-                            autoplay: A.onScroll({ target: header })
-                        }));
-                    }
-                });
-
-                // 3) Cards cascade in on scroll + hover micro-interaction
-                var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-                utils.$('.studio-card').forEach(function (card, i) {
-                    track(card, A.animate(card, {
-                        opacity: [0, 1], y: [48, 0], duration: 850, ease: 'outExpo',
-                        delay: (i % 3) * 90,
-                        autoplay: A.onScroll({ target: card })
-                    }));
-                    if (canHover) {
-                        card.addEventListener('mouseenter', function () {
-                            A.animate(card, { scale: 1.015, y: -6, duration: 350, ease: 'outQuad' });
-                        });
-                        card.addEventListener('mouseleave', function () {
-                            A.animate(card, { scale: 1, y: 0, duration: 500, ease: 'outQuad' });
-                        });
-                    }
-                });
-
-                // 4) Skill icons float loop
-                utils.$('#skills .studio-card > div.w-10').forEach(function (icon, i) {
-                    A.animate(icon, {
-                        y: [-6, 6], duration: 1800 + (i % 3) * 350,
-                        ease: 'inOutQuad', alternate: true, loop: true
-                    });
-                });
-
-                // 5) Footer reveal on scroll
-                utils.$('footer .max-w-6xl > *').forEach(function (el, i) {
-                    track(el, A.animate(el, {
-                        opacity: [0, 1], y: [24, 0], duration: 700, delay: i * 120, ease: 'outExpo',
-                        autoplay: A.onScroll({ target: el })
-                    }));
-                });
-
-                // 6) Failsafe: reveal anything still hidden inside the viewport
-                setTimeout(revealStuck, 1200);
-                var ticking = false;
-                window.addEventListener('scroll', function () {
-                    if (ticking) return;
-                    ticking = true;
-                    window.requestAnimationFrame(function () { ticking = false; revealStuck(); });
-                }, { passive: true });
-            }
-        })();
-    </script>
+    <!-- GSAP motion system (https://greensock.com/gsap) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="/animations.js"></script>
 </body>
 </html>
