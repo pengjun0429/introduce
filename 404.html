@@ -1,364 +1,364 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="metaTitle">404 - 找不到頁面 - 陳芃均 · 咖哩蛋包飯</title>
 
-  <!-- Google Fonts & Font Awesome -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <style>
-    :root {
-      --bg-page: #090d16;
-      --bg-surface: #0f172a;
-      --bg-surface-elevated: #151e33;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(99, 102, 241, 0.4);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-primary: #6366f1;
-      --accent-hover: #818cf8;
-      --badge-bg: rgba(99, 102, 241, 0.12);
-      --badge-text: #a5b4fc;
-      --badge-border: rgba(99, 102, 241, 0.25);
-    }
+  <style>
+    :root {
+      --bg-page: #090d16;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #151e33;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.4);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-hover: #818cf8;
+      --badge-bg: rgba(99, 102, 241, 0.12);
+      --badge-text: #a5b4fc;
+      --badge-border: rgba(99, 102, 241, 0.25);
+    }
 
-  - { box-sizing: border-box; margin: 0; padding: 0; }
+  - { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-    /* 背景點陣與環境光 */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-size: 32px 32px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      pointer-events: none;
-      z-index: 0;
-    }
+    /* 背景點陣與環境光 */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-    .ambient-glow {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-    /* 頂部導覽列 */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 64px;
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-    }
+    /* 頂部導覽列 */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+    }
 
-    .nav-container {
-      max-width: 1152px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .nav-container {
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
 
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(99, 102, 241, 0.4);
-    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.02em;
-    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
 
-    .brand-tag {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(30, 41, 59, 0.8);
-      color: #94a3b8;
-      border: 1px solid rgba(51, 65, 85, 0.6);
-    }
+    .brand-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(30, 41, 59, 0.8);
+      color: #94a3b8;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
 
-    /* 多語言下拉選單 (對齊主站) */
-    .lang-switcher {
-      position: relative;
-    }
+    /* 多語言下拉選單 (對齊主站) */
+    .lang-switcher {
+      position: relative;
+    }
 
-    .lang-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      background: rgba(30, 41, 59, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-    .lang-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
+    .lang-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
 
-    .lang-dropdown {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 180px;
-      background: #1e293b;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      padding: 6px;
-      z-index: 100;
-    }
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 180px;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      padding: 6px;
+      z-index: 100;
+    }
 
-    .lang-dropdown.show {
-      display: block;
-    }
+    .lang-dropdown.show {
+      display: block;
+    }
 
-    .lang-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
-    }
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
 
-    .lang-item:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-    }
+    .lang-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
 
-    .lang-item.active {
-      background: rgba(99, 102, 241, 0.15);
-      color: #a5b4fc;
-      font-weight: 600;
-    }
+    .lang-item.active {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      font-weight: 600;
+    }
 
-    /* 404 內容容器 */
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 100px 20px 40px;
-      position: relative;
-      z-index: 10;
-    }
+    /* 404 內容容器 */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
 
-    .error-card {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 48px 32px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-      animation: enter 0.5s ease-out;
-    }
+    .error-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 48px 32px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      animation: enter 0.5s ease-out;
+    }
 
-    @keyframes enter {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--badge-text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-family: 'Fira Code', monospace;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Fira Code', monospace;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f43f5e;
-      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
-    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f43f5e;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
 
-    .code-text {
-      font-size: 6rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -3px;
-      background: linear-gradient(135deg, #f8fafc 30%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
+    .code-text {
+      font-size: 6rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -3px;
+      background: linear-gradient(135deg, #f8fafc 30%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
 
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
 
-    p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
+    p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
 
-    .url-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-subtle);
-      color: #e2e8f0;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 8px;
-      word-break: break-all;
-      margin-bottom: 28px;
-    }
+    .url-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 28px;
+    }
 
-    .url-box i { color: var(--text-muted); font-size: 0.8rem; }
+    .url-box i { color: var(--text-muted); font-size: 0.8rem; }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
 
-    @media (min-width: 480px) {
-      .actions {
-        flex-direction: row;
-        justify-content: center;
-      }
-    }
+    @media (min-width: 480px) {
+      .actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-      border: none;
-    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      border: none;
+    }
 
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent-hover), #6366f1);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), #6366f1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
 
-    .countdown-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .countdown-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
 
-    .countdown-note span {
-      color: var(--badge-text);
-      font-weight: 600;
-      font-family: 'Fira Code', monospace;
-    }
+    .countdown-note span {
+      color: var(--badge-text);
+      font-weight: 600;
+      font-family: 'Fira Code', monospace;
+    }
 
-    footer {
-      text-align: center;
-      padding: 24px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 10;
-    }
-  
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 10;
+    }
+
 
     /* 預設淺色主題；深色仍由使用者偏好保留 */
     html[data-theme="light"] {
@@ -392,252 +392,252 @@
 </head>
 <body>
 
-  <div class="bg-grid"></div>
-  <div class="ambient-glow"></div>
+  <div class="bg-grid"></div>
+  <div class="ambient-glow"></div>
 
-  <!-- Header 導覽列 -->
-  <header>
-    <div class="nav-container">
-      <a href="https://damcurryrice.com" class="brand">
-        <img src="/avatar.jpg" alt="陳芃均" onerror="this.style.display='none'">
-        <span class="brand-title">陳芃均</span>
-        <span class="brand-tag">咖哩蛋包飯</span>
-      </a>
+  <!-- Header 導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="https://damcurryrice.com" class="brand">
+        <img src="/avatar.jpg" alt="陳芃均" onerror="this.style.display='none'">
+        <span class="brand-title">陳芃均</span>
+        <span class="brand-tag">咖哩蛋包飯</span>
+      </a>
 
-      <!-- 多語言選單切換器 -->
-      <div class="lang-switcher">
-        <button class="lang-btn" id="langToggle" aria-label="Language Selector">
-          <i class="fas fa-globe"></i>
-          <span id="currentLangLabel">Language</span>
-          <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.7;"></i>
-        </button>
-        <div class="lang-dropdown" id="langDropdown">
-          <button class="lang-item" onclick="setLanguage('zh-Hant')"><span>繁體中文</span><span>繁</span></button>
-          <button class="lang-item" onclick="setLanguage('zh-Hans')"><span>简体中文</span><span>简</span></button>
-          <button class="lang-item" onclick="setLanguage('en')"><span>English</span><span>EN</span></button>
-          <button class="lang-item" onclick="setLanguage('ja')"><span>日本語</span><span>日</span></button>
-          <button class="lang-item" onclick="setLanguage('ko')"><span>한국어</span><span>KO</span></button>
-          <button class="lang-item" onclick="setLanguage('es')"><span>Español</span><span>ES</span></button>
-          <button class="lang-item" onclick="setLanguage('vi')"><span>Tiếng Việt</span><span>VI</span></button>
-          <button class="lang-item" onclick="setLanguage('fr')"><span>Français</span><span>FR</span></button>
-          <button class="lang-item" onclick="setLanguage('de')"><span>Deutsch</span><span>DE</span></button>
-        </div>
-      </div>
-    </div>
-  </header>
+      <!-- 多語言選單切換器 -->
+      <div class="lang-switcher">
+        <button class="lang-btn" id="langToggle" aria-label="Language Selector">
+          <i class="fas fa-globe"></i>
+          <span id="currentLangLabel">Language</span>
+          <i class="fas fa-chevron-down" style="font-size: 9px; opacity: 0.7;"></i>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-item" onclick="setLanguage('zh-Hant')"><span>繁體中文</span><span>繁</span></button>
+          <button class="lang-item" onclick="setLanguage('zh-Hans')"><span>简体中文</span><span>简</span></button>
+          <button class="lang-item" onclick="setLanguage('en')"><span>English</span><span>EN</span></button>
+          <button class="lang-item" onclick="setLanguage('ja')"><span>日本語</span><span>日</span></button>
+          <button class="lang-item" onclick="setLanguage('ko')"><span>한국어</span><span>KO</span></button>
+          <button class="lang-item" onclick="setLanguage('es')"><span>Español</span><span>ES</span></button>
+          <button class="lang-item" onclick="setLanguage('vi')"><span>Tiếng Việt</span><span>VI</span></button>
+          <button class="lang-item" onclick="setLanguage('fr')"><span>Français</span><span>FR</span></button>
+          <button class="lang-item" onclick="setLanguage('de')"><span>Deutsch</span><span>DE</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <!-- 404 主體內容 -->
-  <main>
-    <div class="error-card">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="txtBadge">ERROR 404 // NOT_FOUND</span>
-      </div>
+  <!-- 404 主體內容 -->
+  <main>
+    <div class="error-card">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="txtBadge">ERROR 404 // NOT_FOUND</span>
+      </div>
 
-      <div class="code-text">404</div>
-      <h1 id="txtTitle">頁面走失了</h1>
-      <p id="txtDesc">此路徑可能已被移動、刪除，或是網址打錯了：</p>
+      <div class="code-text">404</div>
+      <h1 id="txtTitle">頁面走失了</h1>
+      <p id="txtDesc">此路徑可能已被移動、刪除，或是網址打錯了：</p>
 
-      <div class="url-box">
-        <i class="fa-regular fa-compass"></i>
-        <span id="targetPath">/unknown-path</span>
-      </div>
+      <div class="url-box">
+        <i class="fa-regular fa-compass"></i>
+        <span id="targetPath">/unknown-path</span>
+      </div>
 
-      <div class="actions">
-        <a href="https://damcurryrice.com" class="btn btn-primary" id="btnHome">
-          <i class="fa-solid fa-house"></i> <span>返回首頁</span>
-        </a>
-        <a href="https://damcurryrice.com/#contact" class="btn btn-secondary" id="btnContact">
-          <i class="fa-regular fa-paper-plane"></i> <span>回報問題</span>
-        </a>
-      </div>
+      <div class="actions">
+        <a href="https://damcurryrice.com" class="btn btn-primary" id="btnHome">
+          <i class="fa-solid fa-house"></i> <span>返回首頁</span>
+        </a>
+        <a href="https://damcurryrice.com/#contact" class="btn btn-secondary" id="btnContact">
+          <i class="fa-regular fa-paper-plane"></i> <span>回報問題</span>
+        </a>
+      </div>
 
-      <div class="countdown-note" id="countdownWrapper">
+      <div class="countdown-note" id="countdownWrapper">
         <span id="txtCountdownPrefix">請使用上方按鈕返回首頁，或回報這個問題。</span>
         <span id="seconds" hidden></span>
         <span id="txtCountdownSuffix" hidden></span>
       </div>
-    </div>
-  </main>
+    </div>
+  </main>
 
-  <footer id="footerText">
-    © 2026 陳芃均 (咖哩蛋包飯) · All rights reserved.
-  </footer>
+  <footer id="footerText">
+    © 2026 陳芃均 (咖哩蛋包飯) · All rights reserved.
+  </footer>
 
-  <script>
-    // 9 國語言辭典
-    const translations = {
-      'zh-Hant': {
-        label: '繁體中文',
+  <script>
+    // 9 國語言辭典
+    const translations = {
+      'zh-Hant': {
+        label: '繁體中文',
 titleTag: '404 - 找不到頁面 - 陳芃均 · 咖哩蛋包飯',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: '頁面走失了',
-        desc: '此路徑可能已被移動、刪除，或是網址打錯了：',
-        btnHome: '返回首頁',
-        btnContact: '回報問題',
-        prefix: '將於 ',
-        suffix: ' 秒後自動返回主站',
-        homeUrl: 'https://damcurryrice.com'
-      },
-      'zh-Hans': {
-        label: '简体中文',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '頁面走失了',
+        desc: '此路徑可能已被移動、刪除，或是網址打錯了：',
+        btnHome: '返回首頁',
+        btnContact: '回報問題',
+        prefix: '將於 ',
+        suffix: ' 秒後自動返回主站',
+        homeUrl: 'https://damcurryrice.com'
+      },
+      'zh-Hans': {
+        label: '简体中文',
 titleTag: '404 - 找不到页面 - 陈芃均 · 咖喱蛋包饭',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: '页面走失了',
-        desc: '该路径可能已被移动、删除，或输入的网址有误：',
-        btnHome: '返回首页',
-        btnContact: '反馈问题',
-        prefix: '将于 ',
-        suffix: ' 秒后自动返回主站',
-        homeUrl: 'https://damcurryrice.com/zh-cn/'
-      },
-      'en': {
-        label: 'English',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '页面走失了',
+        desc: '该路径可能已被移动、删除，或输入的网址有误：',
+        btnHome: '返回首页',
+        btnContact: '反馈问题',
+        prefix: '将于 ',
+        suffix: ' 秒后自动返回主站',
+        homeUrl: 'https://damcurryrice.com/zh-cn/'
+      },
+      'en': {
+        label: 'English',
 titleTag: '404 - Page Not Found - Pengjun Chen',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'Lost in Cyberspace',
-        desc: 'The requested path might have been removed, renamed, or is temporarily unavailable:',
-        btnHome: 'Back to Home',
-        btnContact: 'Report Issue',
-        prefix: 'Redirecting to homepage in ',
-        suffix: ' seconds...',
-        homeUrl: 'https://damcurryrice.com/en/'
-      },
-      'ja': {
-        label: '日本語',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Lost in Cyberspace',
+        desc: 'The requested path might have been removed, renamed, or is temporarily unavailable:',
+        btnHome: 'Back to Home',
+        btnContact: 'Report Issue',
+        prefix: 'Redirecting to homepage in ',
+        suffix: ' seconds...',
+        homeUrl: 'https://damcurryrice.com/en/'
+      },
+      'ja': {
+        label: '日本語',
 titleTag: '404 - ページが見つかりません - 陳芃均',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'ページが見つかりません',
-        desc: '指定されたURLのページは削除されたか、アドレスが間違っている可能性があります：',
-        btnHome: 'トップページへ',
-        btnContact: '問題を報告',
-        prefix: '',
-        suffix: ' 秒後に自動的にトップページへ戻ります',
-        homeUrl: 'https://damcurryrice.com/ja/'
-      },
-      'ko': {
-        label: '한국어',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'ページが見つかりません',
+        desc: '指定されたURLのページは削除されたか、アドレスが間違っている可能性があります：',
+        btnHome: 'トップページへ',
+        btnContact: '問題を報告',
+        prefix: '',
+        suffix: ' 秒後に自動的にトップページへ戻ります',
+        homeUrl: 'https://damcurryrice.com/ja/'
+      },
+      'ko': {
+        label: '한국어',
 titleTag: '404 - 페이지를 찾을 수 없습니다 - 천펑쥔',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: '페이지를 찾을 수 없습니다',
-        desc: '요청하신 페이지가 삭제되었거나 주소가 잘못 입력되었을 수 있습니다:',
-        btnHome: '홈으로 이동',
-        btnContact: '문의하기',
-        prefix: '',
-        suffix: '초 후 자동으로 홈으로 이동합니다',
-        homeUrl: 'https://damcurryrice.com/ko/'
-      },
-      'es': {
-        label: 'Español',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: '페이지를 찾을 수 없습니다',
+        desc: '요청하신 페이지가 삭제되었거나 주소가 잘못 입력되었을 수 있습니다:',
+        btnHome: '홈으로 이동',
+        btnContact: '문의하기',
+        prefix: '',
+        suffix: '초 후 자동으로 홈으로 이동합니다',
+        homeUrl: 'https://damcurryrice.com/ko/'
+      },
+      'es': {
+        label: 'Español',
 titleTag: '404 - Página no encontrada - Pengjun Chen',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'Página no encontrada',
-        desc: 'La ruta solicitada puede haber sido eliminada, renombrada o no está disponible:',
-        btnHome: 'Volver al Inicio',
-        btnContact: 'Reportar Problema',
-        prefix: 'Redirigiendo al inicio en ',
-        suffix: ' segundos...',
-        homeUrl: 'https://damcurryrice.com/es/'
-      },
-      'vi': {
-        label: 'Tiếng Việt',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Página no encontrada',
+        desc: 'La ruta solicitada puede haber sido eliminada, renombrada o no está disponible:',
+        btnHome: 'Volver al Inicio',
+        btnContact: 'Reportar Problema',
+        prefix: 'Redirigiendo al inicio en ',
+        suffix: ' segundos...',
+        homeUrl: 'https://damcurryrice.com/es/'
+      },
+      'vi': {
+        label: 'Tiếng Việt',
 titleTag: '404 - Không tìm thấy trang - Pengjun Chen',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'Không tìm thấy trang',
-        desc: 'Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc đường dẫn không đúng:',
-        btnHome: 'Về trang chủ',
-        btnContact: 'Báo lỗi',
-        prefix: 'Tự động quay lại trang chủ sau ',
-        suffix: ' giây...',
-        homeUrl: 'https://damcurryrice.com/vi/'
-      },
-      'fr': {
-        label: 'Français',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Không tìm thấy trang',
+        desc: 'Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc đường dẫn không đúng:',
+        btnHome: 'Về trang chủ',
+        btnContact: 'Báo lỗi',
+        prefix: 'Tự động quay lại trang chủ sau ',
+        suffix: ' giây...',
+        homeUrl: 'https://damcurryrice.com/vi/'
+      },
+      'fr': {
+        label: 'Français',
 titleTag: '404 - Page non trouvée - Pengjun Chen',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'Page introuvable',
-        desc: 'Le chemin demandé a peut-être été supprimé, renommé ou est introuvable :',
-        btnHome: "Retour à l'accueil",
-        btnContact: 'Signaler un problème',
-        prefix: "Redirection vers l'accueil dans ",
-        suffix: ' secondes...',
-        homeUrl: 'https://damcurryrice.com/fr/'
-      },
-      'de': {
-        label: 'Deutsch',
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Page introuvable',
+        desc: 'Le chemin demandé a peut-être été supprimé, renommé ou est introuvable :',
+        btnHome: "Retour à l'accueil",
+        btnContact: 'Signaler un problème',
+        prefix: "Redirection vers l'accueil dans ",
+        suffix: ' secondes...',
+        homeUrl: 'https://damcurryrice.com/fr/'
+      },
+      'de': {
+        label: 'Deutsch',
 titleTag: '404 - Seite nicht gefunden - Pengjun Chen',
-        badge: 'ERROR 404 // NOT_FOUND',
-        title: 'Seite nicht gefunden',
-        desc: 'Der angeforderte Pfad wurde möglicherweise entfernt, umbenannt oder existiert nicht:',
-        btnHome: 'Zur Startseite',
-        btnContact: 'Problem melden',
-        prefix: 'Automatische Weiterleitung in ',
-        suffix: ' Sekunden...',
-        homeUrl: 'https://damcurryrice.com/de/'
-      }
-    };
+        badge: 'ERROR 404 // NOT_FOUND',
+        title: 'Seite nicht gefunden',
+        desc: 'Der angeforderte Pfad wurde möglicherweise entfernt, umbenannt oder existiert nicht:',
+        btnHome: 'Zur Startseite',
+        btnContact: 'Problem melden',
+        prefix: 'Automatische Weiterleitung in ',
+        suffix: ' Sekunden...',
+        homeUrl: 'https://damcurryrice.com/de/'
+      }
+    };
 
-    let currentLang = 'zh-Hant';
+    let currentLang = 'zh-Hant';
 
-    function setLanguage(lang) {
-      if (!translations[lang]) lang = 'zh-Hant';
-      currentLang = lang;
-      localStorage.setItem('preferred-lang', lang);
-      document.documentElement.lang = lang;
+    function setLanguage(lang) {
+      if (!translations[lang]) lang = 'zh-Hant';
+      currentLang = lang;
+      localStorage.setItem('preferred-lang', lang);
+      document.documentElement.lang = lang;
 
-      const t = translations[lang];
-      document.getElementById('metaTitle').textContent = t.titleTag;
-      document.getElementById('currentLangLabel').textContent = t.label;
-      document.getElementById('txtBadge').textContent = t.badge;
-      document.getElementById('txtTitle').textContent = t.title;
-      document.getElementById('txtDesc').textContent = t.desc;
-      document.querySelector('#btnHome span').textContent = t.btnHome;
-      document.getElementById('btnHome').href = t.homeUrl;
-      document.querySelector('#btnContact span').textContent = t.btnContact;
-      document.getElementById('txtCountdownPrefix').textContent = t.prefix;
-      document.getElementById('txtCountdownSuffix').textContent = t.suffix;
+      const t = translations[lang];
+      document.getElementById('metaTitle').textContent = t.titleTag;
+      document.getElementById('currentLangLabel').textContent = t.label;
+      document.getElementById('txtBadge').textContent = t.badge;
+      document.getElementById('txtTitle').textContent = t.title;
+      document.getElementById('txtDesc').textContent = t.desc;
+      document.querySelector('#btnHome span').textContent = t.btnHome;
+      document.getElementById('btnHome').href = t.homeUrl;
+      document.querySelector('#btnContact span').textContent = t.btnContact;
+      document.getElementById('txtCountdownPrefix').textContent = t.prefix;
+      document.getElementById('txtCountdownSuffix').textContent = t.suffix;
 
-      // 更新下拉選單按鈕選中狀態
-      document.querySelectorAll('.lang-item').forEach(item => {
-        item.classList.toggle('active', item.getAttribute('onclick').includes(lang));
-      });
+      // 更新下拉選單按鈕選中狀態
+      document.querySelectorAll('.lang-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('onclick').includes(lang));
+      });
 
-      // 關閉下拉選單
-      document.getElementById('langDropdown').classList.remove('show');
-    }
+      // 關閉下拉選單
+      document.getElementById('langDropdown').classList.remove('show');
+    }
 
-    // 初始化語言判定
-    function initLanguage() {
-      const saved = localStorage.getItem('preferred-lang');
-      if (saved && translations[saved]) {
-        return setLanguage(saved);
-      }
+    // 初始化語言判定
+    function initLanguage() {
+      const saved = localStorage.getItem('preferred-lang');
+      if (saved && translations[saved]) {
+        return setLanguage(saved);
+      }
 const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
 if (navLang.includes('zh-tw') || navLang.includes('zh-hk') || navLang.includes('zh-mo')) return setLanguage('zh-Hant');
-      if (navLang.includes('zh')) return setLanguage('zh-Hans');
-      if (navLang.includes('ja')) return setLanguage('ja');
-      if (navLang.includes('ko')) return setLanguage('ko');
-      if (navLang.includes('es')) return setLanguage('es');
-      if (navLang.includes('vi')) return setLanguage('vi');
-      if (navLang.includes('fr')) return setLanguage('fr');
-      if (navLang.includes('de')) return setLanguage('de');
-      if (navLang.includes('en')) return setLanguage('en');
-      setLanguage('zh-Hant');
-    }
+      if (navLang.includes('zh')) return setLanguage('zh-Hans');
+      if (navLang.includes('ja')) return setLanguage('ja');
+      if (navLang.includes('ko')) return setLanguage('ko');
+      if (navLang.includes('es')) return setLanguage('es');
+      if (navLang.includes('vi')) return setLanguage('vi');
+      if (navLang.includes('fr')) return setLanguage('fr');
+      if (navLang.includes('de')) return setLanguage('de');
+      if (navLang.includes('en')) return setLanguage('en');
+      setLanguage('zh-Hant');
+    }
 
-    // 下拉選單開關
-    const langToggle = document.getElementById('langToggle');
-    const langDropdown = document.getElementById('langDropdown');
-    langToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      langDropdown.classList.toggle('show');
-    });
-    document.addEventListener('click', () => langDropdown.classList.remove('show'));
+    // 下拉選單開關
+    const langToggle = document.getElementById('langToggle');
+    const langDropdown = document.getElementById('langDropdown');
+    langToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('show');
+    });
+    document.addEventListener('click', () => langDropdown.classList.remove('show'));
 
-    // 顯示目前打錯的 URL
-    document.getElementById('targetPath').textContent = window.location.pathname + window.location.search;
+    // 顯示目前打錯的 URL
+    document.getElementById('targetPath').textContent = window.location.pathname + window.location.search;
     // 404 頁面保持停留，讓使用者自行選擇下一步；不自動跳轉。
     initLanguage();
-  </script>
+  </script>
 </body>
 </html>
