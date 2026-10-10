@@ -1,11 +1,11 @@
 {
-  "name": "introduce",
-  "compatibility_date": "2026-10-06",
-  "observability": {
-    "enabled": true
+ "name": "introduce",
+ "compatibility_date": "2026-10-06",
+ "observability": {
+   "enabled": true
   },
-  "assets": {
-    "directory": ".",
-    "notfoundhandling": "404-page"
+ "assets": {
+   "directory": ".",
+   "notfoundhandling": "404-page"
   }
 }
