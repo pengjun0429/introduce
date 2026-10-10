@@ -1,11 +1,12 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "introduce",
-  "compatibility_date": "2024-09-01",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "."
-  }
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "introduce",
+  "compatibility_date": "2024-09-01",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "notfoundhandling": "404-page"
+  }
 }
