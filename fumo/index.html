@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.U.M.O. 合作專頁｜聯合微國家組織</title>
+    <meta name="description" content="聯合微國家組織 F.U.M.O. 合作專頁：了解組織宗旨、合作方向、治理架構與合作組織名錄。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#f8fafc">
+    <link rel="canonical" href="https://damcurryrice.com/fumo/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: { extend: { fontFamily: { mono: ['"Fira Code"', 'monospace'], sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] } } }
+        };
+    </script>
+    <style>
+        :root { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+        body { background: #f8fafc; color: #0f172a; }
+        html[data-theme="dark"] body { background: #090d16; color: #f8fafc; }
+        .fumo-card { background: rgba(255,255,255,.76); border: 1px solid rgba(148,163,184,.24); box-shadow: 0 18px 45px -28px rgba(15,23,42,.28); }
+        html[data-theme="dark"] .fumo-card { background: rgba(15,23,42,.76); border-color: rgba(100,116,139,.28); box-shadow: 0 18px 45px -28px rgba(0,0,0,.55); }
+        .hero-glow { background: radial-gradient(circle at 78% 18%, rgba(99,102,241,.16), transparent 34%), radial-gradient(circle at 15% 80%, rgba(56,189,248,.10), transparent 30%); }
+        html[data-theme="dark"] .hero-glow { background: radial-gradient(circle at 78% 18%, rgba(99,102,241,.20), transparent 34%), radial-gradient(circle at 15% 80%, rgba(56,189,248,.12), transparent 30%); }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+    <div class="hero-glow fixed inset-0 pointer-events-none"></div>
+    <header class="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fas fa-handshake"></i></span>
+                <span>F.U.M.O. 合作專頁</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="https://www.micronationfumo.org/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-arrow-up-right-from-square"></i>官方網站</a>
+                <button id="themeToggle" type="button" class="w-9 h-9 rounded-lg border border-slate-300/70 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="切換深色模式"><i id="themeIcon" class="fas fa-moon text-sm"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <section class="fumo-card rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden relative">
+            <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+            <div class="relative max-w-4xl">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400 mb-5"><i class="fas fa-people-arrows"></i> Community Spotlight · 合作專題</div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">以合作，連結微國家社群</h1>
+                <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">聯合微國家組織（F.U.M.O.）致力於維護微國家間和平、促進合作與交流，為各個主權實體提供平等對話、調解爭端與共同發展的平台。</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="https://www.micronationfumo.org/partners" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-700 hover:-translate-y-0.5 transition-all"><i class="fas fa-handshake"></i>查看合作名錄</a>
+                    <a href="https://www.micronationfumo.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-globe"></i>FUMO 官方網站</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="fumo-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">近百</div><div class="mt-2 text-sm text-slate-600 dark:text-slate-300">成員國與觀察國</div><div class="mt-1 text-xs text-slate-400 dark:text-slate-500">多元政治體制與文化背景</div></div>
+            <div class="fumo-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">6</div><div class="mt-2 text-sm text-slate-600 dark:text-slate-300">官方合作組織</div><div class="mt-1 text-xs text-slate-400 dark:text-slate-500">以官方合作名錄資料為準</div></div>
+            <div class="fumo-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">1 國 1 票</div><div class="mt-2 text-sm text-slate-600 dark:text-slate-300">議事中心基本表決原則</div><div class="mt-1 text-xs text-slate-400 dark:text-slate-500">尊重各參與實體的平等地位</div></div>
+        </section>
+
+        <section class="mt-16">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-5 mb-8"><div class="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400">Why cooperation matters</div><h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">合作的四個方向</h2></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="fumo-card rounded-2xl p-6"><div class="w-11 h-11 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fas fa-shield-halved text-lg"></i></div><h3 class="mt-5 text-lg font-bold">維護和平</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">消弭威脅、防止衝突，維護微國家之間的和諧與穩定。</p></div>
+                <div class="fumo-card rounded-2xl p-6"><div class="w-11 h-11 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fas fa-people-arrows text-lg"></i></div><h3 class="mt-5 text-lg font-bold">促進合作</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">推動經濟、文化與社會領域的跨國合作，建立持久交流網絡。</p></div>
+                <div class="fumo-card rounded-2xl p-6"><div class="w-11 h-11 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fas fa-scale-balanced text-lg"></i></div><h3 class="mt-5 text-lg font-bold">尊重主權</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">保障各成員國的主權完整與平等地位，讓不同實體都能參與對話。</p></div>
+                <div class="fumo-card rounded-2xl p-6"><div class="w-11 h-11 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fas fa-comments text-lg"></i></div><h3 class="mt-5 text-lg font-bold">調解爭端</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">提供中立平台，以和平方式處理足以破壞合作環境的微國家間爭端。</p></div>
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-5 mb-8"><div class="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400">Governance</div><h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">讓合作能夠持續的治理架構</h2></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="fumo-card rounded-2xl p-6"><div class="text-indigo-600 dark:text-indigo-400"><i class="fas fa-landmark text-2xl"></i></div><h3 class="mt-5 text-lg font-bold">議事中心 <span class="text-xs font-mono font-normal text-slate-400">Deliberation Center</span></h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">最高權力與議事機構，處理提案、表決、代表發言及成員國申請。</p></div>
+                <div class="fumo-card rounded-2xl p-6"><div class="text-indigo-600 dark:text-indigo-400"><i class="fas fa-building-columns text-2xl"></i></div><h3 class="mt-5 text-lg font-bold">秘書處 <span class="text-xs font-mono font-normal text-slate-400">Secretariat</span></h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">由秘書長領導，負責對外代表、行政運作、文化交流與決議執行。</p></div>
+                <div class="fumo-card rounded-2xl p-6"><div class="text-indigo-600 dark:text-indigo-400"><i class="fas fa-gavel text-2xl"></i></div><h3 class="mt-5 text-lg font-bold">理事會 <span class="text-xs font-mono font-normal text-slate-400">Council</span></h3><p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">維持議事流程與秩序，協助處理危機並指導組織運作。</p></div>
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-5 mb-8"><div class="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400">Current partners</div><h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">目前合作組織</h2><p class="mt-3 text-sm text-slate-600 dark:text-slate-300">以下名錄整理自 FUMO 官方合作頁面，合作日期與資料更新以官方來源為準。</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">sonanoka</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2024/10/13</div></div>
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">戴蒙德城</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2025/03/12</div></div>
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">卡布雷勒爾紅城</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2024/09/23</div></div>
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">一個群</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2025/09/25</div></div>
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">清茶客棧</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2025/09/25</div></div>
+                <div class="fumo-card rounded-xl p-5"><div class="font-bold">愚人船</div><div class="mt-2 text-xs font-mono text-slate-500">合作日期 · 2025/10/12</div></div>
+            </div>
+        </section>
+
+        <section class="mt-16 fumo-card rounded-3xl p-8 sm:p-10 text-center">
+            <i class="fas fa-handshake text-3xl text-indigo-600 dark:text-indigo-400"></i>
+            <h2 class="mt-5 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">合作，讓多元社群彼此連結</h2>
+            <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">這次 Community Spotlight 將 FUMO 的組織理念與合作網絡整理在這裡，邀請你進一步了解這個跨越不同微國家的交流平台。</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3"><a href="https://www.micronationfumo.org/partners" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"><i class="fas fa-list"></i>完整合作名錄</a><a href="/" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 transition-colors"><i class="fas fa-arrow-left"></i>返回首頁</a></div>
+        </section>
+
+        <footer class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs font-mono text-slate-500 dark:text-slate-400">
+            <p>本頁資訊整理自 <a href="https://www.micronationfumo.org/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline">FUMO 官方網站</a>、<a href="https://www.micronationfumo.org/partners" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline">合作組織名錄</a> 與公開憲章內容。</p>
+            <p class="mt-2">© 2026 陳芃均（咖哩蛋包飯）</p>
+        </footer>
+    </main>
+    <script>
+        const html = document.documentElement;
+        const icon = document.getElementById('themeIcon');
+        function applyTheme(theme) {
+            html.dataset.theme = theme;
+            localStorage.setItem('theme', theme);
+            icon.className = theme === 'dark' ? 'fas fa-sun text-sm' : 'fas fa-moon text-sm';
+        }
+        applyTheme(localStorage.getItem('theme') || 'light');
+        document.getElementById('themeToggle').addEventListener('click', () => applyTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
+    </script>
+</body>
+</html>
