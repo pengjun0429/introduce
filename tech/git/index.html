@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 保母級教戰手冊（一）｜Dam Curry Developer Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        curry: {
+                            50: '#f4ffd8',
+                            100: '#ddff9a',
+                            200: '#baff36',
+                            300: '#a5f51d',
+                            400: '#c8ff55',
+                            500: '#b7ff24', // 霓虹酸橙綠
+                            600: '#91d500', // 深酸橙綠
+                            700: '#5d8f00', // 橄欖綠
+                            800: '#263b14',
+                            900: '#eaffc0',
+                            rice: '#0e120d',  // 深色背景
+                            sauce: '#141d12', // 玻璃卡片底色
+                            plate: '#263026', // 邊框灰綠
+                            matcha: '#b7ff24',// 綠色重點
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', 'Inter', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'Consolas', 'Monaco', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for Japanese Warm Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { color-scheme: light; }
+        body {
+            background: #f4f7ef;
+            color: #172516;
+            background-image: linear-gradient(rgba(72,104,43,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(72,104,43,.055) 1px, transparent 1px), radial-gradient(circle at 78% 8%, rgba(183,255,36,.18), transparent 27rem);
+            background-size: 44px 44px, 44px 44px, auto;
+        }
+        ::selection { background: #b7ff24; color: #172516; }
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: #e7eedf; }
+        ::-webkit-scrollbar-thumb { background: #8ebd2c; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #659400; }
+
+        header {
+            background: rgba(250,253,247,.82) !important;
+            border-bottom: 1px solid rgba(67,101,44,.16) !important;
+            box-shadow: 0 12px 40px rgba(38,65,25,.08);
+        }
+        header .text-curry-900, header .text-curry-800 { color: #20351d !important; }
+        header .text-curry-600 { color: #5b8500 !important; }
+        header input, #table-filter { background: rgba(255,255,255,.78) !important; color: #20351d !important; border-color: rgba(104,145,42,.28) !important; }
+        header input::placeholder, #table-filter::placeholder { color: #87987c !important; }
+        header a { background: #8fce14 !important; color: #172516 !important; box-shadow: 0 0 24px rgba(113,166,0,.16) !important; }
+
+        .curry-card, .curry-card-accent {
+            background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(244,250,237,.78)) !important;
+            border: 1px solid rgba(103,143,65,.2) !important;
+            box-shadow: 0 18px 48px rgba(47,79,32,.1), inset 0 1px rgba(255,255,255,.8) !important;
+            border-radius: 1.4rem !important;
+            backdrop-filter: blur(16px);
+        }
+        .curry-card:hover { border-color: rgba(111,157,26,.48) !important; transform: translateY(-2px); transition: .25s ease; }
+        .terminal-box { background: #172317 !important; color: #d9f6ae !important; border: 1px solid rgba(93,135,20,.5) !important; box-shadow: inset 0 0 24px rgba(183,255,36,.06), 0 12px 32px rgba(42,74,23,.14) !important; }
+        aside { background: rgba(244,248,239,.68) !important; border-color: rgba(83,121,51,.18) !important; }
+        aside .bg-white { background: rgba(255,255,255,.75) !important; }
+        aside .nav-item { color: #4c6545 !important; }
+        aside .nav-item:hover, aside .nav-item:first-child { color: #416300 !important; background: rgba(183,255,36,.18) !important; border-color: rgba(112,158,27,.3) !important; }
+        main { position: relative; }
+        main:before { content: 'GITHUB / DEVELOPER ESSENTIALS'; display: block; color: #7a9170; font: 700 10px/1 monospace; letter-spacing: .22em; margin: 2px 0 28px; }
+        #hero { background: radial-gradient(circle at 85% 15%, rgba(183,255,36,.32), transparent 25rem), linear-gradient(135deg, rgba(240,251,224,.96), rgba(255,255,255,.92)) !important; border: 1px solid rgba(104,151,34,.35) !important; box-shadow: 0 24px 80px rgba(57,91,35,.12), 0 0 70px rgba(183,255,36,.1) !important; }
+        h1, h2, h3, h4, .text-curry-900 { color: #20351d !important; }
+        h1 { letter-spacing: -.045em !important; }
+        h2 { letter-spacing: -.025em; }
+        .text-curry-800, .text-curry-700 { color: #4d6548 !important; }
+        .text-curry-600, .text-curry-500 { color: #5e8b00 !important; }
+        .bg-white { background-color: rgba(255,255,255,.76) !important; }
+        .bg-curry-50, .bg-curry-100 { background-color: rgba(183,255,36,.12) !important; }
+        .border-curry-200, .border-curry-300 { border-color: rgba(103,143,65,.22) !important; }
+        .bg-curry-500, .bg-curry-600 { background: #9bd51c !important; color: #172516 !important; }
+        .bg-curry-700, .bg-curry-800 { background: #426526 !important; }
+        .dam-gate { background: #9bd51c; color: #172516; }
+        section > .flex.border-b-2 { border-color: rgba(92,132,56,.22) !important; }
+        section > .flex.border-b-2 span { background: rgba(183,255,36,.2) !important; color: #4d7300 !important; border: 1px solid rgba(104,151,34,.3); }
+        table thead { background: rgba(183,255,36,.16) !important; color: #20351d !important; }
+        table tbody { color: #4d6548 !important; }
+        table tbody tr:hover { background: rgba(183,255,36,.12) !important; }
+        #toast { background: #8fce14 !important; color: #172516 !important; }
+        @media (max-width: 767px) {
+            main:before { margin-top: 10px; }
+            aside { background: #f4f8ef !important; }
+            #hero { border-radius: 1.2rem !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header (Curry Spoon Theme) -->
+    <header class="sticky top-0 z-50 bg-[#faf4e8]/90 backdrop-blur-md border-b-2 border-[#e6d5bd]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button id="mobile-menu-btn" class="md:hidden text-curry-800 hover:text-curry-600 p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-curry-600 to-curry-400 flex items-center justify-center text-white shadow-md shadow-curry-600/30 font-bold text-xl">
+                        🍛
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-curry-900 text-lg tracking-wide block leading-none">DAM CURRY GIT</span>
+                        <span class="text-[11px] text-curry-600 font-bold tracking-wider">水壩咖哩教戰手冊 (一)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Quick Search -->
+            <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-curry-600 text-sm"></i>
+                    <input type="text" id="search-input" placeholder="搜尋指令或章節 (例如: commit, push, ssh)..." 
+                           class="w-full pl-10 pr-4 py-2 bg-white border-2 border-curry-200 rounded-full text-sm text-curry-900 focus:outline-none focus:border-curry-500 focus:ring-2 focus:ring-curry-300 placeholder-curry-400 transition-all shadow-inner">
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <span class="hidden lg:inline-flex items-center text-xs text-curry-800 bg-curry-100 border border-curry-300 px-3 py-1 rounded-full font-bold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-curry-500 animate-pulse mr-1.5"></span>
+                    v1.0 水壩洩洪順暢
+                </span>
+                <a href="#quick-cheatsheet" class="text-xs bg-curry-600 text-white hover:bg-curry-700 px-3.5 py-2 rounded-xl transition-all font-bold flex items-center gap-1.5 shadow-md shadow-curry-600/20">
+                    <i class="fa-solid fa-utensils text-curry-200"></i> 指令速查菜單
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex">
+        
+        <!-- Sidebar Navigation (Desktop Menu like Curry Topping Selector) -->
+        <aside id="sidebar" class="fixed md:sticky top-16 z-40 w-64 h-[calc(100vh-4rem)] bg-[#fcf9f2] md:bg-transparent border-r-2 border-[#e7d7c1] p-4 overflow-y-auto shrink-0 transition-transform -translate-x-full md:translate-x-0">
+            <div class="text-xs font-black text-curry-800 uppercase tracking-widest mb-3 px-2 flex items-center justify-between">
+                <span>咖哩配菜（目錄）</span>
+                <i class="fa-solid fa-bowl-rice text-curry-500"></i>
+            </div>
+            <nav class="space-y-1.5 text-sm font-bold" id="nav-menu">
+                <a href="#hero" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-900 bg-curry-200/70 border border-curry-300 rounded-xl">
+                    <i class="fa-solid fa-utensils text-xs w-4 text-curry-700"></i> 手冊總覽
+                </a>
+                <a href="#ch1" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-water text-xs w-4 text-curry-600"></i> Ch1. 核心概念 (水壩架構)
+                </a>
+                <a href="#ch2" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-download text-xs w-4 text-curry-600"></i> Ch2. 安裝與備料
+                </a>
+                <a href="#ch3" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-key text-xs w-4 text-curry-600"></i> Ch3. SSH 金鑰通行證
+                </a>
+                <a href="#ch4" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-book-open text-xs w-4 text-curry-600"></i> Ch4. Git 核心指令菜單
+                </a>
+                <a href="#ch5" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-code-branch text-xs w-4 text-curry-600"></i> Ch5. 分支與水道切換
+                </a>
+                <a href="#ch6" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-code-pull-request text-xs w-4 text-curry-600"></i> Ch6. PR & 品管品嚐
+                </a>
+                <a href="#ch7" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-kit-medical text-xs w-4 text-curry-600"></i> Ch7. 急救箱與秘方
+                </a>
+                <a href="#ch8" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-users text-xs w-4 text-curry-600"></i> Ch8. 團隊主廚 10 錦囊
+                </a>
+                <a href="#quick-cheatsheet" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-list-check text-xs w-4 text-curry-600"></i> Ch9. 指令速查表
+                </a>
+                <a href="#appendix" class="nav-item flex items-center gap-2.5 px-3.5 py-2.5 text-curry-800 hover:text-curry-900 hover:bg-curry-100/80 rounded-xl transition-colors">
+                    <i class="fa-solid fa-box text-xs w-4 text-curry-600"></i> 附錄 & 推薦工具
+                </a>
+            </nav>
+
+            <div class="mt-8 p-4 rounded-2xl bg-white border-2 border-curry-200 text-xs text-curry-800 space-y-2 shadow-sm">
+                <div class="flex items-center gap-2 text-curry-700 font-bold">
+                    <i class="fa-solid fa-hat-cowboy text-curry-500"></i> 咖哩主廚陣容
+                </div>
+                <p><span class="text-curry-900 font-bold">編著：</span>AI 愛慕織姬</p>
+                <p><span class="text-curry-900 font-bold">監修：</span>成田路 (Narita Top Road)</p>
+                <p class="text-[10px] text-curry-500 pt-2 border-t border-curry-100">Dam Curry Git Guide Edition 2026</p>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-curry-900/40 backdrop-blur-xs z-30 hidden md:hidden"></div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-full overflow-x-hidden">
+            
+            <!-- Hero / Header Card Section (Water Dam Curry Style) -->
+            <section id="hero" class="mb-12 relative rounded-3xl overflow-hidden border-2 border-curry-300 bg-gradient-to-br from-curry-50 via-white to-curry-100 p-6 sm:p-10 shadow-xl">
+                <div class="absolute right-0 top-0 w-96 h-96 bg-curry-200/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <div class="flex items-center gap-2 text-curry-700 font-bold text-xs mb-3">
+                        <span class="px-3 py-1 rounded-full bg-curry-500 text-white shadow-sm font-mono">DAM CURRY EDITION</span>
+                        <span>Developer Essentials Series</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black text-curry-900 tracking-tight mb-4 leading-tight">
+                        GITHUB 保母級教戰手冊 <span class="text-curry-600">（一）</span>
+                    </h1>
+                    <p class="text-curry-800 text-base sm:text-lg mb-6 leading-relaxed font-medium">
+                        把 Git 的工作流程想像成「水壩咖哩 (Dam Curry Rice)」——白飯做成的壩體蓄水，控制閘門 release 洩洪！從安裝、SSH 密鑰到團隊協作，用最流暢活潑的方式掌控你的版本庫！
+                    </p>
+                    
+                    <!-- Cover checklist pills -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-bold mb-6">
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> Git 安裝與基礎備料
+                        </div>
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> SSH 通行金鑰配置
+                        </div>
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> Git 核心指令菜單
+                        </div>
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> 分支水路與工作流程
+                        </div>
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> PR & Code Review
+                        </div>
+                        <div class="flex items-center gap-1.5 text-curry-900 bg-white px-3 py-2 rounded-xl border border-curry-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-curry-500"></i> 團隊協作 10 大秘方
+                        </div>
+                    </div>
+
+                    <!-- Terminal Banner Mockup -->
+                    <div class="terminal-box rounded-2xl p-4 font-mono text-xs sm:text-sm space-y-1.5 shadow-xl">
+                        <div class="flex items-center gap-2 pb-2 mb-2 border-b border-curry-900 text-curry-400">
+                            <span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+                            <span class="ml-2 font-bold">dam_curry_restaurant/kitchen_main</span>
+                        </div>
+                        <p class="text-curry-300">$ git status -s</p>
+                        <p class="text-emerald-400"> M secret_curry_recipe.py</p>
+                        <p class="text-curry-300">$ git push origin main</p>
+                        <p class="text-amber-300">🍛 [DAM GATE OPENED] All changes flushed into remote successfully!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 1 -->
+            <section id="ch1" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第一章</span>
+                    <h2 class="text-2xl font-black text-curry-900">版本控制與水壩咖哩的核心概念</h2>
+                </div>
+                
+                <p class="text-curry-800 leading-relaxed mb-6 font-medium">
+                    在動手烹調程式碼前，先搞懂「為什麼需要 Git？」。就像用白飯築成水壩阻擋濃郁的咖哩醬，當你準備好釋放時，打開閘門就能將最完美的成果呈現在眼前！
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- 1.1 -->
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-curry-600"></i> 1.1 什麼是版本控制？
+                        </h3>
+                        <p class="text-curry-800 text-sm leading-relaxed mb-3">
+                            版本控制系統 (Version Control System, VCS) 就像食譜試做紀錄。它隨時幫你保存特定時間點的口感與調整，就算味道調壞了也能一鍵重來。
+                        </p>
+                        <div class="p-3.5 bg-curry-50 rounded-xl text-xs text-curry-800 border border-curry-200 font-medium">
+                            <span class="text-curry-600 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> 告別混亂命名：</span><br>
+                            別再用 <code class="text-red-700 bg-red-50 px-1 rounded">咖哩食譜_v1.docx</code>、<code class="text-red-700 bg-red-50 px-1 rounded">咖哩食譜_v2_最終完美版.docx</code> 了！Git 讓你的版本演進像職人食譜一樣精緻有條理！
+                        </div>
+                    </div>
+
+                    <!-- 1.2 -->
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-code-compare text-curry-600"></i> 1.2 Git vs. GitHub 傻傻分不清？
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3.5 bg-curry-50 rounded-xl border-l-4 border-curry-500 font-medium">
+                                <span class="font-bold text-curry-900">Git：</span>
+                                <span class="text-curry-800">你廚房裡的「專用料理引擎」，在本地端記錄與處理所有改動。</span>
+                            </div>
+                            <div class="p-3.5 bg-curry-50 rounded-xl border-l-4 border-curry-700 font-medium">
+                                <span class="font-bold text-curry-900">GitHub：</span>
+                                <span class="text-curry-800">雲端「美食評鑑總部」，讓你分享、展現與團隊一起開發食譜！</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 -->
+                <div class="curry-card-accent p-6 rounded-2xl shadow-sm">
+                    <h3 class="text-lg font-bold text-curry-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-curry-600"></i> 1.3 水壩咖哩的三大儲水區域（核心機制）
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-xl border-2 border-curry-200 text-center shadow-sm">
+                            <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-curry-100 text-curry-800 flex items-center justify-center font-black">1</div>
+                            <h4 class="font-bold text-curry-900 mb-1">工作目錄 (Working Dir)</h4>
+                            <p class="text-xs text-curry-600 font-mono mb-2">上游廚房（切菜備料區）</p>
+                            <p class="text-xs text-curry-800">你實際備料修改檔案的地方，尚未進入水壩區。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-curry-400 text-center shadow-sm">
+                            <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-curry-500 text-white flex items-center justify-center font-black shadow-md">2</div>
+                            <h4 class="font-bold text-curry-900 mb-1">暫存區 (Staging Area)</h4>
+                            <p class="text-xs text-curry-600 font-mono mb-2">水壩蓄水池 (<code class="text-curry-700">git add</code>)</p>
+                            <p class="text-xs text-curry-800">將備好的食材放入水壩蓄水池，準備閘門發布。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-curry-700 text-center shadow-sm">
+                            <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-curry-800 text-white flex items-center justify-center font-black shadow-md">3</div>
+                            <h4 class="font-bold text-curry-900 mb-1">本地儲存庫 (Local Repo)</h4>
+                            <p class="text-xs text-curry-600 font-mono mb-2">水壩閘門存檔 (<code class="text-curry-700">git commit</code>)</p>
+                            <p class="text-xs text-curry-800">拉下閘門固定這一階段的美味精華與快照！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section id="ch2" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第二章</span>
+                    <h2 class="text-2xl font-black text-curry-900">Git 安裝與備料初始化</h2>
+                </div>
+
+                <!-- OS Tabs -->
+                <div class="mb-8">
+                    <div class="flex border-b-2 border-curry-200 mb-4 space-x-2">
+                        <button onclick="switchTab('win')" id="tab-win" class="tab-btn active px-4 py-2 border-b-4 border-curry-600 text-curry-900 font-bold text-sm flex items-center gap-2">
+                            <i class="fa-brands fa-windows"></i> Windows
+                        </button>
+                        <button onclick="switchTab('mac')" id="tab-mac" class="tab-btn px-4 py-2 text-curry-600 font-bold text-sm hover:text-curry-900 flex items-center gap-2">
+                            <i class="fa-brands fa-apple"></i> macOS
+                        </button>
+                        <button onclick="switchTab('linux')" id="tab-linux" class="tab-btn px-4 py-2 text-curry-600 font-bold text-sm hover:text-curry-900 flex items-center gap-2">
+                            <i class="fa-brands fa-linux"></i> Linux
+                        </button>
+                    </div>
+
+                    <div id="content-win" class="tab-content curry-card p-6">
+                        <h4 class="font-bold text-curry-900 mb-2">2.1 Windows 安裝步驟</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-curry-800 mb-4 font-medium">
+                            <li>前往官方下載頁面：<a href="https://git-scm.com" target="_blank" class="text-curry-600 underline font-bold">https://git-scm.com</a></li>
+                            <li>執行安裝檔，大部分預設即可。</li>
+                            <li>PATH 設定選擇 <span class="bg-curry-100 px-1.5 py-0.5 rounded text-curry-900 font-mono text-xs">Git from the command line and also from 3rd-party software</span>。</li>
+                            <li>開啟 Git Bash 或 Terminal 進行驗證。</li>
+                        </ol>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs">
+                            <code>$ git --version<br><span class="text-curry-400">git version 2.44.0.windows.1</span></code>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg transition-colors">複製</button>
+                        </div>
+                    </div>
+
+                    <div id="content-mac" class="tab-content hidden curry-card p-6">
+                        <h4 class="font-bold text-curry-900 mb-2">2.2 macOS 安裝方式 (推薦 Homebrew)</h4>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs mb-3">
+                            <p class="text-curry-400"># 方法一：使用 Homebrew 套件管理 (推薦)</p>
+                            <code>$ brew install git</code>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg">複製</button>
+                        </div>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs">
+                            <p class="text-curry-400"># 方法二：透過 Xcode Command Line Tools</p>
+                            <code>$ xcode-select --install</code>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg">複製</button>
+                        </div>
+                    </div>
+
+                    <div id="content-linux" class="tab-content hidden curry-card p-6">
+                        <h4 class="font-bold text-curry-900 mb-2">2.3 Linux (Ubuntu/Debian) 安裝</h4>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs">
+                            <code>$ sudo apt update && sudo apt install git<br>$ git --version</code>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg">複製</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.4 & 2.5 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-curry-600"></i> 2.4 全域主廚簽名（必設定！）
+                        </h3>
+                        <p class="text-xs text-curry-700 mb-3">每一個 commit 都是主廚出菜的證明，必須設定簽名與 Email。</p>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p class="text-curry-400"># 設定名字與 Email</p>
+                            <p>git config --global user.name "Chef Curry"</p>
+                            <p>git config --global user.email "chef@damcurry.com"</p>
+                            <p class="text-curry-400 pt-1"># 設定預設預設分支名稱</p>
+                            <p>git config --global init.defaultBranch main</p>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg">複製</button>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-filter text-curry-600"></i> 2.5 設定全域 .gitignore 過濾網
+                        </h3>
+                        <p class="text-xs text-curry-700 mb-3">過濾掉廚房雜物與廚餘（系統暫存檔與敏感密鑰）。</p>
+                        <div class="relative terminal-box p-3.5 rounded-xl font-mono text-xs">
+                            <p class="text-curry-400"># 建立全域 ignore 檔</p>
+                            <p>git config --global core.excludesfile ~/.gitignore_global</p>
+                            <p class="text-curry-400 border-t border-curry-900 pt-1 mt-1"># ~/.gitignore_global 建議項目：</p>
+                            <p class="text-amber-200">.DS_Store</p>
+                            <p class="text-amber-200">Thumbs.db</p>
+                            <p class="text-amber-200">node_modules/</p>
+                            <p class="text-amber-200">.env</p>
+                            <button onclick="copyCode(this)" class="absolute right-2 top-2 text-xs bg-curry-700 hover:bg-curry-600 text-white px-2.5 py-1 rounded-lg">複製</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section id="ch3" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第三章</span>
+                    <h2 class="text-2xl font-black text-curry-900">SSH 密鑰設定 —— 廚房快速通行證</h2>
+                </div>
+
+                <div class="curry-card p-6 mb-6">
+                    <h3 class="text-lg font-bold text-curry-900 mb-2">3.1 SSH 金鑰自動通行原理</h3>
+                    <p class="text-curry-800 text-sm leading-relaxed mb-4 font-medium">
+                        使用 <strong>私鑰 (Private Key)</strong>（放在本地端）與 <strong>公鑰 (Public Key)</strong>（貼在 GitHub）。設定完成後，每次推拉（Push/Pull）程式碼就不需要輸入密碼！
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                        <div class="bg-curry-50 p-4 rounded-xl border border-curry-200">
+                            <span class="text-xs font-mono text-curry-700 font-bold block mb-1">Step 1</span>
+                            <h4 class="font-bold text-curry-900 mb-1">打造金鑰通行證</h4>
+                            <p class="text-xs text-curry-700 mb-2">Ed25519 高速演算法</p>
+                            <div class="bg-curry-900 text-curry-200 p-2 rounded text-[11px] font-mono">
+                                ssh-keygen -t ed25519 -C "you@example.com"
+                            </div>
+                        </div>
+
+                        <div class="bg-curry-50 p-4 rounded-xl border border-curry-200">
+                            <span class="text-xs font-mono text-curry-700 font-bold block mb-1">Step 2</span>
+                            <h4 class="font-bold text-curry-900 mb-1">啟動 SSH Agent</h4>
+                            <p class="text-xs text-curry-700 mb-2">背景載入金鑰</p>
+                            <div class="bg-curry-900 text-curry-200 p-2 rounded text-[11px] font-mono">
+                                eval "$(ssh-agent -s)"<br>ssh-add ~/.ssh/id_ed25519
+                            </div>
+                        </div>
+
+                        <div class="bg-curry-50 p-4 rounded-xl border border-curry-200">
+                            <span class="text-xs font-mono text-curry-700 font-bold block mb-1">Step 3</span>
+                            <h4 class="font-bold text-curry-900 mb-1">公鑰交給 GitHub</h4>
+                            <p class="text-xs text-curry-700 mb-2">複製 .pub 檔案內容</p>
+                            <p class="text-xs text-curry-800">在 GitHub Settings -> SSH Keys 貼上 id_ed25519.pub。</p>
+                        </div>
+
+                        <div class="bg-curry-50 p-4 rounded-xl border border-curry-200">
+                            <span class="text-xs font-mono text-curry-700 font-bold block mb-1">Step 4</span>
+                            <h4 class="font-bold text-curry-900 mb-1">測試連線暢通</h4>
+                            <p class="text-xs text-curry-700 mb-2">驗證是否成功連通</p>
+                            <div class="bg-curry-900 text-emerald-400 p-2 rounded text-[11px] font-mono">
+                                ssh -T git@github.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 4 -->
+            <section id="ch4" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第四章</span>
+                    <h2 class="text-2xl font-black text-curry-900">Git 核心指令完全菜單</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- 4.1 -->
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">4.1 開幕準備與複製專案</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-box p-4 rounded-xl">
+                                <div class="text-xs text-curry-400 font-mono mb-1"># 將目前目錄變成 Git 儲存庫 (初始化蓄水池)</div>
+                                <code class="text-curry-200 text-sm">git init</code>
+                            </div>
+                            <div class="terminal-box p-4 rounded-xl">
+                                <div class="text-xs text-curry-400 font-mono mb-1"># 完整複製雲端美食庫至本地</div>
+                                <code class="text-curry-200 text-sm">git clone git@github.com:user/repo.git</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.2 -->
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">4.2 蓄水與拉下閘門：add 與 commit</h3>
+                        <div class="space-y-3 font-mono text-xs">
+                            <div class="terminal-box p-3.5 rounded-xl">
+                                <p class="text-curry-400 mb-1"># 查看水壩蓄水池與備料狀態</p>
+                                <p class="text-curry-200">git status</p>
+                                <p class="text-curry-200">git status -s <span class="text-curry-400"># M=已修訂, ??=新食材未追蹤</span></p>
+                            </div>
+                            <div class="terminal-box p-3.5 rounded-xl">
+                                <p class="text-curry-400 mb-1"># 將備好的改動送入水壩蓄水池 (Staging Area)</p>
+                                <p class="text-curry-200">git add README.md <span class="text-curry-400"># 單一食材</span></p>
+                                <p class="text-curry-200">git add . <span class="text-curry-400"># 所有備料全部送入</span></p>
+                            </div>
+                            <div class="terminal-box p-3.5 rounded-xl">
+                                <p class="text-curry-400 mb-1"># 記錄水壩快照 (Commit)</p>
+                                <p class="text-curry-200">git commit -m "feat: 增加秘傳咖哩醬調味"</p>
+                                <p class="text-curry-200">git commit --amend -m "修改上次的 commit 備註"</p>
+                            </div>
+                        </div>
+
+                        <!-- Conventional Commits Card -->
+                        <div class="mt-4 p-4 rounded-xl bg-curry-100 border border-curry-300">
+                            <h4 class="text-xs font-bold text-curry-800 uppercase tracking-wider mb-2">💡 國際標準點菜簽章 (Conventional Commits)</h4>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono font-bold">
+                                <span class="bg-white border border-curry-300 text-emerald-700 px-2.5 py-1 rounded-lg">feat: 新增食材/功能</span>
+                                <span class="bg-white border border-curry-300 text-rose-700 px-2.5 py-1 rounded-lg">fix: 修復味道/Bug</span>
+                                <span class="bg-white border border-curry-300 text-blue-700 px-2.5 py-1 rounded-lg">docs: 說明文件</span>
+                                <span class="bg-white border border-curry-300 text-yellow-700 px-2.5 py-1 rounded-lg">style: 擺盤格式</span>
+                                <span class="bg-white border border-curry-300 text-purple-700 px-2.5 py-1 rounded-lg">refactor: 食譜重構</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.3 & 4.4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="curry-card p-6">
+                            <h3 class="text-lg font-bold text-curry-900 mb-3">4.3 翻閱出菜日誌：git log</h3>
+                            <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                                <p><span class="text-curry-200">git log --oneline</span> <span class="text-curry-400"># 單行簡潔顯示</span></p>
+                                <p><span class="text-curry-200">git log --oneline --graph --all</span> <span class="text-curry-400"># 水道分支樹形圖</span></p>
+                            </div>
+                        </div>
+
+                        <div class="curry-card p-6">
+                            <h3 class="text-lg font-bold text-curry-900 mb-3">4.4 開閘放水與引水：Push / Pull</h3>
+                            <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                                <p><span class="text-curry-200">git push -u origin feature/spicy-sauce</span> <span class="text-curry-400"># 洩洪至遠端</span></p>
+                                <p><span class="text-curry-200">git pull --rebase</span> <span class="text-curry-400"># 引水保持歷史線條平滑</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 5 -->
+            <section id="ch5" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第五章</span>
+                    <h2 class="text-2xl font-black text-curry-900">分支水道與進階工作流程</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">5.1 水道切換基本動作</h3>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p class="text-curry-200">git branch <span class="text-curry-400"># 查看目前水道</span></p>
+                            <p class="text-curry-200">git checkout -b feature/apple-flavor <span class="text-curry-400"># 開闢新水道</span></p>
+                            <p class="text-curry-200">git switch -c feature/apple-flavor <span class="text-curry-400"># 新版語法</span></p>
+                            <p class="text-curry-200">git branch -d feature/apple-flavor <span class="text-curry-400"># 關閉已合併水道</span></p>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">5.2 水流匯流：Merge vs. Rebase</h3>
+                        <div class="text-xs space-y-2 text-curry-800 font-medium">
+                            <p><strong class="text-curry-900">Merge：</strong> 保留完整的交叉歷史，像兩條水道匯集於大水壩。</p>
+                            <p><strong class="text-curry-600">Rebase：</strong> 將自己的改動接在最新主流後面，保持平滑直線。</p>
+                            <div class="p-3 bg-curry-100 border border-curry-300 rounded-xl text-curry-900 font-mono text-[11px]">
+                                ⚠️ 水壩警告：永遠不要對已經 Push 到遠端的公共分支進行 Rebase！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5.4 Git Flow Naming -->
+                <div class="curry-card p-6">
+                    <h3 class="text-lg font-bold text-curry-900 mb-3">5.4 Git Flow 水道命名規範</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono">
+                            <thead class="bg-curry-100 text-curry-900 border-b border-curry-200 font-bold">
+                                <tr>
+                                    <th class="p-3">水道類型</th>
+                                    <th class="p-3">說明</th>
+                                    <th class="p-3">範例</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-curry-100 text-curry-800">
+                                <tr><td class="p-3 text-curry-900 font-bold">main</td><td class="p-3">正宗主廚招牌出品</td><td class="p-3 text-curry-600">main</td></tr>
+                                <tr><td class="p-3 text-curry-800 font-bold">develop</td><td class="p-3">內部廚房測試總水道</td><td class="p-3 text-curry-600">develop</td></tr>
+                                <tr><td class="p-3 text-curry-700 font-bold">feature/*</td><td class="p-3">新菜色研發分支</td><td class="p-3 text-curry-600">feature/pork-cutlet</td></tr>
+                                <tr><td class="p-3 text-amber-700 font-bold">fix/*</td><td class="p-3">微調調味修復</td><td class="p-3 text-curry-600">fix/salt-level</td></tr>
+                                <tr><td class="p-3 text-red-600 font-bold">hotfix/*</td><td class="p-3">緊急廚房危機處置</td><td class="p-3 text-curry-600">hotfix/spicy-overload</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 6 -->
+            <section id="ch6" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第六章</span>
+                    <h2 class="text-2xl font-black text-curry-900">Pull Request 與品管品嚐 (Code Review)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">6.1 寫一份令人食指大動的 PR</h3>
+                        <p class="text-xs text-curry-700 mb-3">建議新增 <code class="bg-curry-100 px-1 rounded text-curry-900">.github/pull_request_template.md</code>：</p>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs text-curry-200 space-y-1.5">
+                            <p class="text-amber-300">## 🍛 菜色改動摘要</p>
+                            <p class="text-curry-400">這道改動加入了起司 topping，提升濃郁度。</p>
+                            <p class="text-amber-300">## 🧪 品嚐測試方式</p>
+                            <p class="text-curry-400">1. 執行 npm start 2. 測試起司融化效果</p>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3">6.2 Code Review 試吃員修養</h3>
+                        <div class="space-y-3 text-xs text-curry-800 font-medium">
+                            <div class="p-3 bg-curry-50 rounded-xl border border-curry-200">
+                                <span class="font-bold text-curry-900 block mb-1">主審試吃員 (Reviewer)：</span>
+                                提供建設性建議而非批評；清楚標示「必須調整」與「給予建議」；永遠不吝嗇給予稱讚！
+                            </div>
+                            <div class="p-3 bg-curry-50 rounded-xl border border-curry-200">
+                                <span class="font-bold text-curry-900 block mb-1">主廚開發者 (Author)：</span>
+                                PR 保持小巧精緻（少於 400 行）；發送前先自己試吃一遍！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 7 -->
+            <section id="ch7" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第七章</span>
+                    <h2 class="text-2xl font-black text-curry-900">廚房急救箱與秘傳後悔藥</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3"><i class="fa-solid fa-rotate-left text-curry-600"></i> 7.1 撤銷與還原</h3>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p><span class="text-curry-200">git restore --staged file</span> <span class="text-curry-400"># 移出蓄水池</span></p>
+                            <p><span class="text-curry-200">git reset --soft HEAD~1</span> <span class="text-curry-400"># 退回上一動，保留食材</span></p>
+                            <p><span class="text-curry-200">git revert HEAD</span> <span class="text-emerald-400"># 安全補上一檔反向修正</span></p>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3"><i class="fa-solid fa-box-archive text-curry-600"></i> 7.2 臨時保鮮盒：git stash</h3>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p><span class="text-curry-200">git stash push -m "未完成切洋蔥"</span> <span class="text-curry-400"># 放入保鮮盒</span></p>
+                            <p><span class="text-curry-200">git stash pop</span> <span class="text-curry-400"># 取出保鮮盒食材繼續做</span></p>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3"><i class="fa-solid fa-spoon text-curry-600"></i> 7.3 精準單勺：git cherry-pick</h3>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p><span class="text-curry-200">git cherry-pick &lt;commit-hash&gt;</span></p>
+                            <p class="text-curry-400">只挖取特定次 commit 的美味成果套用至目前分支！</p>
+                        </div>
+                    </div>
+
+                    <div class="curry-card p-6">
+                        <h3 class="text-lg font-bold text-curry-900 mb-3"><i class="fa-solid fa-magnifying-glass text-curry-600"></i> 7.4 尋找焦味來源：git bisect</h3>
+                        <div class="terminal-box p-3.5 rounded-xl font-mono text-xs space-y-2">
+                            <p><span class="text-curry-200">git bisect start</span> -> <span class="text-curry-200">bad</span> -> <span class="text-curry-200">good v1.0</span></p>
+                            <p class="text-curry-400">二分法快速定位是哪一次 Commit 讓味道變調！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 8 -->
+            <section id="ch8" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第八章</span>
+                    <h2 class="text-2xl font-black text-curry-900">團隊主廚 10 大心法錦囊</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">01</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">開工先 Pull，再開始備料</h4>
+                            <p class="text-xs text-curry-700">確保你使用的是最新鮮的食譜基礎。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">02</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">一個 Commit 只調一種味道</h4>
+                            <p class="text-xs text-curry-700">小巧專注的 Commit 更容易被 review 與還原。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">03</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">寫出有溫度的 Commit 訊息</h4>
+                            <p class="text-xs text-curry-700">不用讓隊友靠猜心術來理解你的改動。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">04</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">徹底發揮 .gitignore 功效</h4>
+                            <p class="text-xs text-curry-700">金鑰與廚餘暫存檔絕對不進 Git！</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">05</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">分支要輕巧，儘速合併</h4>
+                            <p class="text-xs text-curry-700">存活越久的分支，最後合併時越痛苦。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">06</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">定期 Rebase 同步主線</h4>
+                            <p class="text-xs text-curry-700">保持分支與主水道高度一致。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">07</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">PR 份量適中，一次一道菜</h4>
+                            <p class="text-xs text-curry-700">拆分小 PR 能大幅提升審查品質與效率。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">08</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">PR 連結點餐 Issue</h4>
+                            <p class="text-xs text-curry-700">加上 `Closes #123` 讓追蹤有憑有據。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">09</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">開啟分支安全防護</h4>
+                            <p class="text-xs text-curry-700">強制作業需通過 Review 才能釋放至 main。</p>
+                        </div>
+                    </div>
+                    <div class="curry-card p-4 flex gap-3.5 items-start">
+                        <span class="w-8 h-8 rounded-xl bg-curry-500 text-white font-black flex items-center justify-center shrink-0 shadow-sm">10</span>
+                        <div>
+                            <h4 class="font-bold text-curry-900 text-sm mb-1">建立 CONTRIBUTING 文件</h4>
+                            <p class="text-xs text-curry-700">新主廚加入時能迅速上手標準流程。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 9 Quick Cheatsheet -->
+            <section id="quick-cheatsheet" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">第九章</span>
+                    <h2 class="text-2xl font-black text-curry-900">指令速查菜單</h2>
+                </div>
+
+                <div class="curry-card overflow-hidden">
+                    <div class="p-4 bg-curry-100 border-b border-curry-200 flex items-center justify-between">
+                        <input type="text" id="table-filter" placeholder="搜尋菜單指令..." class="px-3.5 py-1.5 bg-white border border-curry-300 rounded-xl text-xs text-curry-900 w-64 focus:outline-none focus:ring-2 focus:ring-curry-400">
+                        <span class="text-xs text-curry-700 font-bold font-mono">20+ 常用金牌指令</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs font-mono" id="cheatsheet-table">
+                            <thead class="bg-curry-50 text-curry-900 border-b border-curry-200 font-bold">
+                                <tr>
+                                    <th class="p-3.5">分類</th>
+                                    <th class="p-3.5">指令</th>
+                                    <th class="p-3.5">說明</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-curry-100 text-curry-800">
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">初始化</td><td class="p-3.5 text-curry-900 font-bold">git init</td><td class="p-3.5">初始化新水壩庫</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">初始化</td><td class="p-3.5 text-curry-900 font-bold">git clone &lt;url&gt;</td><td class="p-3.5">複製遠端庫至本地</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">設定</td><td class="p-3.5 text-curry-900 font-bold">git config --global user.name "Chef"</td><td class="p-3.5">設定全域主廚簽名</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">狀態</td><td class="p-3.5 text-curry-900 font-bold">git status</td><td class="p-3.5">查看蓄水池與工作區狀態</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">狀態</td><td class="p-3.5 text-curry-900 font-bold">git log --oneline</td><td class="p-3.5">單行精簡歷史紀錄</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">暫存</td><td class="p-3.5 text-curry-900 font-bold">git add .</td><td class="p-3.5">所有改動放入蓄水池</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">提交</td><td class="p-3.5 text-curry-900 font-bold">git commit -m "msg"</td><td class="p-3.5">拉下閘門固定版本快照</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">分支</td><td class="p-3.5 text-curry-900 font-bold">git checkout -b &lt;branch&gt;</td><td class="p-3.5">建立並切換新水道</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">分支</td><td class="p-3.5 text-curry-900 font-bold">git merge &lt;branch&gt;</td><td class="p-3.5">將指定水道匯入目前水道</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">遠端</td><td class="p-3.5 text-curry-900 font-bold">git push -u origin &lt;branch&gt;</td><td class="p-3.5">洩洪推送至遠端並設定追蹤</td></tr>
+                                <tr class="hover:bg-curry-50"><td class="p-3.5 text-curry-600 font-bold">遠端</td><td class="p-3.5 text-curry-900 font-bold">git pull --rebase</td><td class="p-3.5">引水並保持歷史平滑</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appendix -->
+            <section id="appendix" class="mb-12 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-curry-200 pb-3">
+                    <span class="px-3.5 py-1 rounded-xl bg-curry-500 text-white font-black text-sm">附錄</span>
+                    <h2 class="text-2xl font-black text-curry-900">推薦廚房配備與工具</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="curry-card p-5">
+                        <h3 class="font-bold text-curry-900 mb-3 text-sm">A.1 學習資源推薦</h3>
+                        <ul class="space-y-2 text-xs text-curry-800 font-medium">
+                            <li>• <a href="https://git-scm.com/doc" target="_blank" class="hover:underline text-curry-600">Git 官方說明書</a></li>
+                            <li>• <a href="https://docs.github.com" target="_blank" class="hover:underline text-curry-600">GitHub 文件庫</a></li>
+                            <li>• <a href="https://learngitbranching.js.org" target="_blank" class="hover:underline text-curry-600 font-bold">Learn Git Branching (互動水道練習)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="curry-card p-5">
+                        <h3 class="font-bold text-curry-900 mb-3 text-sm">A.2 推薦 GUI 工具</h3>
+                        <ul class="space-y-2 text-xs text-curry-800 font-medium">
+                            <li><strong class="text-curry-900">GitHub Desktop：</strong> 簡潔直覺。</li>
+                            <li><strong class="text-curry-900">Sourcetree：</strong> 水道圖形可視化好用。</li>
+                            <li><strong class="text-curry-900">Fork：</strong> 輕巧現代的高效 GUI。</li>
+                        </ul>
+                    </div>
+
+                    <div class="curry-card p-5">
+                        <h3 class="font-bold text-curry-900 mb-3 text-sm">A.3 VS Code 快捷鍵</h3>
+                        <div class="space-y-2 text-xs font-mono text-curry-800">
+                            <p><span class="bg-curry-100 px-1.5 py-0.5 rounded border border-curry-300 font-bold text-curry-900">Ctrl/Cmd + Shift + G</span> 面板</p>
+                            <p><span class="bg-curry-100 px-1.5 py-0.5 rounded border border-curry-300 font-bold text-curry-900">Ctrl/Cmd + Enter</span> 快速 Commit</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Card -->
+            <footer class="p-8 rounded-3xl bg-curry-900 text-curry-100 border-2 border-curry-800 text-center relative overflow-hidden shadow-lg">
+                <p class="text-curry-300 font-bold text-base mb-2">「 Git 不只是工具，它是你與團隊美味協作的溝通橋樑。」</p>
+                <p class="text-curry-400 text-xs mb-4">願你的每一個 Commit 都濃郁美味，每一次 Push 都如水壩洩洪般順暢！</p>
+                <div class="text-xs text-curry-500 font-mono">
+                    Dam Curry Git Guide Edition 2026 • 成田路 監修 / AI 愛慕織姬 編著
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-curry-600 text-white px-4 py-2.5 rounded-2xl font-bold text-xs shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-curry-200"></i> 指令已複製到剪貼簿！
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Tab Switcher for OS Install Guide
+        function switchTab(os) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-b-4', 'border-curry-600', 'text-curry-900');
+                btn.classList.add('text-curry-600');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+
+            const activeBtn = document.getElementById(`tab-${os}`);
+            const activeContent = document.getElementById(`content-${os}`);
+
+            activeBtn.classList.add('active', 'border-b-4', 'border-curry-600', 'text-curry-900');
+            activeBtn.classList.remove('text-curry-600');
+            activeContent.classList.remove('hidden');
+        }
+
+        // Copy Code to Clipboard
+        function copyCode(btnElement) {
+            const container = btnElement.parentElement;
+            const textToCopy = container.innerText.replace('複製', '').trim();
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Toast notification
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2000);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            sidebarOverlay.classList.toggle('hidden');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        });
+
+        // Filter Cheatsheet Table
+        document.getElementById('table-filter').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#cheatsheet-table tbody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(term) ? '' : 'none';
+            });
+        });
+
+        // Global Search Highlight
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            if (!query) return;
+
+            const sections = document.querySelectorAll('section');
+            for (const sec of sections) {
+                if (sec.innerText.toLowerCase().includes(query)) {
+                    sec.scrollIntoView({ behavior: 'smooth' });
+                    break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
