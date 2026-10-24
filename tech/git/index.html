@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW" class="scroll-smooth" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub 保母級教戰手冊（一）｜Dam Curry Developer Guide</title>
+    <title>GitHub 保母級教戰手冊（一）｜陳芃均 · 咖哩蛋包飯</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -39,73 +39,257 @@
     <!-- Google Fonts for Japanese Warm Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        :root { color-scheme: light; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg-page: #090d16;
+            --bg-surface: #0f172a;
+            --bg-surface-elevated: #151e33;
+            --bg-muted: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --nav-bg: rgba(9, 13, 22, 0.82);
+            --badge-bg: rgba(99, 102, 241, 0.12);
+            --badge-text: #a5b4fc;
+            --badge-border: rgba(99, 102, 241, 0.25);
+            --accent-primary: #6366f1;
+            --accent-hover: #818cf8;
+            --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+            --card-hover-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #f1f5f9;
+            --bg-muted: rgba(15, 23, 42, 0.03);
+            --border-subtle: rgba(15, 23, 42, 0.08);
+            --border-hover: rgba(79, 70, 229, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(255, 255, 255, 0.88);
+            --badge-bg: rgba(79, 70, 229, 0.08);
+            --badge-text: #4338ca;
+            --badge-border: rgba(79, 70, 229, 0.2);
+            --accent-primary: #4f46e5;
+            --accent-hover: #4338ca;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --card-hover-shadow: 0 10px 24px -2px rgba(79, 70, 229, 0.1);
+        }
+
         body {
-            background: #f4f7ef;
-            color: #172516;
-            background-image: linear-gradient(rgba(72,104,43,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(72,104,43,.055) 1px, transparent 1px), radial-gradient(circle at 78% 8%, rgba(183,255,36,.18), transparent 27rem);
-            background-size: 44px 44px, 44px 44px, auto;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
-        ::selection { background: #b7ff24; color: #172516; }
-        ::-webkit-scrollbar { width: 9px; height: 9px; }
-        ::-webkit-scrollbar-track { background: #e7eedf; }
-        ::-webkit-scrollbar-thumb { background: #8ebd2c; border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: #659400; }
 
-        header {
-            background: rgba(250,253,247,.82) !important;
-            border-bottom: 1px solid rgba(67,101,44,.16) !important;
-            box-shadow: 0 12px 40px rgba(38,65,25,.08);
+        ::selection {
+            background: rgba(99, 102, 241, 0.25);
+            color: #ffffff;
         }
-        header .text-curry-900, header .text-curry-800 { color: #20351d !important; }
-        header .text-curry-600 { color: #5b8500 !important; }
-        header input, #table-filter { background: rgba(255,255,255,.78) !important; color: #20351d !important; border-color: rgba(104,145,42,.28) !important; }
-        header input::placeholder, #table-filter::placeholder { color: #87987c !important; }
-        header a { background: #8fce14 !important; color: #172516 !important; box-shadow: 0 0 24px rgba(113,166,0,.16) !important; }
 
-        .curry-card, .curry-card-accent {
-            background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(244,250,237,.78)) !important;
-            border: 1px solid rgba(103,143,65,.2) !important;
-            box-shadow: 0 18px 48px rgba(47,79,32,.1), inset 0 1px rgba(255,255,255,.8) !important;
-            border-radius: 1.4rem !important;
-            backdrop-filter: blur(16px);
+        /* Subtle grid background */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
         }
-        .curry-card:hover { border-color: rgba(111,157,26,.48) !important; transform: translateY(-2px); transition: .25s ease; }
-        .terminal-box { background: #172317 !important; color: #d9f6ae !important; border: 1px solid rgba(93,135,20,.5) !important; box-shadow: inset 0 0 24px rgba(183,255,36,.06), 0 12px 32px rgba(42,74,23,.14) !important; }
-        aside { background: rgba(244,248,239,.68) !important; border-color: rgba(83,121,51,.18) !important; }
-        aside .bg-white { background: rgba(255,255,255,.75) !important; }
-        aside .nav-item { color: #4c6545 !important; }
-        aside .nav-item:hover, aside .nav-item:first-child { color: #416300 !important; background: rgba(183,255,36,.18) !important; border-color: rgba(112,158,27,.3) !important; }
-        main { position: relative; }
-        main:before { content: 'GITHUB / DEVELOPER ESSENTIALS'; display: block; color: #7a9170; font: 700 10px/1 monospace; letter-spacing: .22em; margin: 2px 0 28px; }
-        #hero { background: radial-gradient(circle at 85% 15%, rgba(183,255,36,.32), transparent 25rem), linear-gradient(135deg, rgba(240,251,224,.96), rgba(255,255,255,.92)) !important; border: 1px solid rgba(104,151,34,.35) !important; box-shadow: 0 24px 80px rgba(57,91,35,.12), 0 0 70px rgba(183,255,36,.1) !important; }
-        h1, h2, h3, h4, .text-curry-900 { color: #20351d !important; }
-        h1 { letter-spacing: -.045em !important; }
-        h2 { letter-spacing: -.025em; }
-        .text-curry-800, .text-curry-700 { color: #4d6548 !important; }
-        .text-curry-600, .text-curry-500 { color: #5e8b00 !important; }
-        .bg-white { background-color: rgba(255,255,255,.76) !important; }
-        .bg-curry-50, .bg-curry-100 { background-color: rgba(183,255,36,.12) !important; }
-        .border-curry-200, .border-curry-300 { border-color: rgba(103,143,65,.22) !important; }
-        .bg-curry-500, .bg-curry-600 { background: #9bd51c !important; color: #172516 !important; }
-        .bg-curry-700, .bg-curry-800 { background: #426526 !important; }
-        .dam-gate { background: #9bd51c; color: #172516; }
-        section > .flex.border-b-2 { border-color: rgba(92,132,56,.22) !important; }
-        section > .flex.border-b-2 span { background: rgba(183,255,36,.2) !important; color: #4d7300 !important; border: 1px solid rgba(104,151,34,.3); }
-        table thead { background: rgba(183,255,36,.16) !important; color: #20351d !important; }
-        table tbody { color: #4d6548 !important; }
-        table tbody tr:hover { background: rgba(183,255,36,.12) !important; }
-        #toast { background: #8fce14 !important; color: #172516 !important; }
-        @media (max-width: 767px) {
-            main:before { margin-top: 10px; }
-            aside { background: #f4f8ef !important; }
-            #hero { border-radius: 1.2rem !important; }
+
+        /* Glass blur containers */
+        .glass-panel {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
         }
-    </style>
+
+        .studio-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .studio-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-2px);
+        }
+
+        /* Badge Pill */
+        .tag-pill {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--badge-border);
+        }
+
+        /* Smooth typing caret */
+        .typewriter-cursor::after {
+            content: '|';
+            color: var(--accent-primary);
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll progress */
+        .scroll-line {
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #38bdf8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* Back to top button */
+        .btn-top {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .btn-top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .btn-top.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+
+        /* Discord iframe container styling */
+        .discord-widget-wrapper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .discord-widget-wrapper iframe {
+            width: 100%;
+            max-width: 100%;
+            display: block;
+        }
+    
+
+        .js-anim #navbar { opacity: 0; }
+        .js-anim #hero > * { opacity: 0; }
+        .js-anim section.scroll-mt-24 > div.border-b { opacity: 0; }
+        .js-anim .studio-card { opacity: 0; }
+        .js-anim footer .max-w-6xl > * { opacity: 0; }
+    
+
+/* GitTech uses the exact visual tokens from damcurryrice.com homepage. */
+body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
+    overflow-x: hidden !important;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-size: 32px 32px;
+    background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, #000 70%, transparent 100%);
+}
+header {
+    position: fixed !important;
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: 4rem !important;
+    background: var(--nav-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+}
+header > div { max-width: 72rem !important; height: 4rem !important; }
+header .text-curry-900, header .text-curry-800 { color: var(--text-primary) !important; }
+header .text-curry-600, header .text-curry-500 { color: var(--accent-primary) !important; }
+header input, #table-filter {
+    background: var(--bg-muted) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: .5rem !important;
+    box-shadow: none !important;
+}
+header input::placeholder, #table-filter::placeholder { color: var(--text-muted) !important; }
+header a { background: var(--accent-primary) !important; color: #fff !important; border-radius: .5rem !important; box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
+main {
+    position: relative !important;
+    z-index: 10 !important;
+    max-width: 72rem !important;
+    margin: 0 auto !important;
+    padding: 7rem 1.5rem 5rem !important;
+}
+main:before { display: none !important; }
+.curry-card, .curry-card-accent {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--card-shadow) !important;
+    border-radius: 1rem !important;
+    backdrop-filter: none !important;
+    transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease !important;
+}
+.curry-card:hover, .curry-card-accent:hover { border-color: var(--border-hover) !important; box-shadow: var(--card-hover-shadow) !important; transform: translateY(-2px) !important; }
+.terminal-box { background: #0f172a !important; color: #e2e8f0 !important; border: 1px solid #1e293b !important; box-shadow: 0 2px 10px rgba(0,0,0,.04) !important; }
+aside { background: transparent !important; border-color: var(--border-subtle) !important; }
+aside .bg-white { background: var(--bg-surface) !important; border: 1px solid var(--border-subtle) !important; }
+aside .nav-item { color: var(--text-secondary) !important; border-color: transparent !important; border-radius: .5rem !important; }
+aside .nav-item:hover, aside .nav-item:first-child { color: var(--accent-primary) !important; background: var(--badge-bg) !important; border-color: var(--badge-border) !important; }
+h1, h2, h3, h4, .text-curry-900 { color: var(--text-primary) !important; }
+.text-curry-800, .text-curry-700 { color: var(--text-secondary) !important; }
+.text-curry-600, .text-curry-500 { color: var(--accent-primary) !important; }
+.bg-white { background: var(--bg-surface) !important; }
+.bg-curry-50, .bg-curry-100 { background: var(--bg-muted) !important; }
+.border-curry-200, .border-curry-300 { border-color: var(--border-subtle) !important; }
+.bg-curry-500, .bg-curry-600 { background: var(--accent-primary) !important; color: #fff !important; }
+.bg-curry-700, .bg-curry-800 { background: var(--bg-surface-elevated) !important; }
+.dam-gate { background: var(--accent-primary) !important; color: #fff !important; }
+section > .flex.border-b-2 { border-color: var(--border-subtle) !important; }
+section > .flex.border-b-2 span { background: var(--badge-bg) !important; color: var(--badge-text) !important; border: 1px solid var(--badge-border) !important; border-radius: .5rem !important; }
+table thead { background: var(--bg-muted) !important; color: var(--text-primary) !important; }
+table tbody { color: var(--text-secondary) !important; }
+table tbody tr:hover { background: var(--bg-muted) !important; }
+#toast { background: var(--accent-primary) !important; color: #fff !important; }
+@media (max-width: 767px) {
+    main { padding: 6rem 1rem 3rem !important; }
+    aside { background: var(--bg-page) !important; }
+}
+
+</style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
