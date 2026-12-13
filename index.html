@@ -230,13 +230,12 @@
         <div class="about-grid">
           <div class="about-copy">
             <p>我是一名學生，平常喜歡編程及鑽研微國。做網站時，我會從內容和實際使用情境開始，慢慢整理成容易理解、容易操作的介面；遇到重複流程，就試著用自動化把它變簡單。</p>
-            <p>微國家事務方面，我擔任<strong>維斯托格勒社會主義共和國總書記</strong>，並擔任<strong>虛境民主共和國外交官</strong>。這些經驗也讓我持續參與跨社群的交流與合作。</p>
+            <p>微國家事務方面，我擔任<strong>FUMO聯合微國家組織祕書處</strong>,<strong>維斯托格勒社會主義共和國總書記</strong>，並擔任<strong>虛境民主共和國外交官</strong>。這些經驗也讓我持續參與跨社群的交流與合作。</p>
           </div>
           <div class="about-facts" aria-label="個人資料">
             <div class="fact"><span>所在地</span><strong>Taiwan</strong></div>
             <div class="fact"><span>身分</span><strong>學生</strong></div>
             <div class="fact"><span>定位</span><strong>Frontend &amp; Discord Automation</strong></div>
-            <div class="fact"><span>技術標籤</span><strong>TypeScript · Tailwind · Cloudflare</strong></div>
           </div>
         </div>
       </div>
@@ -246,7 +245,7 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="section-kicker">02 / 作品</p><h2 class="section-title" id="projects-title">精選作品與實作</h2></div>
-          <p class="section-intro">從台灣在地數位服務，到微國家社群與校園工具，記錄每個從實際需求出發的專案。</p>
+          <p class="section-intro">到微國家社群與DC機器人。</p>
         </div>
         <div class="filter-row" role="group" aria-label="依專案類型篩選">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
@@ -255,14 +254,7 @@
           <button class="filter" type="button" data-filter="community" aria-pressed="false">社群與微國</button>
           <button class="filter" type="button" data-filter="hardware" aria-pressed="false">硬體／STEAM</button>
         </div>
-        <div class="project-grid" id="project-grid">
-          <article class="project" data-category="web">
-            <p class="project-meta">精選 / 台灣在地科技</p>
-            <h3><a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer">TaiWeb 台灣在地科技品牌生態系</a></h3>
-            <p>為台灣在地科技品牌打造的整合入口，串連各項數位服務與品牌內容。</p>
-            <div class="project-tags"><span>在地科技</span><span>數位平台</span></div>
-            <div class="project-links"><a href="https://taiweb.pages.dev/" target="_blank" rel="noopener noreferrer">造訪 TaiWeb ↗</a></div>
-          </article>
+       
           <article class="project" data-category="web automation">
             <p class="project-meta">精選 / 網頁服務</p>
             <h3><a href="https://zhidao.dpdns.org/" target="_blank" rel="noopener noreferrer">免費短網址工具</a></h3>
@@ -284,38 +276,9 @@
             <div class="project-tags"><span>微國家</span><span>國際交流</span><span>組織專頁</span></div>
             <div class="project-links"><a href="https://damcurryrice.com/fumo/" target="_blank" rel="noopener noreferrer">查看合作專頁 ↗</a></div>
           </article>
-          <article class="project" data-category="web">
-            <p class="project-meta">其他實作 / 校園服務</p>
-            <h3>FJM-GRADE</h3>
-            <p>校園成績服務工具，嘗試把常用資訊整理成清楚、順手的查詢體驗。</p>
-            <div class="project-tags"><span>HTML / CSS</span><span>JavaScript</span><span>校園服務</span></div>
-          </article>
-          <article class="project" data-category="web automation">
-            <p class="project-meta">其他實作 / 校園服務</p>
-            <h3>FJM-WIFI-HELPER</h3>
-            <p>校園 Wi-Fi 輔助工具，將常見連線需求轉化為更容易跟著操作的流程。</p>
-            <div class="project-tags"><span>網頁介面</span><span>流程整理</span><span>使用者導向</span></div>
-          </article>
-          <article class="project" data-category="web hardware">
-            <p class="project-meta">其他實作 / 互動作品</p>
-            <h3>Logic Circuit</h3>
-            <p>以邏輯電路為主題的解謎遊戲，把推理與電路概念變成可以動手玩的關卡。</p>
-            <div class="project-tags"><span>JavaScript</span><span>邏輯設計</span><span>遊戲體驗</span></div>
-          </article>
-          <article class="project" data-category="web hardware">
-            <p class="project-meta">其他實作 / 維護介面</p>
-            <h3>地震監測站維護介面</h3>
-            <p>為監測站維護工作打造的操作介面，讓設備狀態與維護資訊更容易掌握。</p>
-            <div class="project-tags"><span>介面設計</span><span>資訊整理</span><span>監測維護</span></div>
-          </article>
-          <article class="project" data-category="automation community">
-            <p class="project-meta">其他實作 / 社群工具</p>
-            <h3>Discord 社群機器人</h3>
-            <p>以 JavaScript 與 Python 建置社群自動化，讓重複工作交給 Bot，讓交流更專注。</p>
-            <div class="project-tags"><span>Discord Bot</span><span>Python</span><span>JavaScript</span></div>
-          </article>
+      
         </div>
-        <p id="filter-status" class="filter-status" aria-live="polite">目前顯示全部 9 個專案</p>
+        <p id="filter-status" class="filter-status" aria-live="polite">目前顯示專案</p>
       </div>
     </section>
 
@@ -337,7 +300,6 @@
       <div class="wrap interest-layout">
         <div><p class="section-kicker">04 / 興趣</p><h2 class="section-title" id="interests-title">螢幕以外</h2><p class="interest-copy">玩遊戲、讀故事、動手實驗，都是累積新想法的方式。</p></div>
         <div class="interest-list">
-          <div class="interest-item"><strong>英雄聯盟</strong><span>策略思考與團隊合作</span></div>
           <div class="interest-item"><strong>文學閱讀</strong><span>從不同故事理解世界</span></div>
           <div class="interest-item"><strong>STEAM 機器人</strong><span>動手實作、反覆測試</span></div>
           <div class="interest-item"><strong>硬體組裝</strong><span>讓零件一起運作起來</span></div>
